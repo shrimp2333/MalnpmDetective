@@ -1,0 +1,9 @@
+{
+    "_comment": "path 下均为相对于 malnpmCoTresist 项目根目录的相对路径（由 cli.py 解析为绝对路径）",
+    "path": {
+        "datasets": "../dataset/malnpmdb",
+        "features": "data/features",
+        "feature-positions": "data/featurePositions",
+        "scriptAnalysis": "data/scriptAnalysis"
+    }
+}

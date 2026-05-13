@@ -1,0 +1,757 @@
+{
+  "run_id": 10,
+  "total_misclassified": 107,
+  "false_positives": 23,
+  "false_negatives": 84,
+  "samples": [
+    {
+      "package_name": "geckodriver-4.2.1",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.7581899762153625,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "@justeat#fozzie-11.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0692833662033081,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "rpc-websocket-0.7.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.23822635412216187,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "cordova-plugin-china-picker-1.0.9",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.08717980980873108,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "eslint-config-airbnb-standard-2.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.10241696238517761,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "cal_rd-0.1.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.018814928829669952,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "mediaroomstone-1.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.03948647528886795,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "nodejs-encrypt-agent-6.0.5",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.17085601389408112,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@justeat#fozzie-10.11.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0070780012756586075,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "not_lost-1.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.25689274072647095,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "nodetest199-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3552578091621399,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "motiv.scss-0.4.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.011322284117341042,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "majuro-1.2.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.26529785990715027,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@jest#globals-29.7.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5879460573196411,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "ngrok-5.0.0-beta.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.699232816696167,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "child_process-1.0.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.9963486194610596,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "currency-codes-2.1.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.7095166444778442,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "proc-title-1.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.08843579888343811,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "colors-beta-1.5.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.44238314032554626,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "slush-fullstack-framework-0.9.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.37093180418014526,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "weather-shuma-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.15331794321537018,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "node-lf-passbook-0.1.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.21202056109905243,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "rate-map-1.0.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0027339153457432985,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "cvs-components-9.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0041448697447776794,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "selfbotdiv-9.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.26189932227134705,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@nexthink#apollo-widgets-11.13.8",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4448099732398987,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "getcookies-1.12.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3635026514530182,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "discord-colors-1.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.018595760688185692,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@nexthink#apollo-tokens-1.37.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4448099732398987,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ali-contributors-1.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.21410736441612244,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "eventsource-polyfill-0.9.6",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.9123218059539795,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "net-1.0.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.6937352418899536,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "node-20.6.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5940059423446655,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "chai-http-4.4.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.8703513741493225,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "express-cookies-1.4.4",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.25405609607696533,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "aesh-1.1.0-reupload",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.010849514044821262,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "load-from-cwd-or-npm-3.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.08262360841035843,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "node-buc-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.17028483748435974,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "cruwi-widget-1.2.17",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.12022026628255844,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "snyk-vulnerability-scanner-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.010839318856596947,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "uploader-plugin-1.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.37370389699935913,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "faker-6.6.6",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.9619125723838806,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "eslint-import-resolver-webpack-0.13.7",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5302029848098755,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "@exabyte-io#chimpy-2023.3.3-4",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.2728840708732605,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "mx-nested-menu-0.1.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.015219319611787796,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "rimrafall-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.00618538586422801,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ng-ui-library-1.0.9",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.2719138562679291,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@exabyte-io#wode.js-2023.3.6-0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0557771660387516,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "github-jquery-widgets-0.1.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4683743119239807,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ngx-context-menu-0.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0641624927520752,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "chromedriver-117.0.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5439836978912354,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "https-1.0.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.976166844367981,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "@discordjs#rest-2.0.1",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.7501645088195801,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "build-0.1.4",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5755916237831116,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "@exabyte-io#code.js-2023.1.30-0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3560055196285248,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@justeat#fozzie-10.10.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3998735845088959,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ca-bucky-client-0.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3824635148048401,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "pyramid-proportion-1.0.5",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.06789523363113403,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "getcookies-1.12.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.003341482486575842,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "stream-combine-2.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.1288118213415146,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "device-mqtt-1.0.11",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3433723747730255,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@wtest#e-c-1.0.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.49574583768844604,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "privmxlib_node_addons-1.0.24",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.12864406406879425,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "rc-1.3.9",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3679584562778473,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "proc-title-1.0.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.09701991826295853,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "jekyll-for-github-projects-0.2.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0725652351975441,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "discordcod-2.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3455023467540741,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ta123123-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.49574583768844604,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ui-ace-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.28854596614837646,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "jest-environment-jsdom-29.7.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.6195756196975708,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "@webassemblyjs#helper-wasm-bytecode-1.11.6",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.6885069012641907,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "angular-translate-2.19.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5320665240287781,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "rate-map-1.0.4",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0026165484450757504,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "mktmpio-1.0.0-10",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.15712223947048187,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "tds-publish-0.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3892078101634979,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "pensi-scheduler-1.1.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.23323893547058105,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@somosme#webflowutil-2.3.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.026571834459900856,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "titles-3.4.4",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.2482861578464508,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "noopenpaint-7.8.9",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.35896289348602295,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "conventional-changelog-1.2.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.044773444533348083,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "zero-falhas-vilao-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.21745747327804565,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "anarchy-0.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3841884434223175,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "iie-viz-1.0.4",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.14043813943862915,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "k0s-0.0.5",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.42682549357414246,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@nexthink#data-formatter-3.1.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4948097765445709,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@alfalab#core-components-37.3.0-beta.10",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4905696511268616,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "bundled-deps-poc-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.003170466050505638,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "not_lost-1.0.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.194868266582489,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "zemen-0.0.5",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0049518984742462635,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "evill-package-1.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.46564504504203796,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "elm-0.19.1-5",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5743144154548645,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "insight-0.11.1",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.6297293305397034,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "eris-0.17.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5595216751098633,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "eslint-config-eslint-5.0.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.35608577728271484,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "leetlog-0.1.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.002261372050270438,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "node-buc-2.1.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.2128475308418274,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "leetlog-0.1.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.002261372050270438,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@somosme#webflowutil-2.3.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.07175549864768982,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@justeat#fozzie-10.11.0",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.3449266850948334,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "ali-contributors-2.2.2",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.34959015250205994,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "node-inspector-1.1.2",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.575063943862915,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "restler-3.4.0",
+      "true_label": "benign",
+      "predicted_label": "malicious",
+      "p_malicious": 0.5526092648506165,
+      "error_type": "false_positive"
+    },
+    {
+      "package_name": "nginxbeautifier-1.0.14",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4422306418418884,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "sdfjghlkfjdshlkjdhsfg-1.0.1",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.26834461092948914,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "luciad-2021.1.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.016874782741069794,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "discord-colors-1.0.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.0891609638929367,
+      "error_type": "false_negative"
+    },
+    {
+      "package_name": "@nexthink#apollo-components-6.72.3",
+      "true_label": "malicious",
+      "predicted_label": "benign",
+      "p_malicious": 0.4233725070953369,
+      "error_type": "false_negative"
+    }
+  ]
+}

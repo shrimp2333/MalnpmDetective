@@ -1,0 +1,147 @@
+==========================================================================================
+优化后被命中可疑混淆的包列表 (仅保留 Packer eval 检测)
+==========================================================================================
+
+【良性包 - 共 29 个】
+------------------------------------------------------------------------------------------
+包名                                                 类型              score        obf
+------------------------------------------------------------------------------------------
+ace-builds-1.28.0                                  BENIGN             36          4
+d3-scale-chromatic-3.0.0                           BENIGN             36          3
+d3-7.8.5                                           BENIGN             24          2
+mongoose-7.5.2                                     BENIGN             21          1
+datatables.net-1.13.6                              BENIGN             18          2
+jsforce-2.0.0-beta.27                              BENIGN             18          2
+exceljs-4.3.0                                      BENIGN             18          2
+oidc-client-1.11.5                                 BENIGN             18          2
+next-13.5.2                                        BENIGN             18          3
+contentful-10.5.2                                  BENIGN             12          1
+bitcoinjs-lib-6.1.5                                BENIGN             12          1
+node-jose-2.2.0                                    BENIGN             12          1
+monaco-editor-0.43.0                               BENIGN             12          1
+@aws-crypto#sha256-js-5.1.0                        BENIGN             12          1
+brace-0.11.1                                       BENIGN              9          1
+es6-shim-0.35.8                                    BENIGN              9          1
+markdown-it-13.0.1                                 BENIGN              9          1
+datatables-1.10.18                                 BENIGN              9          1
+restler-3.4.0                                      BENIGN              9          1
+asn1.js-5.4.1                                      BENIGN              9          1
+object-inspect-1.12.3                              BENIGN              9          1
+primus-8.0.8                                       BENIGN              9          1
+react-devtools-core-4.28.0                         BENIGN              9          1
+chai-http-4.4.0                                    BENIGN              9          1
+browserslist-4.21.11                               BENIGN              0          1
+@stencil#core-4.3.0                                BENIGN              0          1
+gulp-jshint-2.1.0                                  BENIGN              0          1
+listr2-7.0.1                                       BENIGN              0          1
+nx-16.9.0                                          BENIGN              0          1
+
+【恶意包 - 共 254 个】
+------------------------------------------------------------------------------------------
+包名                                                 类型              score        obf
+------------------------------------------------------------------------------------------
+radicjs-0.2.1                                      MALICIOUS          72          8
+github-jquery-widgets-0.1.2                        MALICIOUS          45          5
+discord.js-selfv14-14.0.1                          MALICIOUS          36          1
+colors-art-1.4.2                                   MALICIOUS          36          1
+flatmap-stream-0.1.1                               MALICIOUS          36          3
+colors_express-1.4.5                               MALICIOUS          36          1
+discord.js-selfv13-13.0.1                          MALICIOUS          36          1
+colors-design-1.4.2                                MALICIOUS          27          1
+discord.dll-1.0.0                                  MALICIOUS          27          1
+getcookies-1.12.3                                  MALICIOUS          27          1
+ngx-pica-1.1.5                                     MALICIOUS          27          3
+node-colors-sync-1.4.1                             MALICIOUS          27          1
+scroool-0.1.7                                      MALICIOUS          27          3
+shrugging-logging-6.6.10                           MALICIOUS          18          2
+angular-location-update-0.0.3                      MALICIOUS          18          2
+util-cql-parser-4.613.0                            MALICIOUS          18          1
+tds-publish-0.0.1                                  MALICIOUS          18          1
+ca-bucky-client-0.0.2                              MALICIOUS          18          1
+shrugging-logging-6.6.9                            MALICIOUS          18          2
+shrugging-logging-6.6.14                           MALICIOUS          18          2
+shrugging-logging-6.6.11                           MALICIOUS          18          2
+react-datepicker-plus-2.4.2                        MALICIOUS          18          2
+shrugging-logging-6.6.7                            MALICIOUS          18          2
+shrugging-logging-6.6.13                           MALICIOUS          18          2
+ng-ui-library-1.0.987                              MALICIOUS          18          2
+shrugging-logging-6.6.8                            MALICIOUS          18          2
+shrugging-logging-6.6.12                           MALICIOUS          18          2
+object-color-1.0.7                                 MALICIOUS          15          1
+async-controller-1.0.0                             MALICIOUS          15          1
+slime-legends-3.0.0                                MALICIOUS          15          1
+slime-legends-1.7.1                                MALICIOUS          15          1
+object-color-1.0.6                                 MALICIOUS          15          1
+object-color-1.0.5                                 MALICIOUS          15          1
+chameleonbasic-1.0.4-test.1                        MALICIOUS          15          1
+object-color-1.0.10                                MALICIOUS          15          1
+m-backdoor-1.0.1                                   MALICIOUS          15          1
+axios-replace-1.0.0                                MALICIOUS          15          1
+discord-v11-1.0.3                                  MALICIOUS          15          1
+stringjs_lib-0.2.1                                 MALICIOUS          15          1
+object-color-1.0.8                                 MALICIOUS          15          1
+object-color-1.0.2                                 MALICIOUS          15          1
+buffer-fetch-1.0.3                                 MALICIOUS          15          1
+fix-error-1.0.0                                    MALICIOUS          15          1
+colors-3.0-1.0.0                                   MALICIOUS          15          1
+discord-selfbot-v11-1.0.0                          MALICIOUS          15          1
+discord-self-v13-1.0.0                             MALICIOUS          15          1
+object-color-1.0.3                                 MALICIOUS          15          1
+buffer-fetch-1.0.2                                 MALICIOUS          15          1
+runtime-limiter-0.2.0                              MALICIOUS          15          1
+discord-v11-1.0.1                                  MALICIOUS          15          1
+conventional-changelog-1.2.0                       MALICIOUS          12          1
+luciad-2021.1.3                                    MALICIOUS          12          1
+esprime-2.0.0                                      MALICIOUS          12          1
+icon-package-9.0.0                                 MALICIOUS          12          1
+ajax-libs-9.0.3                                    MALICIOUS          12          1
+umbrellaks-1.0.0                                   MALICIOUS          12          1
+mrg-message-broker-10.751.350                      MALICIOUS           9          1
+soundfish2-99.10.9                                 MALICIOUS           9          1
+pandora-doomsday-1.0.1                             MALICIOUS           9          1
+wafer-beacon-1.3.3                                 MALICIOUS           9          1
+bemmy-popup-137.0.0                                MALICIOUS           9          1
+ember-power-timepicker-1.0.8                       MALICIOUS           9          1
+noblox.js-proxy-1.0.5                              MALICIOUS           9          1
+wafer-image-1.2.2                                  MALICIOUS           9          1
+realty-router-141.0.0                              MALICIOUS           9          1
+xscript-require-137.0.0                            MALICIOUS           9          1
+lp-react-color-137.0.0                             MALICIOUS           9          1
+mrg-message-broker-40.906.345                      MALICIOUS           9          1
+yabro-features-141.0.0                             MALICIOUS           9          1
+octavius-public-30.864.383                         MALICIOUS           9          1
+colors-node-1.4.2                                  MALICIOUS           9          1
+@exabyte-io#chimpy-2023.3.3-4                      MALICIOUS           9          1
+yndx-mask-141.0.0                                  MALICIOUS           9          1
+mynewpkg-2.0.1                                     MALICIOUS           9          1
+react-router-susanin-137.0.0                       MALICIOUS           9          1
+lp-constants-137.0.0                               MALICIOUS           9          1
+yate-externals-137.0.0                             MALICIOUS           9          1
+metrika-postman-137.0.0                            MALICIOUS           9          1
+crypto-standarts-4.1.2                             MALICIOUS           9          1
+yandex-tjson-137.0.0                               MALICIOUS           9          1
+discord-v11-1.0.2                                  MALICIOUS           9          1
+trin-glob-1.0.7                                    MALICIOUS           9          1
+soft-semver-141.0.0                                MALICIOUS           9          1
+question-model-141.0.0                             MALICIOUS           9          1
+octavius-public-90.867.455                         MALICIOUS           9          1
+yandex-html5-video-player-141.0.0                  MALICIOUS           9          1
+n-t-internationalization-141.0.0                   MALICIOUS           9          1
+noblox.js-proxy-1.0.2                              MALICIOUS           9          1
+mrg-message-broker-60.975.433                      MALICIOUS           9          1
+wf-bl-141.0.0                                      MALICIOUS           9          1
+motiv.scss-0.4.20                                  MALICIOUS           9          1
+swaty-color-1.0.7                                  MALICIOUS           9          1
+mrg-message-broker-3.757.417                       MALICIOUS           9          1
+bemmy-popup-141.0.0                                MALICIOUS           9          1
+react-router-susanin-141.0.0                       MALICIOUS           9          1
+owhami-color-1.0.7                                 MALICIOUS           9          1
+wafer-countdown-1.2.5                              MALICIOUS           9          1
+realty-router-137.0.0                              MALICIOUS           9          1
+react-router-susanin-139.0.0                       MALICIOUS           9          1
+mrg-message-broker-1.776.668                       MALICIOUS           9          1
+... 还有 154 个恶意包 ...
+
+==========================================================================================
+统计: 良性 29 个, 恶意 254 个
+==========================================================================================

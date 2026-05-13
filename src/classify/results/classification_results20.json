@@ -1,0 +1,62 @@
+{
+  "cv_accuracy_mean": 0.9876527895705088,
+  "cv_accuracy_std": 0.003646982382649678,
+  "cv_accuracy_scores": [
+    0.986627043090639,
+    0.986627043090639,
+    0.9851190476190477,
+    0.9836309523809523,
+    0.9895833333333334,
+    0.9925595238095238,
+    0.9925595238095238,
+    0.9895833333333334,
+    0.9895833333333334,
+    0.9806547619047619
+  ],
+  "overall_accuracy": 0.9876524843796489,
+  "classification_report": {
+    "benign": {
+      "precision": 0.9814137720901889,
+      "recall": 0.9932161578785076,
+      "f1-score": 0.9872796934865901,
+      "support": 3243
+    },
+    "malicious": {
+      "precision": 0.9936046511627907,
+      "recall": 0.9824662259269905,
+      "f1-score": 0.9880040468275763,
+      "support": 3479
+    },
+    "accuracy": 0.9876524843796489,
+    "macro avg": {
+      "precision": 0.9875092116264899,
+      "recall": 0.987841191902749,
+      "f1-score": 0.9876418701570832,
+      "support": 6722
+    },
+    "weighted avg": {
+      "precision": 0.9877232139666514,
+      "recall": 0.9876524843796489,
+      "f1-score": 0.9876545856724411,
+      "support": 6722
+    }
+  },
+  "confusion_matrix": [
+    [
+      3221,
+      22
+    ],
+    [
+      61,
+      3418
+    ]
+  ],
+  "n_splits": 10,
+  "n_samples": 6722,
+  "n_features": 142,
+  "n_misclassified": 83,
+  "run_id": 20,
+  "results_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results",
+  "classification_results_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results/classification_results20.json",
+  "misclassified_samples_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results/misclassified_samples20.json"
+}

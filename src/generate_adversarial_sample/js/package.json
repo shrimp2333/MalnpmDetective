@@ -1,0 +1,13 @@
+{
+  "name": "npm-adv-transforms",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AST transforms for npm adversarial sample generation",
+  "dependencies": {
+    "@babel/generator": "^7.24.0",
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "@babel/types": "^7.24.0"
+  }
+}

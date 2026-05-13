@@ -1,0 +1,1737 @@
+{
+  "source_file": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/predictions_unknown.json",
+  "count": 287,
+  "packages": [
+    {
+      "package_name": "my-little-snippet-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.7236262559890747,
+      "p_malicious": 0.2763737738132477
+    },
+    {
+      "package_name": "express-cookies-1.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9901784062385559,
+      "p_malicious": 0.009821569547057152
+    },
+    {
+      "package_name": "@exabyte-io#code.js-2023.1.30-0",
+      "predicted_label": "benign",
+      "p_benign": 0.6642159819602966,
+      "p_malicious": 0.33578401803970337
+    },
+    {
+      "package_name": "radicjs-0.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9230223894119263,
+      "p_malicious": 0.07697763293981552
+    },
+    {
+      "package_name": "momnet-1.12.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7616598606109619,
+      "p_malicious": 0.23834016919136047
+    },
+    {
+      "package_name": "nginxbeautifier-1.0.14",
+      "predicted_label": "benign",
+      "p_benign": 0.5108892917633057,
+      "p_malicious": 0.48911070823669434
+    },
+    {
+      "package_name": "momnet-2.28.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9225608110427856,
+      "p_malicious": 0.07743915170431137
+    },
+    {
+      "package_name": "color2.3-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5848539471626282,
+      "p_malicious": 0.4151460528373718
+    },
+    {
+      "package_name": "color2.0.1-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5838736295700073,
+      "p_malicious": 0.4161263704299927
+    },
+    {
+      "package_name": "troy-common-4.611.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "colors-design-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6943196058273315,
+      "p_malicious": 0.30568039417266846
+    },
+    {
+      "package_name": "scaling-palm-tree-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "4equest-6.9.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6643383502960205,
+      "p_malicious": 0.3356616199016571
+    },
+    {
+      "package_name": "colro-name-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6530407667160034,
+      "p_malicious": 0.34695926308631897
+    },
+    {
+      "package_name": "ember-power-timepicker-1.0.8",
+      "predicted_label": "benign",
+      "p_benign": 0.8841294050216675,
+      "p_malicious": 0.11587061733007431
+    },
+    {
+      "package_name": "@justeat#fozzie-11.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9865248203277588,
+      "p_malicious": 0.013475129380822182
+    },
+    {
+      "package_name": "eslint-scope-3.7.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9456793069839478,
+      "p_malicious": 0.05432072654366493
+    },
+    {
+      "package_name": "divinity-colors-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5895208120346069,
+      "p_malicious": 0.4104791581630707
+    },
+    {
+      "package_name": "color2.1-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9526726603507996,
+      "p_malicious": 0.04732736945152283
+    },
+    {
+      "package_name": "discord-lofy-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7521872520446777,
+      "p_malicious": 0.24781273305416107
+    },
+    {
+      "package_name": "discord.js-lukyy-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7165166139602661,
+      "p_malicious": 0.2834834158420563
+    },
+    {
+      "package_name": "momnet-1.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7616598606109619,
+      "p_malicious": 0.23834016919136047
+    },
+    {
+      "package_name": "colors-node-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.979654848575592,
+      "p_malicious": 0.02034514769911766
+    },
+    {
+      "package_name": "jquerz-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6240381598472595,
+      "p_malicious": 0.3759618103504181
+    },
+    {
+      "package_name": "discordselfbotv16-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6622958183288574,
+      "p_malicious": 0.3377041518688202
+    },
+    {
+      "package_name": "advisories-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8745104670524597,
+      "p_malicious": 0.12548953294754028
+    },
+    {
+      "package_name": "avo-1.3.5",
+      "predicted_label": "benign",
+      "p_benign": 0.6182996034622192,
+      "p_malicious": 0.38170042634010315
+    },
+    {
+      "package_name": "developer-bridge-10.9.9",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "@exabyte-io#chimpy-2023.3.3-4",
+      "predicted_label": "benign",
+      "p_benign": 0.540314793586731,
+      "p_malicious": 0.45968520641326904
+    },
+    {
+      "package_name": "grabbir-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9230573177337646,
+      "p_malicious": 0.07694272696971893
+    },
+    {
+      "package_name": "midway-dataproxy-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5103617906570435,
+      "p_malicious": 0.48963820934295654
+    },
+    {
+      "package_name": "bc-image-loader-9.849.3",
+      "predicted_label": "benign",
+      "p_benign": 0.934041440486908,
+      "p_malicious": 0.06595855951309204
+    },
+    {
+      "package_name": "discord-selfbot-v12-12.5.5",
+      "predicted_label": "benign",
+      "p_benign": 0.7477355003356934,
+      "p_malicious": 0.25226446986198425
+    },
+    {
+      "package_name": "weather-shuma-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7779331207275391,
+      "p_malicious": 0.22206684947013855
+    },
+    {
+      "package_name": "crypto-standarts-4.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9212729930877686,
+      "p_malicious": 0.07872702926397324
+    },
+    {
+      "package_name": "random-vouchercode-generator-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9052971601486206,
+      "p_malicious": 0.09470284730195999
+    },
+    {
+      "package_name": "discord-v11-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5966246724128723,
+      "p_malicious": 0.4033753275871277
+    },
+    {
+      "package_name": "trin-glob-1.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.8549584746360779,
+      "p_malicious": 0.14504149556159973
+    },
+    {
+      "package_name": "rate-map-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9342036247253418,
+      "p_malicious": 0.06579636037349701
+    },
+    {
+      "package_name": "lnl-opp-shared-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "gambit-interface-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5919491052627563,
+      "p_malicious": 0.4080509543418884
+    },
+    {
+      "package_name": "load-from-cwd-or-npm-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8973631262779236,
+      "p_malicious": 0.10263688117265701
+    },
+    {
+      "package_name": "rpc-websocket-0.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9683745503425598,
+      "p_malicious": 0.03162546083331108
+    },
+    {
+      "package_name": "discord-selfbot-v12-12.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8925389647483826,
+      "p_malicious": 0.10746100544929504
+    },
+    {
+      "package_name": "yeoman-genrator-3.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9739673137664795,
+      "p_malicious": 0.026032714173197746
+    },
+    {
+      "package_name": "safe-nonce-7218-0.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5890703201293945,
+      "p_malicious": 0.41092970967292786
+    },
+    {
+      "package_name": "discord.js-selfbot-aploys-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8485031723976135,
+      "p_malicious": 0.15149687230587006
+    },
+    {
+      "package_name": "cordova-plugin-china-picker-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.8540248274803162,
+      "p_malicious": 0.14597518742084503
+    },
+    {
+      "package_name": "node-buc-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9769734740257263,
+      "p_malicious": 0.023026548326015472
+    },
+    {
+      "package_name": "soket.io-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6995906829833984,
+      "p_malicious": 0.30040931701660156
+    },
+    {
+      "package_name": "discord-v11-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5718097686767578,
+      "p_malicious": 0.4281902015209198
+    },
+    {
+      "package_name": "api-code-capture-chrome-extension-20.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "foever-0.15.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9472523927688599,
+      "p_malicious": 0.05274762213230133
+    },
+    {
+      "package_name": "motiv.scss-0.4.20",
+      "predicted_label": "benign",
+      "p_benign": 0.9698620438575745,
+      "p_malicious": 0.03013797663152218
+    },
+    {
+      "package_name": "swaty-color-1.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.85621178150177,
+      "p_malicious": 0.14378824830055237
+    },
+    {
+      "package_name": "owhami-color-1.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.85621178150177,
+      "p_malicious": 0.14378824830055237
+    },
+    {
+      "package_name": "mathjs-min-11.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9798932671546936,
+      "p_malicious": 0.02010667882859707
+    },
+    {
+      "package_name": "bv-commons-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "momnet-2.29.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8637880682945251,
+      "p_malicious": 0.13621196150779724
+    },
+    {
+      "package_name": "stars-color-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5648146867752075,
+      "p_malicious": 0.43518534302711487
+    },
+    {
+      "package_name": "discord.js-hakai-11.6.4",
+      "predicted_label": "benign",
+      "p_benign": 0.748529314994812,
+      "p_malicious": 0.2514706552028656
+    },
+    {
+      "package_name": "froever-2.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5759260654449463,
+      "p_malicious": 0.4240739941596985
+    },
+    {
+      "package_name": "linux-libs-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.791271448135376,
+      "p_malicious": 0.20872855186462402
+    },
+    {
+      "package_name": "discord.js-selfv14-14.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8212639093399048,
+      "p_malicious": 0.17873609066009521
+    },
+    {
+      "package_name": "colors-beta-1.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9542117118835449,
+      "p_malicious": 0.045788295567035675
+    },
+    {
+      "package_name": "discord.js-selfbot-v32-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7971011400222778,
+      "p_malicious": 0.20289885997772217
+    },
+    {
+      "package_name": "usaa-typography-9.9.9",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "logoiconic-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7162492275238037,
+      "p_malicious": 0.2837507724761963
+    },
+    {
+      "package_name": "mathjs-min-11.7.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8647279143333435,
+      "p_malicious": 0.1352720558643341
+    },
+    {
+      "package_name": "regenrator-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5190942287445068,
+      "p_malicious": 0.48090577125549316
+    },
+    {
+      "package_name": "slush-fullstack-framework-0.9.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6407530307769775,
+      "p_malicious": 0.35924696922302246
+    },
+    {
+      "package_name": "purple-bitch-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5905921459197998,
+      "p_malicious": 0.4094078540802002
+    },
+    {
+      "package_name": "troy-common-1.769.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "mx-nested-menu-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9910101294517517,
+      "p_malicious": 0.008989816531538963
+    },
+    {
+      "package_name": "discordjs-selfbot-v17-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8308617472648621,
+      "p_malicious": 0.16913822293281555
+    },
+    {
+      "package_name": "discord.js-selfbot-v7-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7694374322891235,
+      "p_malicious": 0.23056259751319885
+    },
+    {
+      "package_name": "discord.js-selfbot-vans7-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8485031723976135,
+      "p_malicious": 0.15149687230587006
+    },
+    {
+      "package_name": "ul-mailru-13.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6423289179801941,
+      "p_malicious": 0.3576711118221283
+    },
+    {
+      "package_name": "cruwi-widget-1.2.17",
+      "predicted_label": "benign",
+      "p_benign": 0.9416462779045105,
+      "p_malicious": 0.058353736996650696
+    },
+    {
+      "package_name": "angular-location-update-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.7005103826522827,
+      "p_malicious": 0.2994896471500397
+    },
+    {
+      "package_name": "conventional-changelog-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9909065365791321,
+      "p_malicious": 0.009093486703932285
+    },
+    {
+      "package_name": "weather-shuma-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8829774260520935,
+      "p_malicious": 0.11702260375022888
+    },
+    {
+      "package_name": "@justeat#fozzie-10.10.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "zero-falhas-vilao-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5747809410095215,
+      "p_malicious": 0.4252190887928009
+    },
+    {
+      "package_name": "luciad-2021.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.6997293829917908,
+      "p_malicious": 0.30027061700820923
+    },
+    {
+      "package_name": "selfbotdiv-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8374121189117432,
+      "p_malicious": 0.16258785128593445
+    },
+    {
+      "package_name": "alprazolamdiv-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7971011400222778,
+      "p_malicious": 0.20289885997772217
+    },
+    {
+      "package_name": "vk-store-web-dev-console-0.12.99",
+      "predicted_label": "benign",
+      "p_benign": 0.6887826323509216,
+      "p_malicious": 0.31121742725372314
+    },
+    {
+      "package_name": "mktmpio-1.0.0-10",
+      "predicted_label": "benign",
+      "p_benign": 0.7025721073150635,
+      "p_malicious": 0.2974278926849365
+    },
+    {
+      "package_name": "nginxbeautifier-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9612463712692261,
+      "p_malicious": 0.03875359892845154
+    },
+    {
+      "package_name": "person-colors-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5680074095726013,
+      "p_malicious": 0.43199262022972107
+    },
+    {
+      "package_name": "discorddependency-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7935914397239685,
+      "p_malicious": 0.2064085751771927
+    },
+    {
+      "package_name": "util-cql-parser-4.613.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6567914485931396,
+      "p_malicious": 0.34320855140686035
+    },
+    {
+      "package_name": "@0x000000000000000#util-0.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8085256218910217,
+      "p_malicious": 0.19147434830665588
+    },
+    {
+      "package_name": "chalk2-2.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6201058030128479,
+      "p_malicious": 0.3798941969871521
+    },
+    {
+      "package_name": "tds-publish-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7160425186157227,
+      "p_malicious": 0.28395751118659973
+    },
+    {
+      "package_name": "colors-2.2.0-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9539890885353088,
+      "p_malicious": 0.046010930091142654
+    },
+    {
+      "package_name": "colors-art-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6799240112304688,
+      "p_malicious": 0.320076048374176
+    },
+    {
+      "package_name": "ca-bucky-client-0.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9878536462783813,
+      "p_malicious": 0.012146387249231339
+    },
+    {
+      "package_name": "leetlog-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9637699127197266,
+      "p_malicious": 0.03623012825846672
+    },
+    {
+      "package_name": "rimrafall-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.98728346824646,
+      "p_malicious": 0.012716550379991531
+    },
+    {
+      "package_name": "pensi-scheduler-1.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.7850368022918701,
+      "p_malicious": 0.21496319770812988
+    },
+    {
+      "package_name": "usaa-colors-0.5.5",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "discordsystem-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.720039427280426,
+      "p_malicious": 0.27996063232421875
+    },
+    {
+      "package_name": "soket.js-1.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6037886738777161,
+      "p_malicious": 0.3962113559246063
+    },
+    {
+      "package_name": "node-lf-passbook-0.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.742017388343811,
+      "p_malicious": 0.2579825818538666
+    },
+    {
+      "package_name": "iie-viz-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.6064316034317017,
+      "p_malicious": 0.3935684263706207
+    },
+    {
+      "package_name": "color-self-2-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5040547251701355,
+      "p_malicious": 0.4959452748298645
+    },
+    {
+      "package_name": "utxo-lib-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "trin-glob-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8537219762802124,
+      "p_malicious": 0.14627796411514282
+    },
+    {
+      "package_name": "selfbotdiv-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.7387241125106812,
+      "p_malicious": 0.26127591729164124
+    },
+    {
+      "package_name": "k0s-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.8793017864227295,
+      "p_malicious": 0.12069820612668991
+    },
+    {
+      "package_name": "@somosme#webflowutil-2.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9857690334320068,
+      "p_malicious": 0.014230978675186634
+    },
+    {
+      "package_name": "momnet-2.27.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8689608573913574,
+      "p_malicious": 0.13103914260864258
+    },
+    {
+      "package_name": "eslint-config-airbnb-standard-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9740474224090576,
+      "p_malicious": 0.025952596217393875
+    },
+    {
+      "package_name": "markedjs-3.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9430760145187378,
+      "p_malicious": 0.056923989206552505
+    },
+    {
+      "package_name": "jqeury-3.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9502764940261841,
+      "p_malicious": 0.04972348362207413
+    },
+    {
+      "package_name": "@yorek#sqlpackage-160.6161.0",
+      "predicted_label": "benign",
+      "p_benign": 0.587710440158844,
+      "p_malicious": 0.412289559841156
+    },
+    {
+      "package_name": "discordjs-v14-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8412622809410095,
+      "p_malicious": 0.15873774886131287
+    },
+    {
+      "package_name": "selfbot-developer-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7521863579750061,
+      "p_malicious": 0.2478136420249939
+    },
+    {
+      "package_name": "selfbotdiv-7.8.6",
+      "predicted_label": "benign",
+      "p_benign": 0.7185909748077393,
+      "p_malicious": 0.28140899538993835
+    },
+    {
+      "package_name": "@exabyte-io#made.js-2023.3.8-0",
+      "predicted_label": "benign",
+      "p_benign": 0.9271767139434814,
+      "p_malicious": 0.07282327860593796
+    },
+    {
+      "package_name": "@nexthink#data-formatter-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.506675660610199,
+      "p_malicious": 0.4933243691921234
+    },
+    {
+      "package_name": "rate-map-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9868309497833252,
+      "p_malicious": 0.013169053941965103
+    },
+    {
+      "package_name": "react-datepicker-plus-2.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7599536776542664,
+      "p_malicious": 0.24004632234573364
+    },
+    {
+      "package_name": "troy-common-8.746.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "discord.js-selfbot-aployed-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7508375644683838,
+      "p_malicious": 0.2491624653339386
+    },
+    {
+      "package_name": "cal_rd-0.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6385394334793091,
+      "p_malicious": 0.3614605963230133
+    },
+    {
+      "package_name": "ng-ui-library-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.8731978535652161,
+      "p_malicious": 0.12680216133594513
+    },
+    {
+      "package_name": "ajax-cuuu-3.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7207031846046448,
+      "p_malicious": 0.2792968153953552
+    },
+    {
+      "package_name": "lemaaa-1.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7623354196548462,
+      "p_malicious": 0.2376646101474762
+    },
+    {
+      "package_name": "discord.js-selfbot-aployscr-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8485031723976135,
+      "p_malicious": 0.15149687230587006
+    },
+    {
+      "package_name": "node-buc-2.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7188928127288818,
+      "p_malicious": 0.28110721707344055
+    },
+    {
+      "package_name": "react-dom17-17.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6146555542945862,
+      "p_malicious": 0.38534441590309143
+    },
+    {
+      "package_name": "discord-vilao-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8266113996505737,
+      "p_malicious": 0.17338860034942627
+    },
+    {
+      "package_name": "my-little-snippet-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8691350221633911,
+      "p_malicious": 0.1308649480342865
+    },
+    {
+      "package_name": "@bingads-webui-campaign#facebook-import-page-15.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6246121525764465,
+      "p_malicious": 0.37538784742355347
+    },
+    {
+      "package_name": "discord-selfbot-v12-12.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7477355003356934,
+      "p_malicious": 0.25226446986198425
+    },
+    {
+      "package_name": "discord.js-discord-selfbot-v4-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7715240120887756,
+      "p_malicious": 0.22847600281238556
+    },
+    {
+      "package_name": "shrugging-logging-6.6.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9711759090423584,
+      "p_malicious": 0.028824085369706154
+    },
+    {
+      "package_name": "hardhat-modern-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5623953938484192,
+      "p_malicious": 0.4376045763492584
+    },
+    {
+      "package_name": "@anemone95#evil-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.6340107321739197,
+      "p_malicious": 0.3659892678260803
+    },
+    {
+      "package_name": "colors2.0-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9538143277168274,
+      "p_malicious": 0.046185657382011414
+    },
+    {
+      "package_name": "troy-common-6.632.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "cvs-components-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8537890315055847,
+      "p_malicious": 0.14621096849441528
+    },
+    {
+      "package_name": "color2.4-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5836828947067261,
+      "p_malicious": 0.4163171052932739
+    },
+    {
+      "package_name": "flatmap-stream-0.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9940246939659119,
+      "p_malicious": 0.005975281819701195
+    },
+    {
+      "package_name": "grunt-radical-0.0.14",
+      "predicted_label": "benign",
+      "p_benign": 0.868050217628479,
+      "p_malicious": 0.1319497525691986
+    },
+    {
+      "package_name": "discordselfbotv15-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7935914397239685,
+      "p_malicious": 0.2064085751771927
+    },
+    {
+      "package_name": "mx-nested-menu-0.1.30",
+      "predicted_label": "benign",
+      "p_benign": 0.7140035629272461,
+      "p_malicious": 0.2859964370727539
+    },
+    {
+      "package_name": "click-here-to-spider-man-no-way-home-online-free-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "discord.js-selfbot-cloner-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8507973551750183,
+      "p_malicious": 0.14920268952846527
+    },
+    {
+      "package_name": "leetlog-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9872096180915833,
+      "p_malicious": 0.012790368869900703
+    },
+    {
+      "package_name": "stars-colors-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5717705488204956,
+      "p_malicious": 0.4282294809818268
+    },
+    {
+      "package_name": "selfbotdiv-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7702003717422485,
+      "p_malicious": 0.22979962825775146
+    },
+    {
+      "package_name": "fast-requests-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6888351440429688,
+      "p_malicious": 0.31116482615470886
+    },
+    {
+      "package_name": "abstract-eth-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "snyk-vulnerability-scanner-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "discord-protection-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.5872750282287598,
+      "p_malicious": 0.4127250015735626
+    },
+    {
+      "package_name": "javastoreid-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7808322906494141,
+      "p_malicious": 0.2191677689552307
+    },
+    {
+      "package_name": "titles-3.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.5760054588317871,
+      "p_malicious": 0.4239945411682129
+    },
+    {
+      "package_name": "discord-v11-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5947731733322144,
+      "p_malicious": 0.40522685647010803
+    },
+    {
+      "package_name": "@nexthink#apollo-widgets-11.13.8",
+      "predicted_label": "benign",
+      "p_benign": 0.506675660610199,
+      "p_malicious": 0.4933243691921234
+    },
+    {
+      "package_name": "discord.js-lukyy-11.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7154531478881836,
+      "p_malicious": 0.284546822309494
+    },
+    {
+      "package_name": "bundled-deps-poc-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8537890315055847,
+      "p_malicious": 0.14621096849441528
+    },
+    {
+      "package_name": "discord-colors-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.662949800491333,
+      "p_malicious": 0.337050199508667
+    },
+    {
+      "package_name": "discord-selfbot-v11-11.3.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8440068364143372,
+      "p_malicious": 0.15599316358566284
+    },
+    {
+      "package_name": "discordjs-lofy-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8209635615348816,
+      "p_malicious": 0.17903639376163483
+    },
+    {
+      "package_name": "discord.js-selfbot-v12-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.615168035030365,
+      "p_malicious": 0.3848319947719574
+    },
+    {
+      "package_name": "green-color-1.4.6",
+      "predicted_label": "benign",
+      "p_benign": 0.8564450740814209,
+      "p_malicious": 0.1435549110174179
+    },
+    {
+      "package_name": "zenapi-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.831136167049408,
+      "p_malicious": 0.16886384785175323
+    },
+    {
+      "package_name": "bluebird.node-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5179936289787292,
+      "p_malicious": 0.48200637102127075
+    },
+    {
+      "package_name": "nodejs-cookie-proxy-agent-1.2.4",
+      "predicted_label": "benign",
+      "p_benign": 0.5177321434020996,
+      "p_malicious": 0.482267826795578
+    },
+    {
+      "package_name": "mediaroomstone-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5844462513923645,
+      "p_malicious": 0.4155537784099579
+    },
+    {
+      "package_name": "midway-dataproxy-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6813480854034424,
+      "p_malicious": 0.31865194439888
+    },
+    {
+      "package_name": "stream-of-end-1.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.5649014115333557,
+      "p_malicious": 0.4350985884666443
+    },
+    {
+      "package_name": "discord-v11-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5718097686767578,
+      "p_malicious": 0.4281902015209198
+    },
+    {
+      "package_name": "aploydiv-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7508375644683838,
+      "p_malicious": 0.2491624653339386
+    },
+    {
+      "package_name": "discord-selfbot-v11-11.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7477355003356934,
+      "p_malicious": 0.25226446986198425
+    },
+    {
+      "package_name": "nodejs-encrypt-agent-6.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9857690334320068,
+      "p_malicious": 0.014230978675186634
+    },
+    {
+      "package_name": "phub-dl-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5350190997123718,
+      "p_malicious": 0.46498093008995056
+    },
+    {
+      "package_name": "discord.js-aployscript-v11-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8485031723976135,
+      "p_malicious": 0.15149687230587006
+    },
+    {
+      "package_name": "noopenpaint-7.8.9",
+      "predicted_label": "benign",
+      "p_benign": 0.7080233097076416,
+      "p_malicious": 0.291976660490036
+    },
+    {
+      "package_name": "colors_express-1.4.5",
+      "predicted_label": "benign",
+      "p_benign": 0.6841670870780945,
+      "p_malicious": 0.3158329129219055
+    },
+    {
+      "package_name": "adv-discord-utility-1.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9424177408218384,
+      "p_malicious": 0.0575823150575161
+    },
+    {
+      "package_name": "color2.0.0-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6265608072280884,
+      "p_malicious": 0.3734391927719116
+    },
+    {
+      "package_name": "icon-package-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6613888740539551,
+      "p_malicious": 0.3386111557483673
+    },
+    {
+      "package_name": "@exabyte-io#wode.js-2023.3.6-0",
+      "predicted_label": "benign",
+      "p_benign": 0.9419127702713013,
+      "p_malicious": 0.05808725208044052
+    },
+    {
+      "package_name": "dexalot-contracts-3.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "not_lost-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6532639265060425,
+      "p_malicious": 0.34673604369163513
+    },
+    {
+      "package_name": "precode.js-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "discordcod-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9850510358810425,
+      "p_malicious": 0.014948963187634945
+    },
+    {
+      "package_name": "pikpik1337-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5053988695144653,
+      "p_malicious": 0.49460113048553467
+    },
+    {
+      "package_name": "discord-selfbot-tools-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7520604133605957,
+      "p_malicious": 0.24793964624404907
+    },
+    {
+      "package_name": "fronton-react-69.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.955150842666626,
+      "p_malicious": 0.04484913498163223
+    },
+    {
+      "package_name": "pm-controls-1.1.8",
+      "predicted_label": "benign",
+      "p_benign": 0.8509502410888672,
+      "p_malicious": 0.1490498185157776
+    },
+    {
+      "package_name": "discord-stunna-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.629163384437561,
+      "p_malicious": 0.37083664536476135
+    },
+    {
+      "package_name": "geoheat-1.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7905893921852112,
+      "p_malicious": 0.20941062271595
+    },
+    {
+      "package_name": "flp_hk-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "jekyll-for-github-projects-0.2.12",
+      "predicted_label": "benign",
+      "p_benign": 0.7526934742927551,
+      "p_malicious": 0.24730655550956726
+    },
+    {
+      "package_name": "discord-v11.js-11.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7477355003356934,
+      "p_malicious": 0.25226446986198425
+    },
+    {
+      "package_name": "pyramid-proportion-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.5880075097084045,
+      "p_malicious": 0.41199254989624023
+    },
+    {
+      "package_name": "web-design-system-9.683.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5421774387359619,
+      "p_malicious": 0.4578225910663605
+    },
+    {
+      "package_name": "getcookies-1.12.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9849448204040527,
+      "p_malicious": 0.01505515817552805
+    },
+    {
+      "package_name": "ionic-icon-4.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6218504309654236,
+      "p_malicious": 0.3781495690345764
+    },
+    {
+      "package_name": "getcookies-1.12.3",
+      "predicted_label": "benign",
+      "p_benign": 0.987435519695282,
+      "p_malicious": 0.012564457952976227
+    },
+    {
+      "package_name": "discord-colors-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8962709903717041,
+      "p_malicious": 0.10372905433177948
+    },
+    {
+      "package_name": "node-cron-master1-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9740114212036133,
+      "p_malicious": 0.025988591834902763
+    },
+    {
+      "package_name": "@justeat#fozzie-10.11.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9857690334320068,
+      "p_malicious": 0.014230978675186634
+    },
+    {
+      "package_name": "express-cookies-1.4.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9901784062385559,
+      "p_malicious": 0.009821569547057152
+    },
+    {
+      "package_name": "discord.js-selfbot-aploy-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8485031723976135,
+      "p_malicious": 0.15149687230587006
+    },
+    {
+      "package_name": "troy-common-2.913.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "discordjs-v16-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8226079344749451,
+      "p_malicious": 0.17739209532737732
+    },
+    {
+      "package_name": "ajax-libs-9.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.6266870498657227,
+      "p_malicious": 0.37331292033195496
+    },
+    {
+      "package_name": "nodejs_net_server-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.595935583114624,
+      "p_malicious": 0.40406444668769836
+    },
+    {
+      "package_name": "dexalot-contracts-3.4.3",
+      "predicted_label": "benign",
+      "p_benign": 0.7181735634803772,
+      "p_malicious": 0.2818264067173004
+    },
+    {
+      "package_name": "grunt-radic-0.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9207975268363953,
+      "p_malicious": 0.07920248061418533
+    },
+    {
+      "package_name": "storeidcloud-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7885214686393738,
+      "p_malicious": 0.21147853136062622
+    },
+    {
+      "package_name": "colors-helper-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8958646655082703,
+      "p_malicious": 0.10413537919521332
+    },
+    {
+      "package_name": "dexalot-contracts-3.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.5768733620643616,
+      "p_malicious": 0.4231266677379608
+    },
+    {
+      "package_name": "rc-calendar-jhorst-8.4.3",
+      "predicted_label": "benign",
+      "p_benign": 0.824897289276123,
+      "p_malicious": 0.17510268092155457
+    },
+    {
+      "package_name": "libubx-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.6899081468582153,
+      "p_malicious": 0.3100918233394623
+    },
+    {
+      "package_name": "colors-3.0-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5644025802612305,
+      "p_malicious": 0.43559741973876953
+    },
+    {
+      "package_name": "weather-shuma-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7618566751480103,
+      "p_malicious": 0.23814329504966736
+    },
+    {
+      "package_name": "@nexthink#apollo-tokens-1.37.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6895002126693726,
+      "p_malicious": 0.3104998469352722
+    },
+    {
+      "package_name": "momnet-2.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8615744709968567,
+      "p_malicious": 0.13842551410198212
+    },
+    {
+      "package_name": "weather-shuma-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.7515238523483276,
+      "p_malicious": 0.24847614765167236
+    },
+    {
+      "package_name": "support-colors-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9473223090171814,
+      "p_malicious": 0.05267771705985069
+    },
+    {
+      "package_name": "@nexthink#apollo-components-6.72.3",
+      "predicted_label": "benign",
+      "p_benign": 0.506675660610199,
+      "p_malicious": 0.4933243691921234
+    },
+    {
+      "package_name": "aploybro-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7508375644683838,
+      "p_malicious": 0.2491624653339386
+    },
+    {
+      "package_name": "vue-backbone-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9857690334320068,
+      "p_malicious": 0.014230978675186634
+    },
+    {
+      "package_name": "discordjs-v18-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8226079344749451,
+      "p_malicious": 0.17739209532737732
+    },
+    {
+      "package_name": "tools-for-discord-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6153619289398193,
+      "p_malicious": 0.38463807106018066
+    },
+    {
+      "package_name": "@somosme#webflowutil-2.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "leaflet-gpx-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6609991788864136,
+      "p_malicious": 0.3390008509159088
+    },
+    {
+      "package_name": "attacker_present_helloworld-10.29.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5697320103645325,
+      "p_malicious": 0.4302680194377899
+    },
+    {
+      "package_name": "kraken-api-0.1.8",
+      "predicted_label": "benign",
+      "p_benign": 0.5727071762084961,
+      "p_malicious": 0.4272928535938263
+    },
+    {
+      "package_name": "colors-help-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8953518867492676,
+      "p_malicious": 0.10464810580015182
+    },
+    {
+      "package_name": "discord.js-hakai-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7250972986221313,
+      "p_malicious": 0.27490267157554626
+    },
+    {
+      "package_name": "eslint-plugin-dropbox-sign-9999.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.580570638179779,
+      "p_malicious": 0.41942939162254333
+    },
+    {
+      "package_name": "react-transition-group-community-version-4.12.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9347168803215027,
+      "p_malicious": 0.0652831643819809
+    },
+    {
+      "package_name": "zemen-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.8956784009933472,
+      "p_malicious": 0.10432159155607224
+    },
+    {
+      "package_name": "ali-contributors-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9644671678543091,
+      "p_malicious": 0.03553284332156181
+    },
+    {
+      "package_name": "sonulindu-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7696983814239502,
+      "p_malicious": 0.2303016483783722
+    },
+    {
+      "package_name": "umbrellaks-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6266870498657227,
+      "p_malicious": 0.37331292033195496
+    },
+    {
+      "package_name": "@northpool#snappy-6.3.8",
+      "predicted_label": "benign",
+      "p_benign": 0.7841982245445251,
+      "p_malicious": 0.21580177545547485
+    },
+    {
+      "package_name": "@justeat#fozzie-10.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8757650256156921,
+      "p_malicious": 0.12423497438430786
+    },
+    {
+      "package_name": "ng-ui-library-1.0.987",
+      "predicted_label": "benign",
+      "p_benign": 0.707355797290802,
+      "p_malicious": 0.2926442325115204
+    },
+    {
+      "package_name": "@roots#bud-2023.1.31",
+      "predicted_label": "benign",
+      "p_benign": 0.8192926645278931,
+      "p_malicious": 0.1807073950767517
+    },
+    {
+      "package_name": "ali-contributors-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9157505035400391,
+      "p_malicious": 0.08424952626228333
+    },
+    {
+      "package_name": "jquery-airload-0.2.5",
+      "predicted_label": "benign",
+      "p_benign": 0.6793078184127808,
+      "p_malicious": 0.3206922113895416
+    },
+    {
+      "package_name": "github-jquery-widgets-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8425386548042297,
+      "p_malicious": 0.15746133029460907
+    },
+    {
+      "package_name": "trin-glob-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8251994252204895,
+      "p_malicious": 0.1748005449771881
+    },
+    {
+      "package_name": "react-transition-group-community-version-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9077672958374023,
+      "p_malicious": 0.09223273396492004
+    },
+    {
+      "package_name": "fuctioons-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.795872688293457,
+      "p_malicious": 0.20412734150886536
+    },
+    {
+      "package_name": "not_lost-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7403435111045837,
+      "p_malicious": 0.25965651869773865
+    },
+    {
+      "package_name": "discord.js-selfv13-13.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7170558571815491,
+      "p_malicious": 0.2829441726207733
+    },
+    {
+      "package_name": "nodetest199-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.897394061088562,
+      "p_malicious": 0.10260595381259918
+    },
+    {
+      "package_name": "mathjs-min-11.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.994629979133606,
+      "p_malicious": 0.005370051600039005
+    },
+    {
+      "package_name": "discord.js-selfbot-v32-11.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7971011400222778,
+      "p_malicious": 0.20289885997772217
+    },
+    {
+      "package_name": "vanshpkg-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8745104670524597,
+      "p_malicious": 0.12548953294754028
+    },
+    {
+      "package_name": "discordi.js-11.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7553183436393738,
+      "p_malicious": 0.24468165636062622
+    },
+    {
+      "package_name": "uploader-plugin-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6316391229629517,
+      "p_malicious": 0.36836087703704834
+    },
+    {
+      "package_name": "discord-stunna-2.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7281964421272278,
+      "p_malicious": 0.2718035876750946
+    },
+    {
+      "package_name": "developer-bridge-9.9.9",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "commander-js-2.19.84",
+      "predicted_label": "benign",
+      "p_benign": 0.9663781523704529,
+      "p_malicious": 0.03362187370657921
+    },
+    {
+      "package_name": "radic-util-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5270193815231323,
+      "p_malicious": 0.47298064827919006
+    },
+    {
+      "package_name": "ngx-pica-1.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.7700924277305603,
+      "p_malicious": 0.22990760207176208
+    },
+    {
+      "package_name": "discord-badazera-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.651251494884491,
+      "p_malicious": 0.34874850511550903
+    },
+    {
+      "package_name": "ui-ace-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6795159578323364,
+      "p_malicious": 0.3204840421676636
+    },
+    {
+      "package_name": "motiv.scss-0.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9698620438575745,
+      "p_malicious": 0.03013797663152218
+    },
+    {
+      "package_name": "test-package-dependencyconfusion-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "discord.js-selfbot-aployscript-11.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7508375644683838,
+      "p_malicious": 0.2491624653339386
+    },
+    {
+      "package_name": "node-colors-sync-1.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6410295963287354,
+      "p_malicious": 0.3589704632759094
+    },
+    {
+      "package_name": "discord.js-selfbot-v15-11.6.4",
+      "predicted_label": "benign",
+      "p_benign": 0.8440068364143372,
+      "p_malicious": 0.15599316358566284
+    },
+    {
+      "package_name": "nocuzune-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9561545848846436,
+      "p_malicious": 0.04384543374180794
+    },
+    {
+      "package_name": "discord-selfbot-v11-11.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.748529314994812,
+      "p_malicious": 0.2514706552028656
+    },
+    {
+      "package_name": "ali-contributors-2.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9685770869255066,
+      "p_malicious": 0.03142288327217102
+    },
+    {
+      "package_name": "afterpay-sdk-example-server-20.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5839357972145081,
+      "p_malicious": 0.41606417298316956
+    },
+    {
+      "package_name": "discord-stunna-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.6560500264167786,
+      "p_malicious": 0.34394997358322144
+    },
+    {
+      "package_name": "stream-combine-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.919291615486145,
+      "p_malicious": 0.08070841431617737
+    },
+    {
+      "package_name": "device-mqtt-1.0.11",
+      "predicted_label": "benign",
+      "p_benign": 0.8222154974937439,
+      "p_malicious": 0.1777845025062561
+    },
+    {
+      "package_name": "ngx-context-menu-0.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9815237522125244,
+      "p_malicious": 0.018476272001862526
+    },
+    {
+      "package_name": "icondepan-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7879409193992615,
+      "p_malicious": 0.21205906569957733
+    },
+    {
+      "package_name": "troy-common-3.825.0",
+      "predicted_label": "benign",
+      "p_benign": 0.5264948606491089,
+      "p_malicious": 0.4735051691532135
+    },
+    {
+      "package_name": "discord-badazinho-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6216632127761841,
+      "p_malicious": 0.37833675742149353
+    },
+    {
+      "package_name": "colors-support-1.5.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8925417065620422,
+      "p_malicious": 0.10745832324028015
+    }
+  ],
+  "source_summary": {
+    "total": 3256,
+    "predicted_benign": 287,
+    "predicted_malicious": 2969,
+    "by_predicted_label": {
+      "malicious": 2969,
+      "benign": 287
+    }
+  }
+}
