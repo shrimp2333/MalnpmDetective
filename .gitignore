@@ -65,3 +65,6 @@ temp/
 *.toc
 *.lof
 *.lot
+
+# paper
+*.pdf
