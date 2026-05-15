@@ -22,6 +22,20 @@ _CLASSIFY_SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_RESULTS_DIR = _CLASSIFY_SCRIPT_DIR / 'results'
 
 
+def parse_tabpfn_device(s: str) -> str:
+    """TabPFN / PyTorch 能接受：cpu、cuda（当前进程默认 GPU）、cuda:N。"""
+    t = str(s).strip()
+    if t == 'cpu':
+        return 'cpu'
+    if t == 'cuda':
+        return 'cuda'
+    if re.fullmatch(r'cuda:\d+', t):
+        return t
+    raise argparse.ArgumentTypeError(
+        f"invalid device {s!r}: use 'cpu', 'cuda', or 'cuda:N' (e.g. cuda:1)"
+    )
+
+
 def next_classification_run_id(results_dir: Path) -> int:
     """
     根据 results 目录下已有 classification_results<number>.json /
@@ -522,10 +536,9 @@ def main():
     )
     parser.add_argument(
         '--device',
-        type=str,
+        type=parse_tabpfn_device,
         default='cuda',
-        choices=['cpu', 'cuda'],
-        help='Device to use (default: cuda)'
+        help="cpu | cuda | cuda:N（默认 cuda，即本进程默认 GPU，常见为 GPU0；空闲卡示例 cuda:1）",
     )
     parser.add_argument(
         '--results-dir',
