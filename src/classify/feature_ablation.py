@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import gc
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -100,6 +101,23 @@ GROUP_PACKAGE_STRUCTURE: List[str] = ['hasSyntaxError']
 
 def _ext_columns(columns: List[str]) -> List[str]:
     return sorted(c for c in columns if c.startswith('.'))
+
+
+def cleanup_gpu(device: str) -> None:
+    """Best-effort cleanup after a TabPFN fit."""
+    gc.collect()
+    if not str(device).startswith('cuda'):
+        return
+    try:
+        import torch
+    except ModuleNotFoundError:
+        return
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        try:
+            torch.cuda.ipc_collect()
+        except Exception:
+            pass
 
 
 def load_features_from_directory(features_dir: str, label: str) -> Tuple[pd.DataFrame, List[str]]:
@@ -315,10 +333,16 @@ def oof_f1_scores(
         X_train, X_test = X.iloc[train_idx].values, X.iloc[test_idx].values
         y_train, y_test = y.iloc[train_idx].values, y.iloc[test_idx].values
         clf = TabPFNClassifier(device=device)
-        clf.fit(X_train, y_train)
-        y_pred = clf.predict(X_test)
-        y_true_all.extend(y_test.tolist())
-        y_pred_all.extend(y_pred.tolist())
+        try:
+            clf.fit(X_train, y_train)
+            y_pred = clf.predict(X_test)
+            y_true_all.extend(y_test.tolist())
+            y_pred_all.extend(y_pred.tolist())
+        finally:
+            clf = None
+            X_train = X_test = y_train = y_test = None
+            y_pred = None
+            cleanup_gpu(device)
 
     yt = np.array(y_true_all)
     yp = np.array(y_pred_all)
@@ -368,6 +392,7 @@ def run_forward_ablation(
             row['delta_vs_legacy_f1_macro'] = metrics['f1_macro'] - baseline_metrics['f1_macro']
             row['delta_vs_legacy_f1_malicious'] = metrics['f1_malicious'] - baseline_metrics['f1_malicious']
         rows.append(row)
+        cleanup_gpu(device)
 
     return {
         'baseline_feature_set': 'legacy_static_flags',
@@ -421,6 +446,7 @@ def run_leave_group_out_ablation(
             'delta_f1_macro': metrics['f1_macro'] - baseline['f1_macro'],
             'delta_f1_malicious': metrics['f1_malicious'] - baseline['f1_malicious'],
         })
+        cleanup_gpu(device)
 
     return {
         'baseline': baseline,
@@ -435,7 +461,7 @@ def main() -> None:
         description='Spearman correlation matrix + forward ablation (TabPFN OOF F1)'
     )
     parser.add_argument('--benign-dir', type=str, required=True)
-    parser.add_argument('--malicious-dir', type=str, required=True)
+    parser.add_argument('--malicious-dir', type=str, nargs='+', required=True)
     parser.add_argument(
         '--output-dir',
         type=str,

@@ -19,7 +19,7 @@ build-up:
 ```bash
 python src/classify/feature_ablation.py \
   --benign-dir /path/to/data/features/unzip_benign \
-  --malicious-dir /path/to/data/features/unzip_malicious \
+  --malicious-dir /path/to/data/features/unzip_malicious [/path/to/data/features/adv_malicious] \
   --ablation-mode forward
 ```
 
