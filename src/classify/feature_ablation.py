@@ -317,6 +317,8 @@ def oof_f1_scores(
     n_splits: int,
     device: str,
     random_state: int,
+    *,
+    fold_prefix: str = '',
 ) -> Dict[str, float]:
     try:
         from tabpfn import TabPFNClassifier
@@ -329,7 +331,7 @@ def oof_f1_scores(
     y_true_all: List[str] = []
     y_pred_all: List[str] = []
 
-    for train_idx, test_idx in cv.split(X.values, y.values):
+    for fold_idx, (train_idx, test_idx) in enumerate(cv.split(X.values, y.values), start=1):
         X_train, X_test = X.iloc[train_idx].values, X.iloc[test_idx].values
         y_train, y_test = y.iloc[train_idx].values, y.iloc[test_idx].values
         clf = TabPFNClassifier(device=device)
@@ -338,6 +340,8 @@ def oof_f1_scores(
             y_pred = clf.predict(X_test)
             y_true_all.extend(y_test.tolist())
             y_pred_all.extend(y_pred.tolist())
+            if fold_prefix:
+                print(f'{fold_prefix} fold {fold_idx}/{n_splits}: {len(y_test)} test samples', flush=True)
         finally:
             clf = None
             X_train = X_test = y_train = y_test = None
@@ -377,7 +381,10 @@ def run_forward_ablation(
             })
             continue
 
-        metrics = oof_f1_scores(X[use_cols], y, n_splits, device, random_state)
+        print(f'  Running feature set {name} ({len(use_cols)} columns)...', flush=True)
+        metrics = oof_f1_scores(
+            X[use_cols], y, n_splits, device, random_state, fold_prefix=f'    [{name}]'
+        )
         if name == 'legacy_static_flags':
             baseline_metrics = metrics
 
@@ -434,7 +441,10 @@ def run_leave_group_out_ablation(
             })
             continue
 
-        metrics = oof_f1_scores(X_drop, y, n_splits, device, random_state)
+        print(f'  Dropping group {name} ({len(use_cols)} columns removed)...', flush=True)
+        metrics = oof_f1_scores(
+            X_drop, y, n_splits, device, random_state, fold_prefix=f'    [drop {name}]'
+        )
         rows.append({
             'group': name,
             'n_columns_removed': len(use_cols),
