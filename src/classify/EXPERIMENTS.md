@@ -4,6 +4,33 @@ These scripts add the three paper-facing checks used to strengthen the
 evaluation section. They accept the same per-package feature CSV directories as
 `classify.py`.
 
+## 0. Forward Ablation (6 Sets)
+
+This is the main ablation used in the paper. It reports the six-step forward
+build-up:
+
+1. `legacy_static_flags`
+2. `legacy_static_flags + api_behavior_counts`
+3. `+ script_analysis`
+4. `+ obfuscation`
+5. `+ package_structure`
+6. `full`
+
+```bash
+python src/classify/feature_ablation.py \
+  --benign-dir /path/to/data/features/unzip_benign \
+  --malicious-dir /path/to/data/features/unzip_malicious \
+  --ablation-mode forward
+```
+
+Outputs:
+
+- `forward_ablation_results.json`
+- `ablation_results.json`
+- `spearman_correlation.csv`
+- `high_correlation_pairs.csv`
+- `correlation_meta.json`
+
 ## 1. Package-Name / Version Grouped Split
 
 Keeps all versions of the same package name in the same fold. This reduces

@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """
-特征冗余分析：Spearman 相关矩阵 + 按特征组 leave-group-out 的 OOF ΔF1（与 classify.py 相同 TabPFN + StratifiedKFold）。
+Feature redundancy analysis:
+- Spearman correlation matrix
+- Forward ablation with 6 paper-facing feature sets
+- Optional leave-group-out ablation for diagnostics
 
-用法:
-  python feature_ablation.py --benign-dir /path/to/unzip_benign --malicious-dir /path/to/unzip_malicious \\
-      --output-dir ./feature_ablation_out --n-splits 5 --device cuda
+The forward ablation is the main experiment for the paper:
+1. legacy_static_flags
+2. legacy_static_flags + api_behavior_counts
+3. + script_analysis
+4. + obfuscation
+5. + package_structure
+6. full
 """
 
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -19,67 +25,202 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score
 from sklearn.model_selection import StratifiedKFold
-from tabpfn import TabPFNClassifier
 
-# 与 classify.py 同目录加载，避免包名冲突
-_CLASSIFY_PATH = Path(__file__).resolve().parent / 'classify.py'
-_spec = importlib.util.spec_from_file_location('malnpm_classify', _CLASSIFY_PATH)
-if _spec is None or _spec.loader is None:
-    raise RuntimeError(f'Cannot load classify.py from {_CLASSIFY_PATH}')
-_m = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_m)
-prepare_data = _m.prepare_data
 
 LABELS = ['benign', 'malicious']
 
-# 互斥分组（列名与 featureExtract index.ts 一致）；不存在的列会在运行时过滤
-GROUP_LEGACY_FLAGS: List[str] = [
-    'includeIP', 'useBase64Conversion', 'includeBase64String', 'includeByteString',
-    'includeDomain', 'useBuffer', 'useEval', 'useProcess', 'useFileSystem',
-    'useNetwork', 'useProcessEnv', 'containSuspicousString', 'useEncryptAndEncode',
-    'useOperatingSystem', 'hasSyntaxError',
-]
 
-GROUP_SCRIPT_ANALYSIS: List[str] = [
-    'hasMaliciousScript', 'hasInstallScript', 'packageJSONRiskScore',
-    'potentialTyposquattingPacName',
+# Base static flags inherited from the earlier detector.
+GROUP_LEGACY_FLAGS: List[str] = [
+    'includeIP',
+    'useBase64Conversion',
+    'includeBase64String',
+    'includeByteString',
+    'includeDomain',
+    'useBuffer',
+    'useEval',
+    'useProcess',
+    'useFileSystem',
+    'useNetwork',
+    'useProcessEnv',
+    'containSuspicousString',
+    'useEncryptAndEncode',
+    'useOperatingSystem',
 ]
 
 GROUP_API_COUNTS: List[str] = [
-    'count_child_process_spawn', 'count_child_process_exec', 'count_child_process_fork',
+    'count_child_process_spawn',
+    'count_child_process_exec',
+    'count_child_process_fork',
     'count_child_process_other',
-    'count_fs_read', 'count_fs_write', 'count_fs_meta', 'count_fs_danger',
-    'count_net_http_https', 'count_net_fetch', 'count_net_dns', 'count_net_socket',
-    'count_buffer_from', 'count_base64_atob_btoa', 'count_crypto_hash',
-    'count_dynamic_import', 'count_require_non_literal',
+    'count_fs_read',
+    'count_fs_write',
+    'count_fs_meta',
+    'count_fs_danger',
+    'count_net_http_https',
+    'count_net_fetch',
+    'count_net_dns',
+    'count_net_socket',
+    'count_buffer_from',
+    'count_base64_atob_btoa',
+    'count_crypto_hash',
+    'count_dynamic_import',
+    'count_require_non_literal',
+    'count_url_like_strings',
+    'count_ip_like_strings',
+    'count_eval_like',
+    'count_string_encoding',
+]
+
+GROUP_SCRIPT_ANALYSIS: List[str] = [
+    'hasMaliciousScript',
+    'hasInstallScript',
+    'packageJSONRiskScore',
+    'potentialTyposquattingPacName',
 ]
 
 GROUP_OBFUSCATION: List[str] = [
-    'includeSuspiciousObfuscate', 'obfuscation_score',
-    'count_eval_like', 'count_string_encoding',
+    'includeSuspiciousObfuscate',
+    'obfuscation_score',
+    'obfStringArray',
+    'obfPacker',
+    'obfArrayJoin',
+    'obfCommentChar',
+    'obfBase64Tamper',
+    'obfDynamicMethod',
+    'obfBase64Exec',
+    'obfHexModule',
+    'obfHexExec',
+    'obfHexBuffer',
+    'obfJsShell',
 ]
 
-GROUP_URL_IP: List[str] = [
-    'count_url_like_strings', 'count_ip_like_strings',
-]
+GROUP_PACKAGE_STRUCTURE: List[str] = ['hasSyntaxError']
 
 
 def _ext_columns(columns: List[str]) -> List[str]:
     return sorted(c for c in columns if c.startswith('.'))
 
 
+def load_features_from_directory(features_dir: str, label: str) -> Tuple[pd.DataFrame, List[str]]:
+    path = Path(features_dir)
+    csv_files = list(path.glob('*.csv'))
+    if not csv_files:
+        print(f'Warning: No CSV files found in {path}')
+        return pd.DataFrame(), []
+
+    print(f'Loading {len(csv_files)} CSV files from {path}...')
+    rows: List[Dict[str, float]] = []
+    names: List[str] = []
+    for csv_file in csv_files:
+        try:
+            df = pd.read_csv(csv_file, header=None, names=['feature', 'value'])
+            feature_dict: Dict[str, float] = {}
+            for _, row in df.iterrows():
+                feature = str(row['feature'])
+                value = row['value']
+                if value == 'true':
+                    feature_dict[feature] = 1.0
+                elif value == 'false':
+                    feature_dict[feature] = 0.0
+                else:
+                    try:
+                        feature_dict[feature] = float(value)
+                    except (TypeError, ValueError):
+                        feature_dict[feature] = 0.0
+            rows.append(feature_dict)
+            names.append(csv_file.stem)
+        except Exception as exc:
+            print(f'Error loading {csv_file}: {exc}')
+
+    if not rows:
+        return pd.DataFrame(), []
+
+    df = pd.DataFrame(rows).fillna(0.0)
+    df['label'] = label
+    print(f'Loaded {len(df)} samples with {len(df.columns) - 1} features')
+    return df, names
+
+
+def _normalize_malicious_dirs(malicious_dirs: str | List[str]) -> List[str]:
+    if isinstance(malicious_dirs, str):
+        return [malicious_dirs]
+    return list(malicious_dirs)
+
+
+def _concat_labeled_feature_dfs(dfs: List[pd.DataFrame]) -> pd.DataFrame:
+    if not dfs:
+        return pd.DataFrame()
+    all_columns = set()
+    for df in dfs:
+        all_columns |= set(df.columns)
+    ordered_cols = sorted(all_columns)
+    aligned: List[pd.DataFrame] = []
+    for df in dfs:
+        d = df.copy()
+        for col in all_columns:
+            if col not in d.columns:
+                d[col] = 0.0
+        aligned.append(d.reindex(columns=ordered_cols))
+    return pd.concat(aligned, ignore_index=True)
+
+
+def prepare_data(
+    benign_dir: str,
+    malicious_dirs: str | List[str],
+) -> Tuple[pd.DataFrame, pd.Series, List[str]]:
+    print('=' * 60)
+    print('Loading benign samples...')
+    benign_df, benign_names = load_features_from_directory(benign_dir, 'benign')
+
+    malicious_dfs: List[pd.DataFrame] = []
+    malicious_names: List[str] = []
+    m_paths = _normalize_malicious_dirs(malicious_dirs)
+    for i, mdir in enumerate(m_paths, start=1):
+        print('=' * 60)
+        print(f'Loading malicious samples ({i}/{len(m_paths)}): {mdir}')
+        mdf, mnames = load_features_from_directory(mdir, 'malicious')
+        malicious_dfs.append(mdf)
+        malicious_names.extend(mnames)
+        print(f'  rows this dir: {len(mdf)}')
+
+    malicious_df = _concat_labeled_feature_dfs(malicious_dfs)
+    if benign_df.empty or malicious_df.empty:
+        raise ValueError('Empty dataset! Please check the feature directories.')
+
+    all_columns = set(benign_df.columns) | set(malicious_df.columns)
+    for col in all_columns:
+        if col not in benign_df.columns:
+            benign_df[col] = 0.0
+        if col not in malicious_df.columns:
+            malicious_df[col] = 0.0
+
+    benign_df = benign_df.reindex(sorted(benign_df.columns), axis=1)
+    malicious_df = malicious_df.reindex(sorted(malicious_df.columns), axis=1)
+    combined_df = pd.concat([benign_df, malicious_df], ignore_index=True)
+    package_names = benign_names + malicious_names
+    X = combined_df.drop(columns=['label'])
+    y = combined_df['label']
+
+    print('=' * 60)
+    print('Merging datasets...')
+    print(f'Total samples: {len(combined_df)}')
+    print(f'  - Benign: {len(benign_df)}')
+    print(f'  - Malicious: {len(malicious_df)}')
+    print(f'Total features: {len(X.columns)}')
+    return X, y, package_names
+
+
 def build_feature_groups(columns: List[str]) -> Dict[str, List[str]]:
-    """仅包含当前 DataFrame 中存在的列；file_extensions 为所有 . 前缀列。"""
+    """Group only the columns that exist in the current dataset."""
     s = set(columns)
     groups: Dict[str, List[str]] = {
         'legacy_flags': [c for c in GROUP_LEGACY_FLAGS if c in s],
-        'script_analysis': [c for c in GROUP_SCRIPT_ANALYSIS if c in s],
         'api_behavior_counts': [c for c in GROUP_API_COUNTS if c in s],
+        'script_analysis': [c for c in GROUP_SCRIPT_ANALYSIS if c in s],
         'obfuscation_related': [c for c in GROUP_OBFUSCATION if c in s],
-        'url_ip_strings': [c for c in GROUP_URL_IP if c in s],
-        'file_extensions_91': _ext_columns(list(columns)),
+        'package_structure': [c for c in GROUP_PACKAGE_STRUCTURE if c in s] + _ext_columns(columns),
     }
-    # 未划入任何组的列（用于检查遗漏）
     covered = set()
     for cols in groups.values():
         covered.update(cols)
@@ -89,14 +230,41 @@ def build_feature_groups(columns: List[str]) -> Dict[str, List[str]]:
     return groups
 
 
+def _unique_columns(parts: List[List[str]]) -> List[str]:
+    seen = set()
+    out: List[str] = []
+    for cols in parts:
+        for col in cols:
+            if col not in seen:
+                seen.add(col)
+                out.append(col)
+    return out
+
+
+def build_forward_feature_sets(groups: Dict[str, List[str]]) -> Dict[str, List[str]]:
+    """Paper-facing 6-set forward ablation."""
+    legacy = groups.get('legacy_flags', [])
+    api = groups.get('api_behavior_counts', [])
+    script = groups.get('script_analysis', [])
+    obf = groups.get('obfuscation_related', [])
+    pkg = groups.get('package_structure', [])
+
+    return {
+        'legacy_static_flags': _unique_columns([legacy]),
+        'legacy_plus_api_behavior_counts': _unique_columns([legacy, api]),
+        'legacy_plus_api_plus_script': _unique_columns([legacy, api, script]),
+        'legacy_plus_api_plus_script_plus_obfuscation': _unique_columns([legacy, api, script, obf]),
+        'legacy_plus_api_plus_script_plus_obfuscation_plus_package': _unique_columns(
+            [legacy, api, script, obf, pkg]
+        ),
+        'full': _unique_columns([legacy, api, script, obf, pkg]),
+    }
+
+
 def spearman_correlation_matrix(
     X: pd.DataFrame,
     high_corr_threshold: float = 0.85,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
-    """
-    返回 (完整 Spearman 矩阵, 高相关对 |r|>=threshold 的窄表, meta)。
-    常数列剔除后再算，避免全 NaN。
-    """
     Xn = X.apply(pd.to_numeric, errors='coerce').fillna(0.0)
     std = Xn.std()
     keep = std[std > 1e-12].index.tolist()
@@ -132,7 +300,13 @@ def oof_f1_scores(
     device: str,
     random_state: int,
 ) -> Dict[str, float]:
-    """与 classify.cross_validate_classification 相同的 OOF 拼接，返回多种 F1。"""
+    try:
+        from tabpfn import TabPFNClassifier
+    except ModuleNotFoundError as exc:
+        raise ModuleNotFoundError(
+            'TabPFN is required for ablation. Install src/classify requirements first.'
+        ) from exc
+
     cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
     y_true_all: List[str] = []
     y_pred_all: List[str] = []
@@ -148,17 +322,63 @@ def oof_f1_scores(
 
     yt = np.array(y_true_all)
     yp = np.array(y_pred_all)
-
-    out = {
+    return {
         'f1_weighted': float(f1_score(yt, yp, average='weighted', labels=LABELS, zero_division=0)),
         'f1_macro': float(f1_score(yt, yp, average='macro', labels=LABELS, zero_division=0)),
         'f1_malicious': float(f1_score(yt, yp, average='binary', pos_label='malicious', zero_division=0)),
         'f1_benign': float(f1_score(yt, yp, average='binary', pos_label='benign', zero_division=0)),
     }
-    return out
 
 
-def run_ablation(
+def run_forward_ablation(
+    X: pd.DataFrame,
+    y: pd.Series,
+    groups: Dict[str, List[str]],
+    n_splits: int,
+    device: str,
+    random_state: int,
+) -> Dict[str, Any]:
+    feature_sets = build_forward_feature_sets(groups)
+    rows: List[Dict[str, Any]] = []
+    baseline_metrics: Dict[str, float] | None = None
+
+    for name, cols in feature_sets.items():
+        use_cols = [c for c in cols if c in X.columns]
+        if not use_cols:
+            rows.append({
+                'feature_set': name,
+                'n_columns': 0,
+                'skipped': True,
+                'reason': 'no columns in dataset',
+            })
+            continue
+
+        metrics = oof_f1_scores(X[use_cols], y, n_splits, device, random_state)
+        if name == 'legacy_static_flags':
+            baseline_metrics = metrics
+
+        row: Dict[str, Any] = {
+            'feature_set': name,
+            'n_columns': len(use_cols),
+            'columns': use_cols,
+            **metrics,
+        }
+        if baseline_metrics is not None:
+            row['delta_vs_legacy_f1_weighted'] = metrics['f1_weighted'] - baseline_metrics['f1_weighted']
+            row['delta_vs_legacy_f1_macro'] = metrics['f1_macro'] - baseline_metrics['f1_macro']
+            row['delta_vs_legacy_f1_malicious'] = metrics['f1_malicious'] - baseline_metrics['f1_malicious']
+        rows.append(row)
+
+    return {
+        'baseline_feature_set': 'legacy_static_flags',
+        'baseline': baseline_metrics,
+        'feature_sets': rows,
+        'n_splits': n_splits,
+        'random_state': random_state,
+    }
+
+
+def run_leave_group_out_ablation(
     X: pd.DataFrame,
     y: pd.Series,
     groups: Dict[str, List[str]],
@@ -178,7 +398,6 @@ def run_ablation(
                 'reason': 'no columns in dataset',
             })
             continue
-        missing = [c for c in cols if c not in X.columns]
         use_cols = [c for c in cols if c in X.columns]
         X_drop = X.drop(columns=use_cols, errors='ignore')
         if X_drop.shape[1] == 0:
@@ -191,7 +410,7 @@ def run_ablation(
             continue
 
         metrics = oof_f1_scores(X_drop, y, n_splits, device, random_state)
-        row: Dict[str, Any] = {
+        rows.append({
             'group': name,
             'n_columns_removed': len(use_cols),
             'columns_removed': use_cols,
@@ -201,10 +420,7 @@ def run_ablation(
             'delta_f1_weighted': metrics['f1_weighted'] - baseline['f1_weighted'],
             'delta_f1_macro': metrics['f1_macro'] - baseline['f1_macro'],
             'delta_f1_malicious': metrics['f1_malicious'] - baseline['f1_malicious'],
-        }
-        if missing:
-            row['columns_not_in_X'] = missing
-        rows.append(row)
+        })
 
     return {
         'baseline': baseline,
@@ -216,7 +432,7 @@ def run_ablation(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Spearman 相关矩阵 + 特征组 TabPFN OOF ablation (ΔF1)'
+        description='Spearman correlation matrix + forward ablation (TabPFN OOF F1)'
     )
     parser.add_argument('--benign-dir', type=str, required=True)
     parser.add_argument('--malicious-dir', type=str, required=True)
@@ -224,7 +440,7 @@ def main() -> None:
         '--output-dir',
         type=str,
         default='feature_ablation_out',
-        help='输出目录（默认 feature_ablation_out）',
+        help='Output directory (default: feature_ablation_out)',
     )
     parser.add_argument('--n-splits', type=int, default=10)
     parser.add_argument('--device', type=str, default='cuda', choices=['cpu', 'cuda'])
@@ -233,17 +449,24 @@ def main() -> None:
         '--corr-threshold',
         type=float,
         default=0.85,
-        help='高相关对输出阈值 |Spearman|（默认 0.85）',
+        help='Threshold for high-correlation pairs (default: 0.85)',
     )
     parser.add_argument(
         '--skip-ablation',
         action='store_true',
-        help='只算相关矩阵，不跑 TabPFN ablation',
+        help='Only compute correlation matrix, skip ablation',
     )
     parser.add_argument(
         '--skip-corr',
         action='store_true',
-        help='只跑 ablation，不算相关矩阵',
+        help='Only run ablation, skip correlation matrix',
+    )
+    parser.add_argument(
+        '--ablation-mode',
+        type=str,
+        default='forward',
+        choices=['forward', 'leave-group-out', 'all'],
+        help='forward = paper-facing 6-set ablation; leave-group-out = diagnostic; all = both',
     )
     args = parser.parse_args()
 
@@ -260,65 +483,103 @@ def main() -> None:
     }
 
     if not args.skip_corr:
-        thr = args.corr_threshold
-        corr, high, meta = spearman_correlation_matrix(X, high_corr_threshold=thr)
-
+        corr, high, meta = spearman_correlation_matrix(X, high_corr_threshold=args.corr_threshold)
         corr_path = out_dir / 'spearman_correlation.csv'
         if not corr.empty:
             corr.to_csv(corr_path)
-            print(f'[OK] Spearman 矩阵: {corr_path} ({corr.shape[0]}×{corr.shape[1]})')
+            print(f'[OK] Spearman matrix: {corr_path} ({corr.shape[0]}x{corr.shape[1]})')
         else:
-            print('[WARN] 无有效列用于相关矩阵')
+            print('[WARN] No usable columns for correlation matrix')
 
         high_path = out_dir / 'high_correlation_pairs.csv'
         if not high.empty:
             high.to_csv(high_path, index=False)
-            print(f'[OK] 高相关对 (|r|≥{thr}): {high_path} ({len(high)} 对)')
+            print(f'[OK] High-correlation pairs: {high_path} ({len(high)} pairs)')
         else:
             pd.DataFrame(columns=['feature_a', 'feature_b', 'spearman_r']).to_csv(high_path, index=False)
-            print(f'[OK] 无 |r|≥{thr} 的对，已写空表: {high_path}')
+            print(f'[OK] No |r| >= {args.corr_threshold} pairs; wrote empty file: {high_path}')
 
-        with open(out_dir / 'correlation_meta.json', 'w') as f:
+        with open(out_dir / 'correlation_meta.json', 'w', encoding='utf-8') as f:
             json.dump(meta, f, indent=2)
         report['correlation'] = {'meta': meta, 'high_pair_count': int(len(high))}
 
     if not args.skip_ablation:
         print('=' * 60)
-        print(f'Running TabPFN OOF ablation ({args.n_splits}-fold, device={args.device}) ...')
-        ab = run_ablation(X, y, groups, args.n_splits, args.device, args.random_state)
-        report['ablation'] = ab
+        print(
+            f'Running TabPFN OOF ablation ({args.n_splits}-fold, device={args.device}, '
+            f'mode={args.ablation_mode}) ...'
+        )
 
-        ab_path = out_dir / 'ablation_results.json'
-        with open(ab_path, 'w') as f:
+        if args.ablation_mode in ('forward', 'all'):
+            forward = run_forward_ablation(X, y, groups, args.n_splits, args.device, args.random_state)
+            report['forward_ablation'] = forward
+            forward_path = out_dir / 'forward_ablation_results.json'
+            with open(forward_path, 'w', encoding='utf-8') as f:
+                json.dump(report, f, indent=2)
+            print(f'[OK] Forward ablation results: {forward_path}')
+
+            b = forward['baseline']
+            if b is not None:
+                print()
+                print('Forward baseline (legacy_static_flags):')
+                print(f"  F1 weighted: {b['f1_weighted']:.6f}")
+                print(f"  F1 macro:    {b['f1_macro']:.6f}")
+                print(f"  F1 malicious:{b['f1_malicious']:.6f}")
+                print()
+                print('Forward ablation (relative to legacy_static_flags):')
+                for row in forward['feature_sets']:
+                    if row.get('skipped'):
+                        print(f"  {row['feature_set']}: SKIPPED — {row.get('reason', '')}")
+                        continue
+                    if row['feature_set'] == 'legacy_static_flags':
+                        print(
+                            f"  {row['feature_set']}: {row['n_columns']} cols | "
+                            f"F1_w={row['f1_weighted']:.6f}  F1_mal={row['f1_malicious']:.6f}"
+                        )
+                    else:
+                        print(
+                            f"  {row['feature_set']}: {row['n_columns']} cols | "
+                            f"ΔF1_w={row['delta_vs_legacy_f1_weighted']:+.6f}  "
+                            f"ΔF1_mal={row['delta_vs_legacy_f1_malicious']:+.6f}"
+                        )
+
+        if args.ablation_mode in ('leave-group-out', 'all'):
+            leave = run_leave_group_out_ablation(X, y, groups, args.n_splits, args.device, args.random_state)
+            report['leave_group_out_ablation'] = leave
+            leave_path = out_dir / 'leave_group_out_ablation_results.json'
+            with open(leave_path, 'w', encoding='utf-8') as f:
+                json.dump(report, f, indent=2)
+            print(f'[OK] Leave-group-out results: {leave_path}')
+
+            b = leave['baseline']
+            print()
+            print('Leave-group-out baseline (full features):')
+            print(f"  F1 weighted: {b['f1_weighted']:.6f}")
+            print(f"  F1 macro:    {b['f1_macro']:.6f}")
+            print(f"  F1 malicious:{b['f1_malicious']:.6f}")
+            print()
+            print('Leave-group-out ΔF1 (relative to full baseline):')
+            for row in leave['ablation_groups']:
+                if row.get('skipped'):
+                    print(f"  {row['group']}: SKIPPED — {row.get('reason', '')}")
+                    continue
+                print(
+                    f"  {row['group']}: removed {row['n_columns_removed']} cols | "
+                    f"ΔF1_w={row['delta_f1_weighted']:+.6f}  "
+                    f"ΔF1_mal={row['delta_f1_malicious']:+.6f}"
+                )
+
+        report_path = out_dir / 'ablation_results.json'
+        with open(report_path, 'w', encoding='utf-8') as f:
             json.dump(report, f, indent=2)
-        print(f'[OK] Ablation 结果: {ab_path}')
+        print(f'[OK] Summary results: {report_path}')
 
-        b = ab['baseline']
-        print()
-        print('Baseline (全部特征) OOF:')
-        print(f"  F1 weighted: {b['f1_weighted']:.6f}")
-        print(f"  F1 macro:    {b['f1_macro']:.6f}")
-        print(f"  F1 malicious:{b['f1_malicious']:.6f}")
-        print()
-        print('Leave-group-out ΔF1 (相对 baseline，负值表示去掉该组后变差):')
-        for row in ab['ablation_groups']:
-            if row.get('skipped'):
-                print(f"  {row['group']}: SKIPPED — {row.get('reason', '')}")
-                continue
-            dw = row['delta_f1_weighted']
-            dm = row['delta_f1_malicious']
-            print(
-                f"  {row['group']}: removed {row['n_columns_removed']} cols | "
-                f'ΔF1_w={dw:+.6f}  ΔF1_mal={dm:+.6f}'
-            )
-        print()
-        print('解读: ΔF1 接近 0 或为正 → 该组对当前验证集边际贡献有限或可删；'
-              '明显为负 → 去掉会伤性能，不宜删。')
     else:
-        with open(out_dir / 'ablation_results.json', 'w') as f:
+        report_path = out_dir / 'ablation_results.json'
+        with open(report_path, 'w', encoding='utf-8') as f:
             json.dump(report, f, indent=2)
 
-    print(f'完成。输出目录: {out_dir.resolve()}')
+    print(f'Done. Output dir: {out_dir.resolve()}')
 
 
 if __name__ == '__main__':

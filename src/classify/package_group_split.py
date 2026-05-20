@@ -22,8 +22,6 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import StratifiedGroupKFold
 
-from feature_ablation import cleanup_gpu, parse_tabpfn_device, prepare_data
-
 
 LABELS = ['benign', 'malicious']
 DEFAULT_RESULTS_DIR = Path(__file__).resolve().parent / 'results'
@@ -50,6 +48,19 @@ def next_run_id(results_dir: Path, prefix: str) -> int:
     return max_id + 1
 
 
+def parse_tabpfn_device(s: str) -> str:
+    t = str(s).strip()
+    if t == 'cpu':
+        return 'cpu'
+    if t == 'cuda':
+        return 'cuda'
+    if re.fullmatch(r'cuda:\d+', t):
+        return t
+    raise argparse.ArgumentTypeError(
+        f"invalid device {s!r}: use 'cpu', 'cuda', or 'cuda:N' (e.g. cuda:1)"
+    )
+
+
 def strip_transform_suffix(name: str) -> str:
     out = name
     while True:
@@ -71,6 +82,99 @@ def package_group_key(package_name: str) -> str:
     if m:
         return m.group('name')
     return stem
+
+
+def load_features_from_directory(features_dir: str, label: str) -> tuple[pd.DataFrame, List[str]]:
+    path = Path(features_dir)
+    csv_files = list(path.glob('*.csv'))
+    if not csv_files:
+        print(f'Warning: No CSV files found in {path}')
+        return pd.DataFrame(), []
+
+    print(f'Loading {len(csv_files)} CSV files from {path}...')
+    rows: List[Dict[str, float]] = []
+    names: List[str] = []
+    for csv_file in csv_files:
+        try:
+            df = pd.read_csv(csv_file, header=None, names=['feature', 'value'])
+            feature_dict: Dict[str, float] = {}
+            for _, row in df.iterrows():
+                feature = str(row['feature'])
+                value = row['value']
+                if value == 'true':
+                    feature_dict[feature] = 1.0
+                elif value == 'false':
+                    feature_dict[feature] = 0.0
+                else:
+                    try:
+                        feature_dict[feature] = float(value)
+                    except (TypeError, ValueError):
+                        feature_dict[feature] = 0.0
+            rows.append(feature_dict)
+            names.append(csv_file.stem)
+        except Exception as exc:
+            print(f'Error loading {csv_file}: {exc}')
+
+    if not rows:
+        return pd.DataFrame(), []
+
+    df = pd.DataFrame(rows).fillna(0.0)
+    df['label'] = label
+    return df, names
+
+
+def prepare_data(benign_dir: str, malicious_dirs: List[str]) -> tuple[pd.DataFrame, pd.Series, List[str]]:
+    print('=' * 60)
+    print('Loading benign samples...')
+    benign_df, benign_names = load_features_from_directory(benign_dir, 'benign')
+    malicious_frames: List[pd.DataFrame] = []
+    malicious_names: List[str] = []
+    for i, mdir in enumerate(malicious_dirs, start=1):
+        print('=' * 60)
+        print(f'Loading malicious samples ({i}/{len(malicious_dirs)}): {mdir}')
+        mdf, mnames = load_features_from_directory(mdir, 'malicious')
+        malicious_frames.append(mdf)
+        malicious_names.extend(mnames)
+        print(f'  rows this dir: {len(mdf)}')
+    malicious_df = pd.concat([df for df in malicious_frames if not df.empty], ignore_index=True)
+    if benign_df.empty or malicious_df.empty:
+        raise ValueError('Empty dataset! Please check the feature directories.')
+    all_columns = set(benign_df.columns) | set(malicious_df.columns)
+    for col in all_columns:
+        if col not in benign_df.columns:
+            benign_df[col] = 0.0
+        if col not in malicious_df.columns:
+            malicious_df[col] = 0.0
+    benign_df = benign_df.reindex(sorted(benign_df.columns), axis=1)
+    malicious_df = malicious_df.reindex(sorted(malicious_df.columns), axis=1)
+    combined_df = pd.concat([benign_df, malicious_df], ignore_index=True)
+    package_names = benign_names + malicious_names
+    X = combined_df.drop(columns=['label'])
+    y = combined_df['label']
+    print('=' * 60)
+    print('Merging datasets...')
+    print(f'Total samples: {len(combined_df)}')
+    print(f'  - Benign: {len(benign_df)}')
+    print(f'  - Malicious: {len(malicious_df)}')
+    print(f'Total features: {len(X.columns)}')
+    return X, y, package_names
+
+
+def cleanup_gpu(device: str) -> None:
+    try:
+        import gc
+        gc.collect()
+        if not str(device).startswith('cuda'):
+            return
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            try:
+                torch.cuda.ipc_collect()
+            except Exception:
+                pass
+    except Exception:
+        pass
 
 
 def summarize_groups(groups: Sequence[str], y: pd.Series) -> Dict[str, Any]:

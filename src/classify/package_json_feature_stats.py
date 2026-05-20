@@ -12,10 +12,67 @@ from typing import Any, Dict, List
 import numpy as np
 import pandas as pd
 
-from feature_ablation import GROUP_SCRIPT_ANALYSIS, prepare_data
-
 
 DEFAULT_RESULTS_DIR = Path(__file__).resolve().parent / 'results'
+GROUP_SCRIPT_ANALYSIS = [
+    'hasMaliciousScript',
+    'hasInstallScript',
+    'packageJSONRiskScore',
+    'potentialTyposquattingPacName',
+]
+POSITIVE_THRESHOLDS = {
+    'packageJSONRiskScore': 7.0,
+}
+
+
+def load_features_from_directory(features_dir: str, label: str) -> pd.DataFrame:
+    path = Path(features_dir)
+    csv_files = list(path.glob('*.csv'))
+    if not csv_files:
+        print(f'Warning: No CSV files found in {path}')
+        return pd.DataFrame()
+
+    print(f'Loading {len(csv_files)} CSV files from {path}...')
+    rows: List[Dict[str, float]] = []
+    for csv_file in csv_files:
+        try:
+            df = pd.read_csv(csv_file, header=None, names=['feature', 'value'])
+            feature_dict: Dict[str, float] = {}
+            for _, row in df.iterrows():
+                feature = str(row['feature'])
+                value = row['value']
+                if value == 'true':
+                    feature_dict[feature] = 1.0
+                elif value == 'false':
+                    feature_dict[feature] = 0.0
+                else:
+                    try:
+                        feature_dict[feature] = float(value)
+                    except (TypeError, ValueError):
+                        feature_dict[feature] = 0.0
+            feature_dict['label'] = label
+            rows.append(feature_dict)
+        except Exception as exc:
+            print(f'Error loading {csv_file}: {exc}')
+
+    return pd.DataFrame(rows).fillna(0.0)
+
+
+def prepare_data(benign_dir: str, malicious_dirs: List[str]) -> tuple[pd.DataFrame, pd.Series]:
+    benign_df = load_features_from_directory(benign_dir, 'benign')
+    malicious_frames = [
+        load_features_from_directory(path, 'malicious')
+        for path in malicious_dirs
+    ]
+    malicious_frames = [df for df in malicious_frames if not df.empty]
+    if benign_df.empty or not malicious_frames:
+        raise ValueError('Empty dataset! Please check the feature directories.')
+
+    combined = pd.concat([benign_df, *malicious_frames], ignore_index=True).fillna(0.0)
+    y = combined['label']
+    X = combined.drop(columns=['label'])
+    X = X.reindex(sorted(X.columns), axis=1)
+    return X, y
 
 
 def next_run_id(results_dir: Path, prefix: str) -> int:
@@ -49,17 +106,20 @@ def summarize_feature(X: pd.DataFrame, y: pd.Series, feature: str) -> List[Dict[
     else:
         values = pd.Series(np.zeros(len(X)), index=X.index)
 
+    positive_threshold = POSITIVE_THRESHOLDS.get(feature, 0.0)
+    positive_operator = '>=' if feature in POSITIVE_THRESHOLDS else '>'
     rows: List[Dict[str, Any]] = []
     for label in ['benign', 'malicious']:
         mask = y == label
         vals = values[mask]
-        positive = vals > 0
+        positive = vals >= positive_threshold if feature in POSITIVE_THRESHOLDS else vals > 0
         row: Dict[str, Any] = {
             'feature': feature,
             'label': label,
             'n_samples': int(mask.sum()),
             'n_positive': int(positive.sum()),
             'positive_rate': float(positive.mean()) if len(vals) else 0.0,
+            'positive_rule': f'{feature} {positive_operator} {positive_threshold:g}',
             'column_present': feature in X.columns,
         }
         row.update(numeric_summary(vals))
@@ -137,7 +197,7 @@ def main() -> None:
     parser.add_argument('--run-id', type=int, default=None)
     args = parser.parse_args()
 
-    X, y, _package_names = prepare_data(args.benign_dir, args.malicious_dir)
+    X, y = prepare_data(args.benign_dir, args.malicious_dir)
     report = run_analysis(X, y)
 
     results_dir = Path(args.results_dir).resolve()

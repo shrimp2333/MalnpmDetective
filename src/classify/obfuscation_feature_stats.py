@@ -17,10 +17,22 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
-from feature_ablation import GROUP_OBFUSCATION, load_features_from_directory
-
-
 DEFAULT_RESULTS_DIR = Path(__file__).resolve().parent / 'results'
+GROUP_OBFUSCATION = [
+    'includeSuspiciousObfuscate',
+    'obfuscation_score',
+    'obfStringArray',
+    'obfPacker',
+    'obfArrayJoin',
+    'obfCommentChar',
+    'obfBase64Tamper',
+    'obfDynamicMethod',
+    'obfBase64Exec',
+    'obfHexModule',
+    'obfHexExec',
+    'obfHexBuffer',
+    'obfJsShell',
+]
 NUMERIC_OBF_FEATURES = {'obfuscation_score'}
 
 
@@ -35,6 +47,44 @@ def next_run_id(results_dir: Path, prefix: str) -> int:
         if m:
             max_id = max(max_id, int(m.group(1)))
     return max_id + 1
+
+
+def load_features_from_directory(features_dir: str, label: str) -> tuple[pd.DataFrame, List[str]]:
+    path = Path(features_dir)
+    csv_files = list(path.glob('*.csv'))
+    if not csv_files:
+        print(f'Warning: No CSV files found in {path}')
+        return pd.DataFrame(), []
+
+    print(f'Loading {len(csv_files)} CSV files from {path}...')
+    rows: List[Dict[str, float]] = []
+    names: List[str] = []
+    for csv_file in csv_files:
+        try:
+            df = pd.read_csv(csv_file, header=None, names=['feature', 'value'])
+            feature_dict: Dict[str, float] = {}
+            for _, row in df.iterrows():
+                feature = str(row['feature'])
+                value = row['value']
+                if value == 'true':
+                    feature_dict[feature] = 1.0
+                elif value == 'false':
+                    feature_dict[feature] = 0.0
+                else:
+                    try:
+                        feature_dict[feature] = float(value)
+                    except (TypeError, ValueError):
+                        feature_dict[feature] = 0.0
+            rows.append(feature_dict)
+            names.append(csv_file.stem)
+        except Exception as exc:
+            print(f'Error loading {csv_file}: {exc}')
+
+    if not rows:
+        return pd.DataFrame(), []
+    df = pd.DataFrame(rows).fillna(0.0)
+    df['label'] = label
+    return df, names
 
 
 def align_labeled_frames(items: List[Tuple[pd.DataFrame, List[str], str]]) -> Tuple[pd.DataFrame, List[str]]:
