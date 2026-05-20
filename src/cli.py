@@ -724,10 +724,8 @@ Examples:
         '--device',
         type=str,
         default='cuda',
-        help=(
-            'TabPFN 设备: cpu | cuda | cuda:N（默认 cuda；若 GPU0 显存已满可改用 cuda:1 或 '
-            'CUDA_VISIBLE_DEVICES=1 python ... --device cuda）'
-        ),
+        choices=['cpu', 'cuda'],
+        help='device to use for classification (default: cuda)'
     )
     parser_classify.add_argument(
         '--results-dir',
