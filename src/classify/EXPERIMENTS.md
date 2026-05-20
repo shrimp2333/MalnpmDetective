@@ -71,18 +71,15 @@ Outputs:
 ## 2.5 RQ2 Script-Analysis Feature Sensitivity
 
 Runs the same TabPFN out-of-fold protocol as the forward ablation, but focuses
-on the package.json / LLM-derived script-analysis features. It reports:
+on the package.json / LLM-derived script-analysis features. By default it runs
+the paper-facing `core` checks:
 
 1. `script_analysis_only`
-2. `hasMaliciousScript_only`
-3. `packageJSONRiskScore_only`
-4. `full`
-5. `full_without_script_analysis`
-6. `full_without_hasMaliciousScript`
-7. `full_without_packageJSONRiskScore`
-8. `full_without_hasMaliciousScript_and_packageJSONRiskScore`
-9. `script_analysis_without_hasMaliciousScript`
-10. `script_analysis_without_packageJSONRiskScore`
+2. `full`
+3. `full_without_script_analysis`
+4. `full_without_hasMaliciousScript`
+5. `full_without_packageJSONRiskScore`
+6. `full_without_hasMaliciousScript_and_packageJSONRiskScore`
 
 ```bash
 python src/classify/feature_ablation.py \
@@ -91,6 +88,11 @@ python src/classify/feature_ablation.py \
   --ablation-mode rq2-script \
   --skip-corr
 ```
+
+Add `--rq2-detail extended` to also run single-field diagnostics:
+`hasMaliciousScript_only`, `packageJSONRiskScore_only`,
+`script_analysis_without_hasMaliciousScript`, and
+`script_analysis_without_packageJSONRiskScore`.
 
 Outputs:
 

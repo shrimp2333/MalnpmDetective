@@ -283,6 +283,7 @@ def build_forward_feature_sets(groups: Dict[str, List[str]]) -> Dict[str, List[s
 def build_rq2_script_feature_sets(
     columns: List[str],
     groups: Dict[str, List[str]],
+    detail: str = 'core',
 ) -> Dict[str, List[str]]:
     """RQ2 checks for package.json/LLM-derived script-analysis features.
 
@@ -301,16 +302,22 @@ def build_rq2_script_feature_sets(
             'hasMaliciousScript',
             'packageJSONRiskScore',
         ],
-        'script_analysis_without_hasMaliciousScript': ['hasMaliciousScript'],
-        'script_analysis_without_packageJSONRiskScore': ['packageJSONRiskScore'],
     }
 
     feature_sets: Dict[str, List[str]] = {
         'script_analysis_only': _unique_columns([script]),
-        'hasMaliciousScript_only': [c for c in ['hasMaliciousScript'] if c in all_cols],
-        'packageJSONRiskScore_only': [c for c in ['packageJSONRiskScore'] if c in all_cols],
         'full': all_cols,
     }
+
+    if detail == 'extended':
+        feature_sets.update({
+            'hasMaliciousScript_only': [c for c in ['hasMaliciousScript'] if c in all_cols],
+            'packageJSONRiskScore_only': [c for c in ['packageJSONRiskScore'] if c in all_cols],
+        })
+        drop_specs.update({
+            'script_analysis_without_hasMaliciousScript': ['hasMaliciousScript'],
+            'script_analysis_without_packageJSONRiskScore': ['packageJSONRiskScore'],
+        })
 
     all_set = set(all_cols)
     script_set = set(script)
@@ -463,8 +470,9 @@ def run_leave_group_out_ablation(
     n_splits: int,
     device: str,
     random_state: int,
+    full_baseline: Dict[str, float] | None = None,
 ) -> Dict[str, Any]:
-    baseline = oof_f1_scores(X, y, n_splits, device, random_state)
+    baseline = full_baseline or oof_f1_scores(X, y, n_splits, device, random_state)
     rows = []
 
     for name, cols in groups.items():
@@ -506,6 +514,7 @@ def run_leave_group_out_ablation(
 
     return {
         'baseline': baseline,
+        'baseline_reused': full_baseline is not None,
         'ablation_groups': rows,
         'n_splits': n_splits,
         'random_state': random_state,
@@ -519,10 +528,12 @@ def run_rq2_script_feature_checks(
     n_splits: int,
     device: str,
     random_state: int,
+    detail: str = 'core',
+    full_baseline: Dict[str, float] | None = None,
 ) -> Dict[str, Any]:
-    feature_sets = build_rq2_script_feature_sets(list(X.columns), groups)
+    feature_sets = build_rq2_script_feature_sets(list(X.columns), groups, detail=detail)
     rows: List[Dict[str, Any]] = []
-    full_metrics: Dict[str, float] | None = None
+    full_metrics: Dict[str, float] | None = full_baseline
 
     for name, cols in feature_sets.items():
         use_cols = [c for c in cols if c in X.columns]
@@ -533,6 +544,17 @@ def run_rq2_script_feature_checks(
                 'skipped': True,
                 'reason': 'no columns in dataset',
             })
+            continue
+
+        if name == 'full' and full_baseline is not None:
+            row = {
+                'feature_set': name,
+                'n_columns': len(use_cols),
+                'columns': use_cols,
+                'reused_from': 'existing_full_baseline',
+                **full_baseline,
+            }
+            rows.append(row)
             continue
 
         print(f'  Running RQ2 feature set {name} ({len(use_cols)} columns)...', flush=True)
@@ -563,6 +585,7 @@ def run_rq2_script_feature_checks(
         'full_baseline': full_metrics,
         'feature_sets': rows,
         'script_analysis_columns': groups.get('script_analysis', []),
+        'detail': detail,
         'n_splits': n_splits,
         'random_state': random_state,
     }
@@ -611,6 +634,13 @@ def main() -> None:
             'all = run all ablations'
         ),
     )
+    parser.add_argument(
+        '--rq2-detail',
+        type=str,
+        default='core',
+        choices=['core', 'extended'],
+        help='core runs the paper-facing RQ2 checks; extended also runs single-field diagnostics',
+    )
     args = parser.parse_args()
 
     out_dir = Path(args.output_dir)
@@ -652,6 +682,7 @@ def main() -> None:
             f'Running TabPFN OOF ablation ({args.n_splits}-fold, device={args.device}, '
             f'mode={args.ablation_mode}) ...'
         )
+        reusable_full_baseline = None
 
         if args.ablation_mode in ('forward', 'all'):
             forward = run_forward_ablation(X, y, groups, args.n_splits, args.device, args.random_state)
@@ -687,7 +718,25 @@ def main() -> None:
                         )
 
         if args.ablation_mode in ('leave-group-out', 'all'):
-            leave = run_leave_group_out_ablation(X, y, groups, args.n_splits, args.device, args.random_state)
+            if reusable_full_baseline is None and 'forward_ablation' in report:
+                for row in report['forward_ablation'].get('feature_sets', []):
+                    if row.get('feature_set') == 'full' and not row.get('skipped'):
+                        reusable_full_baseline = {
+                            'f1_weighted': row['f1_weighted'],
+                            'f1_macro': row['f1_macro'],
+                            'f1_malicious': row['f1_malicious'],
+                            'f1_benign': row['f1_benign'],
+                        }
+                        break
+            leave = run_leave_group_out_ablation(
+                X,
+                y,
+                groups,
+                args.n_splits,
+                args.device,
+                args.random_state,
+                full_baseline=reusable_full_baseline,
+            )
             report['leave_group_out_ablation'] = leave
             leave_path = out_dir / 'leave_group_out_ablation_results.json'
             with open(leave_path, 'w', encoding='utf-8') as f:
@@ -712,8 +761,28 @@ def main() -> None:
                     f"ΔF1_mal={row['delta_f1_malicious']:+.6f}"
                 )
 
+        if reusable_full_baseline is None and 'forward_ablation' in report:
+            for row in report['forward_ablation'].get('feature_sets', []):
+                if row.get('feature_set') == 'full' and not row.get('skipped'):
+                    reusable_full_baseline = {
+                        'f1_weighted': row['f1_weighted'],
+                        'f1_macro': row['f1_macro'],
+                        'f1_malicious': row['f1_malicious'],
+                        'f1_benign': row['f1_benign'],
+                    }
+                    break
+
         if args.ablation_mode in ('rq2-script', 'all'):
-            rq2 = run_rq2_script_feature_checks(X, y, groups, args.n_splits, args.device, args.random_state)
+            rq2 = run_rq2_script_feature_checks(
+                X,
+                y,
+                groups,
+                args.n_splits,
+                args.device,
+                args.random_state,
+                detail=args.rq2_detail,
+                full_baseline=reusable_full_baseline,
+            )
             report['rq2_script_feature_checks'] = rq2
             rq2_path = out_dir / 'rq2_script_feature_results.json'
             with open(rq2_path, 'w', encoding='utf-8') as f:
