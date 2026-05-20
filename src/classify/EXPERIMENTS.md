@@ -68,6 +68,35 @@ Outputs:
 - `package_json_feature_distribution<N>.csv`
 - `package_json_risk_score_bins<N>.csv`
 
+## 2.5 RQ2 Script-Analysis Feature Sensitivity
+
+Runs the same TabPFN out-of-fold protocol as the forward ablation, but focuses
+on the package.json / LLM-derived script-analysis features. It reports:
+
+1. `script_analysis_only`
+2. `hasMaliciousScript_only`
+3. `packageJSONRiskScore_only`
+4. `full`
+5. `full_without_script_analysis`
+6. `full_without_hasMaliciousScript`
+7. `full_without_packageJSONRiskScore`
+8. `full_without_hasMaliciousScript_and_packageJSONRiskScore`
+9. `script_analysis_without_hasMaliciousScript`
+10. `script_analysis_without_packageJSONRiskScore`
+
+```bash
+python src/classify/feature_ablation.py \
+  --benign-dir /path/to/data/features/unzip_benign \
+  --malicious-dir /path/to/data/features/unzip_malicious \
+  --ablation-mode rq2-script \
+  --skip-corr
+```
+
+Outputs:
+
+- `rq2_script_feature_results.json`
+- `ablation_results.json`
+
 ## 3. Obfuscation Feature Distribution
 
 Summarizes obfuscation features over benign, natural malicious, and optionally

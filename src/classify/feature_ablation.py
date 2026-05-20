@@ -4,6 +4,7 @@ Feature redundancy analysis:
 - Spearman correlation matrix
 - Forward ablation with 6 paper-facing feature sets
 - Optional leave-group-out ablation for diagnostics
+- RQ2 package.json script-analysis feature sensitivity checks
 
 The forward ablation is the main experiment for the paper:
 1. legacy_static_flags
@@ -279,6 +280,51 @@ def build_forward_feature_sets(groups: Dict[str, List[str]]) -> Dict[str, List[s
     }
 
 
+def build_rq2_script_feature_sets(
+    columns: List[str],
+    groups: Dict[str, List[str]],
+) -> Dict[str, List[str]]:
+    """RQ2 checks for package.json/LLM-derived script-analysis features.
+
+    These sets answer two paper-facing questions:
+    1. How predictive are the script-analysis features by themselves?
+    2. Does the full model collapse when the group, or a key field, is removed?
+    """
+    all_cols = list(columns)
+    script = groups.get('script_analysis', [])
+
+    drop_specs: Dict[str, List[str]] = {
+        'full_without_script_analysis': script,
+        'full_without_hasMaliciousScript': ['hasMaliciousScript'],
+        'full_without_packageJSONRiskScore': ['packageJSONRiskScore'],
+        'full_without_hasMaliciousScript_and_packageJSONRiskScore': [
+            'hasMaliciousScript',
+            'packageJSONRiskScore',
+        ],
+        'script_analysis_without_hasMaliciousScript': ['hasMaliciousScript'],
+        'script_analysis_without_packageJSONRiskScore': ['packageJSONRiskScore'],
+    }
+
+    feature_sets: Dict[str, List[str]] = {
+        'script_analysis_only': _unique_columns([script]),
+        'hasMaliciousScript_only': [c for c in ['hasMaliciousScript'] if c in all_cols],
+        'packageJSONRiskScore_only': [c for c in ['packageJSONRiskScore'] if c in all_cols],
+        'full': all_cols,
+    }
+
+    all_set = set(all_cols)
+    script_set = set(script)
+    for name, drops in drop_specs.items():
+        existing_drops = {c for c in drops if c in all_set}
+        if name.startswith('script_analysis_without_'):
+            base = script_set
+        else:
+            base = all_set
+        feature_sets[name] = [c for c in all_cols if c in base and c not in existing_drops]
+
+    return feature_sets
+
+
 def spearman_correlation_matrix(
     X: pd.DataFrame,
     high_corr_threshold: float = 0.85,
@@ -466,6 +512,62 @@ def run_leave_group_out_ablation(
     }
 
 
+def run_rq2_script_feature_checks(
+    X: pd.DataFrame,
+    y: pd.Series,
+    groups: Dict[str, List[str]],
+    n_splits: int,
+    device: str,
+    random_state: int,
+) -> Dict[str, Any]:
+    feature_sets = build_rq2_script_feature_sets(list(X.columns), groups)
+    rows: List[Dict[str, Any]] = []
+    full_metrics: Dict[str, float] | None = None
+
+    for name, cols in feature_sets.items():
+        use_cols = [c for c in cols if c in X.columns]
+        if not use_cols:
+            rows.append({
+                'feature_set': name,
+                'n_columns': 0,
+                'skipped': True,
+                'reason': 'no columns in dataset',
+            })
+            continue
+
+        print(f'  Running RQ2 feature set {name} ({len(use_cols)} columns)...', flush=True)
+        metrics = oof_f1_scores(
+            X[use_cols], y, n_splits, device, random_state, fold_prefix=f'    [RQ2 {name}]'
+        )
+        if name == 'full':
+            full_metrics = metrics
+
+        row: Dict[str, Any] = {
+            'feature_set': name,
+            'n_columns': len(use_cols),
+            'columns': use_cols,
+            **metrics,
+        }
+        rows.append(row)
+        cleanup_gpu(device)
+
+    if full_metrics is not None:
+        for row in rows:
+            if row.get('skipped') or row['feature_set'] == 'full':
+                continue
+            row['delta_vs_full_f1_weighted'] = row['f1_weighted'] - full_metrics['f1_weighted']
+            row['delta_vs_full_f1_macro'] = row['f1_macro'] - full_metrics['f1_macro']
+            row['delta_vs_full_f1_malicious'] = row['f1_malicious'] - full_metrics['f1_malicious']
+
+    return {
+        'full_baseline': full_metrics,
+        'feature_sets': rows,
+        'script_analysis_columns': groups.get('script_analysis', []),
+        'n_splits': n_splits,
+        'random_state': random_state,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description='Spearman correlation matrix + forward ablation (TabPFN OOF F1)'
@@ -501,8 +603,13 @@ def main() -> None:
         '--ablation-mode',
         type=str,
         default='forward',
-        choices=['forward', 'leave-group-out', 'all'],
-        help='forward = paper-facing 6-set ablation; leave-group-out = diagnostic; all = both',
+        choices=['forward', 'leave-group-out', 'rq2-script', 'all'],
+        help=(
+            'forward = paper-facing 6-set ablation; '
+            'leave-group-out = diagnostic; '
+            'rq2-script = package.json/LLM feature sensitivity checks; '
+            'all = run all ablations'
+        ),
     )
     args = parser.parse_args()
 
@@ -604,6 +711,41 @@ def main() -> None:
                     f"ΔF1_w={row['delta_f1_weighted']:+.6f}  "
                     f"ΔF1_mal={row['delta_f1_malicious']:+.6f}"
                 )
+
+        if args.ablation_mode in ('rq2-script', 'all'):
+            rq2 = run_rq2_script_feature_checks(X, y, groups, args.n_splits, args.device, args.random_state)
+            report['rq2_script_feature_checks'] = rq2
+            rq2_path = out_dir / 'rq2_script_feature_results.json'
+            with open(rq2_path, 'w', encoding='utf-8') as f:
+                json.dump(report, f, indent=2)
+            print(f'[OK] RQ2 script-analysis feature results: {rq2_path}')
+
+            b = rq2['full_baseline']
+            if b is not None:
+                print()
+                print('RQ2 full baseline:')
+                print(f"  F1 weighted: {b['f1_weighted']:.6f}")
+                print(f"  F1 macro:    {b['f1_macro']:.6f}")
+                print(f"  F1 malicious:{b['f1_malicious']:.6f}")
+            print()
+            print('RQ2 script-analysis checks:')
+            for row in rq2['feature_sets']:
+                if row.get('skipped'):
+                    print(f"  {row['feature_set']}: SKIPPED - {row.get('reason', '')}")
+                    continue
+                if row['feature_set'] == 'full':
+                    print(
+                        f"  {row['feature_set']}: {row['n_columns']} cols | "
+                        f"F1_w={row['f1_weighted']:.6f}  F1_mal={row['f1_malicious']:.6f}"
+                    )
+                else:
+                    delta = row.get('delta_vs_full_f1_malicious')
+                    delta_text = '' if delta is None else f"  dF1_mal_vs_full={delta:+.6f}"
+                    print(
+                        f"  {row['feature_set']}: {row['n_columns']} cols | "
+                        f"F1_w={row['f1_weighted']:.6f}  F1_mal={row['f1_malicious']:.6f}"
+                        f"{delta_text}"
+                    )
 
         report_path = out_dir / 'ablation_results.json'
         with open(report_path, 'w', encoding='utf-8') as f:
