@@ -1,5 +1,6 @@
 # Local / large datasets (regenerate or fetch separately)
 /data/
+/outputs/
 
 # Python
 __pycache__/
