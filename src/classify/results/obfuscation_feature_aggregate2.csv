@@ -1,0 +1,4 @@
+source,label,n_samples,n_any_obfuscation_feature,any_obfuscation_feature_rate,mean_positive_obfuscation_feature_count,median_positive_obfuscation_feature_count
+benign,benign,3243,30,0.009250693802035153,0.010175763182238668,0.0
+malicious_1,malicious,3258,330,0.10128913443830571,0.1279926335174954,0.0
+malicious_2,malicious,221,13,0.058823529411764705,0.06787330316742081,0.0

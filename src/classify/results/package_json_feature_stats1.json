@@ -1,0 +1,214 @@
+{
+  "experiment": "package_json_feature_distribution",
+  "features": [
+    "hasMaliciousScript",
+    "hasInstallScript",
+    "packageJSONRiskScore",
+    "potentialTyposquattingPacName"
+  ],
+  "existing_features": [
+    "hasMaliciousScript",
+    "hasInstallScript",
+    "packageJSONRiskScore",
+    "potentialTyposquattingPacName"
+  ],
+  "missing_features": [],
+  "n_samples": 6501,
+  "label_counts": {
+    "malicious": 3258,
+    "benign": 3243
+  },
+  "feature_distribution": [
+    {
+      "feature": "hasMaliciousScript",
+      "label": "benign",
+      "n_samples": 3243,
+      "n_positive": 2,
+      "positive_rate": 0.0006167129201356768,
+      "positive_rule": "hasMaliciousScript > 0",
+      "column_present": true,
+      "mean": 0.0006167129201356768,
+      "std": 0.024826046509861664,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "hasMaliciousScript",
+      "label": "malicious",
+      "n_samples": 3258,
+      "n_positive": 2884,
+      "positive_rate": 0.8852056476365868,
+      "positive_rule": "hasMaliciousScript > 0",
+      "column_present": true,
+      "mean": 0.8852056476365868,
+      "std": 0.31877360152446393,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0
+    },
+    {
+      "feature": "hasInstallScript",
+      "label": "benign",
+      "n_samples": 3243,
+      "n_positive": 73,
+      "positive_rate": 0.022510021584952206,
+      "positive_rule": "hasInstallScript > 0",
+      "column_present": true,
+      "mean": 0.022510021584952206,
+      "std": 0.14833516276728584,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "hasInstallScript",
+      "label": "malicious",
+      "n_samples": 3258,
+      "n_positive": 2857,
+      "positive_rate": 0.8769183548189073,
+      "positive_rule": "hasInstallScript > 0",
+      "column_present": true,
+      "mean": 0.8769183548189073,
+      "std": 0.3285309023525919,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 1.0,
+      "max": 1.0
+    },
+    {
+      "feature": "packageJSONRiskScore",
+      "label": "benign",
+      "n_samples": 3243,
+      "n_positive": 2,
+      "positive_rate": 0.0006167129201356768,
+      "positive_rule": "packageJSONRiskScore >= 7",
+      "column_present": true,
+      "mean": 0.1606537156953438,
+      "std": 0.6615513155570328,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 8.0
+    },
+    {
+      "feature": "packageJSONRiskScore",
+      "label": "malicious",
+      "n_samples": 3258,
+      "n_positive": 2878,
+      "positive_rate": 0.8833640270104358,
+      "positive_rule": "packageJSONRiskScore >= 7",
+      "column_present": true,
+      "mean": 8.189686924493554,
+      "std": 2.386063837920515,
+      "min": 0.0,
+      "p25": 8.0,
+      "median": 9.0,
+      "p75": 9.0,
+      "max": 10.0
+    },
+    {
+      "feature": "potentialTyposquattingPacName",
+      "label": "benign",
+      "n_samples": 3243,
+      "n_positive": 46,
+      "positive_rate": 0.014184397163120567,
+      "positive_rule": "potentialTyposquattingPacName > 0",
+      "column_present": true,
+      "mean": 0.014184397163120567,
+      "std": 0.1182505815640643,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "potentialTyposquattingPacName",
+      "label": "malicious",
+      "n_samples": 3258,
+      "n_positive": 1278,
+      "positive_rate": 0.39226519337016574,
+      "positive_rule": "potentialTyposquattingPacName > 0",
+      "column_present": true,
+      "mean": 0.39226519337016574,
+      "std": 0.48825527282399345,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 1.0,
+      "max": 1.0
+    }
+  ],
+  "risk_score_bins": [
+    {
+      "label": "benign",
+      "risk_score_bin": "0",
+      "n_samples": 3243,
+      "count": 2989,
+      "rate": 0.921677459142769
+    },
+    {
+      "label": "benign",
+      "risk_score_bin": "1-3",
+      "n_samples": 3243,
+      "count": 217,
+      "rate": 0.06691335183472094
+    },
+    {
+      "label": "benign",
+      "risk_score_bin": "4-6",
+      "n_samples": 3243,
+      "count": 35,
+      "rate": 0.010792476102374344
+    },
+    {
+      "label": "benign",
+      "risk_score_bin": "7-10",
+      "n_samples": 3243,
+      "count": 2,
+      "rate": 0.0006167129201356768
+    },
+    {
+      "label": "malicious",
+      "risk_score_bin": "0",
+      "n_samples": 3258,
+      "count": 125,
+      "rate": 0.0383670963781461
+    },
+    {
+      "label": "malicious",
+      "risk_score_bin": "1-3",
+      "n_samples": 3258,
+      "count": 155,
+      "rate": 0.04757519950890117
+    },
+    {
+      "label": "malicious",
+      "risk_score_bin": "4-6",
+      "n_samples": 3258,
+      "count": 100,
+      "rate": 0.030693677102516883
+    },
+    {
+      "label": "malicious",
+      "risk_score_bin": "7-10",
+      "n_samples": 3258,
+      "count": 2878,
+      "rate": 0.8833640270104358
+    }
+  ],
+  "run_id": 3,
+  "results_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results",
+  "results_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results/package_json_feature_stats3.json",
+  "distribution_csv_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results/package_json_feature_distribution3.csv",
+  "risk_score_bins_csv_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/classify/results/package_json_risk_score_bins3.csv"
+}

@@ -1,0 +1,10 @@
+feature_a,feature_b,spearman_r
+.mov,.tif,1.0
+obfPacker,useEval,1.0
+obfHexExec,obfHexModule,0.9427364368273
+.crt,.key,0.9353629095467599
+hasMaliciousScript,packageJSONRiskScore,0.9199289585966272
+count_buffer_from,useBuffer,0.9074884264188428
+hasInstallScript,hasMaliciousScript,0.9067595832121512
+hasInstallScript,packageJSONRiskScore,0.9007323033893823
+.eot,.woff,0.8662403136692594

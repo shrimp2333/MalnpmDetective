@@ -1,0 +1,9 @@
+feature,label,n_samples,n_positive,positive_rate,positive_rule,column_present,mean,std,min,p25,median,p75,max
+hasMaliciousScript,benign,3243,2,0.0006167129201356768,hasMaliciousScript > 0,True,0.0006167129201356768,0.024826046509861664,0.0,0.0,0.0,0.0,1.0
+hasMaliciousScript,malicious,3479,2884,0.8289738430583501,hasMaliciousScript > 0,True,0.8289738430583501,0.37653181881936626,0.0,1.0,1.0,1.0,1.0
+hasInstallScript,benign,3243,73,0.022510021584952206,hasInstallScript > 0,True,0.022510021584952206,0.14833516276728584,0.0,0.0,0.0,0.0,1.0
+hasInstallScript,malicious,3479,2894,0.8318482322506467,hasInstallScript > 0,True,0.8318482322506467,0.37400100367795913,0.0,1.0,1.0,1.0,1.0
+packageJSONRiskScore,benign,3243,2,0.0006167129201356768,packageJSONRiskScore >= 7,True,0.1606537156953438,0.6615513155570328,0.0,0.0,0.0,0.0,8.0
+packageJSONRiskScore,malicious,3479,2878,0.8272492095429721,packageJSONRiskScore >= 7,True,7.781258982466226,2.829876844758102,0.0,8.0,9.0,9.0,10.0
+potentialTyposquattingPacName,benign,3243,46,0.014184397163120567,potentialTyposquattingPacName > 0,True,0.014184397163120567,0.1182505815640643,0.0,0.0,0.0,0.0,1.0
+potentialTyposquattingPacName,malicious,3479,1326,0.38114400689853406,potentialTyposquattingPacName > 0,True,0.38114400689853406,0.4856678421553812,0.0,0.0,0.0,1.0,1.0
