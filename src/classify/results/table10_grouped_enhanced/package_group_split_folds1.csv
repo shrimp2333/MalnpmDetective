@@ -1,0 +1,11 @@
+fold,n_train_samples,n_test_samples,n_train_groups,n_test_groups,accuracy,train_label_counts,test_label_counts
+1,6076,646,4716,522,0.9876160990712074,"{'benign': 2922, 'malicious': 3154}","{'benign': 321, 'malicious': 325}"
+2,6041,681,4715,523,0.986784140969163,"{'benign': 2908, 'malicious': 3133}","{'benign': 335, 'malicious': 346}"
+3,6059,663,4713,525,0.9728506787330317,"{'benign': 2921, 'malicious': 3138}","{'benign': 322, 'malicious': 341}"
+4,6097,625,4713,525,0.9808,"{'benign': 2915, 'malicious': 3182}","{'benign': 328, 'malicious': 297}"
+5,6092,630,4714,524,0.9825396825396825,"{'benign': 2917, 'malicious': 3175}","{'benign': 326, 'malicious': 304}"
+6,6023,699,4713,525,0.9928469241773963,"{'benign': 2916, 'malicious': 3107}","{'benign': 327, 'malicious': 372}"
+7,6038,684,4715,523,0.9897660818713451,"{'benign': 2921, 'malicious': 3117}","{'benign': 322, 'malicious': 362}"
+8,6050,672,4713,525,0.96875,"{'benign': 2937, 'malicious': 3113}","{'benign': 306, 'malicious': 366}"
+9,6041,681,4712,526,0.9691629955947136,"{'benign': 2914, 'malicious': 3127}","{'benign': 329, 'malicious': 352}"
+10,5981,741,4718,520,0.9824561403508771,"{'benign': 2916, 'malicious': 3065}","{'benign': 327, 'malicious': 414}"

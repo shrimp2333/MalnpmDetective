@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import f1_score
+from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.model_selection import StratifiedKFold
 
 
@@ -82,8 +82,6 @@ GROUP_SCRIPT_ANALYSIS: List[str] = [
 ]
 
 GROUP_OBFUSCATION: List[str] = [
-    'includeSuspiciousObfuscate',
-    'obfuscation_score',
     'obfStringArray',
     'obfPacker',
     'obfArrayJoin',
@@ -297,7 +295,9 @@ def build_rq2_script_feature_sets(
     drop_specs: Dict[str, List[str]] = {
         'full_without_script_analysis': script,
         'full_without_hasMaliciousScript': ['hasMaliciousScript'],
+        'full_without_hasInstallScript': ['hasInstallScript'],
         'full_without_packageJSONRiskScore': ['packageJSONRiskScore'],
+        'full_without_potentialTyposquattingPacName': ['potentialTyposquattingPacName'],
         'full_without_hasMaliciousScript_and_packageJSONRiskScore': [
             'hasMaliciousScript',
             'packageJSONRiskScore',
@@ -312,11 +312,19 @@ def build_rq2_script_feature_sets(
     if detail == 'extended':
         feature_sets.update({
             'hasMaliciousScript_only': [c for c in ['hasMaliciousScript'] if c in all_cols],
+            'hasInstallScript_only': [c for c in ['hasInstallScript'] if c in all_cols],
             'packageJSONRiskScore_only': [c for c in ['packageJSONRiskScore'] if c in all_cols],
+            'potentialTyposquattingPacName_only': [
+                c for c in ['potentialTyposquattingPacName'] if c in all_cols
+            ],
         })
         drop_specs.update({
             'script_analysis_without_hasMaliciousScript': ['hasMaliciousScript'],
+            'script_analysis_without_hasInstallScript': ['hasInstallScript'],
             'script_analysis_without_packageJSONRiskScore': ['packageJSONRiskScore'],
+            'script_analysis_without_potentialTyposquattingPacName': [
+                'potentialTyposquattingPacName'
+            ],
         })
 
     all_set = set(all_cols)
@@ -364,7 +372,7 @@ def spearman_correlation_matrix(
     return corr, high, meta
 
 
-def oof_f1_scores(
+def oof_detection_metrics(
     X: pd.DataFrame,
     y: pd.Series,
     n_splits: int,
@@ -372,7 +380,7 @@ def oof_f1_scores(
     random_state: int,
     *,
     fold_prefix: str = '',
-) -> Dict[str, float]:
+) -> Dict[str, float | int]:
     try:
         from tabpfn import TabPFNClassifier
     except ModuleNotFoundError as exc:
@@ -403,7 +411,21 @@ def oof_f1_scores(
 
     yt = np.array(y_true_all)
     yp = np.array(y_pred_all)
+    cm = confusion_matrix(yt, yp, labels=LABELS)
+    tn, fp, fn, tp = [int(x) for x in cm.ravel()]
     return {
+        'precision': float(
+            precision_score(yt, yp, pos_label='malicious', zero_division=0)
+        ),
+        'recall': float(recall_score(yt, yp, pos_label='malicious', zero_division=0)),
+        'f1_score': float(
+            f1_score(yt, yp, average='binary', pos_label='malicious', zero_division=0)
+        ),
+        'tp': tp,
+        'fn': fn,
+        'tn': tn,
+        'fp': fp,
+        'n_samples': int(len(yt)),
         'f1_weighted': float(f1_score(yt, yp, average='weighted', labels=LABELS, zero_division=0)),
         'f1_macro': float(f1_score(yt, yp, average='macro', labels=LABELS, zero_division=0)),
         'f1_malicious': float(f1_score(yt, yp, average='binary', pos_label='malicious', zero_division=0)),
@@ -435,7 +457,7 @@ def run_forward_ablation(
             continue
 
         print(f'  Running feature set {name} ({len(use_cols)} columns)...', flush=True)
-        metrics = oof_f1_scores(
+        metrics = oof_detection_metrics(
             X[use_cols], y, n_splits, device, random_state, fold_prefix=f'    [{name}]'
         )
         if name == 'legacy_static_flags':
@@ -451,6 +473,7 @@ def run_forward_ablation(
             row['delta_vs_legacy_f1_weighted'] = metrics['f1_weighted'] - baseline_metrics['f1_weighted']
             row['delta_vs_legacy_f1_macro'] = metrics['f1_macro'] - baseline_metrics['f1_macro']
             row['delta_vs_legacy_f1_malicious'] = metrics['f1_malicious'] - baseline_metrics['f1_malicious']
+            row['delta_vs_legacy_f1_score'] = metrics['f1_score'] - baseline_metrics['f1_score']
         rows.append(row)
         cleanup_gpu(device)
 
@@ -472,7 +495,7 @@ def run_leave_group_out_ablation(
     random_state: int,
     full_baseline: Dict[str, float] | None = None,
 ) -> Dict[str, Any]:
-    baseline = full_baseline or oof_f1_scores(X, y, n_splits, device, random_state)
+    baseline = full_baseline or oof_detection_metrics(X, y, n_splits, device, random_state)
     rows = []
 
     for name, cols in groups.items():
@@ -496,19 +519,28 @@ def run_leave_group_out_ablation(
             continue
 
         print(f'  Dropping group {name} ({len(use_cols)} columns removed)...', flush=True)
-        metrics = oof_f1_scores(
+        metrics = oof_detection_metrics(
             X_drop, y, n_splits, device, random_state, fold_prefix=f'    [drop {name}]'
         )
         rows.append({
             'group': name,
             'n_columns_removed': len(use_cols),
             'columns_removed': use_cols,
+            'precision': metrics['precision'],
+            'recall': metrics['recall'],
+            'f1_score': metrics['f1_score'],
+            'tp': metrics['tp'],
+            'fn': metrics['fn'],
+            'tn': metrics['tn'],
+            'fp': metrics['fp'],
+            'n_samples': metrics['n_samples'],
             'f1_weighted': metrics['f1_weighted'],
             'f1_macro': metrics['f1_macro'],
             'f1_malicious': metrics['f1_malicious'],
             'delta_f1_weighted': metrics['f1_weighted'] - baseline['f1_weighted'],
             'delta_f1_macro': metrics['f1_macro'] - baseline['f1_macro'],
             'delta_f1_malicious': metrics['f1_malicious'] - baseline['f1_malicious'],
+            'delta_f1_score': metrics['f1_score'] - baseline['f1_score'],
         })
         cleanup_gpu(device)
 
@@ -558,7 +590,7 @@ def run_rq2_script_feature_checks(
             continue
 
         print(f'  Running RQ2 feature set {name} ({len(use_cols)} columns)...', flush=True)
-        metrics = oof_f1_scores(
+        metrics = oof_detection_metrics(
             X[use_cols], y, n_splits, device, random_state, fold_prefix=f'    [RQ2 {name}]'
         )
         if name == 'full':
@@ -580,6 +612,7 @@ def run_rq2_script_feature_checks(
             row['delta_vs_full_f1_weighted'] = row['f1_weighted'] - full_metrics['f1_weighted']
             row['delta_vs_full_f1_macro'] = row['f1_macro'] - full_metrics['f1_macro']
             row['delta_vs_full_f1_malicious'] = row['f1_malicious'] - full_metrics['f1_malicious']
+            row['delta_vs_full_f1_score'] = row['f1_score'] - full_metrics['f1_score']
 
     return {
         'full_baseline': full_metrics,
@@ -589,6 +622,29 @@ def run_rq2_script_feature_checks(
         'n_splits': n_splits,
         'random_state': random_state,
     }
+
+
+def write_metric_rows_csv(rows: List[Dict[str, Any]], path: Path, name_key: str = 'feature_set') -> None:
+    out_rows: List[Dict[str, Any]] = []
+    for row in rows:
+        if row.get('skipped'):
+            continue
+        out_rows.append({
+            name_key: row.get(name_key),
+            'n_columns': row.get('n_columns', row.get('n_columns_removed')),
+            'precision': row.get('precision'),
+            'recall': row.get('recall'),
+            'f1_score': row.get('f1_score'),
+            'fn': row.get('fn'),
+            'fp': row.get('fp'),
+            'tp': row.get('tp'),
+            'tn': row.get('tn'),
+            'delta_f1_score': row.get(
+                'delta_vs_full_f1_score',
+                row.get('delta_vs_legacy_f1_score', row.get('delta_f1_score')),
+            ),
+        })
+    pd.DataFrame(out_rows).to_csv(path, index=False)
 
 
 def main() -> None:
@@ -691,6 +747,10 @@ def main() -> None:
             with open(forward_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2)
             print(f'[OK] Forward ablation results: {forward_path}')
+            write_metric_rows_csv(
+                forward['feature_sets'],
+                out_dir / 'forward_ablation_metrics.csv',
+            )
 
             b = forward['baseline']
             if b is not None:
@@ -722,6 +782,14 @@ def main() -> None:
                 for row in report['forward_ablation'].get('feature_sets', []):
                     if row.get('feature_set') == 'full' and not row.get('skipped'):
                         reusable_full_baseline = {
+                            'precision': row['precision'],
+                            'recall': row['recall'],
+                            'f1_score': row['f1_score'],
+                            'tp': row['tp'],
+                            'fn': row['fn'],
+                            'tn': row['tn'],
+                            'fp': row['fp'],
+                            'n_samples': row['n_samples'],
                             'f1_weighted': row['f1_weighted'],
                             'f1_macro': row['f1_macro'],
                             'f1_malicious': row['f1_malicious'],
@@ -742,6 +810,11 @@ def main() -> None:
             with open(leave_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2)
             print(f'[OK] Leave-group-out results: {leave_path}')
+            write_metric_rows_csv(
+                leave['ablation_groups'],
+                out_dir / 'leave_group_out_metrics.csv',
+                name_key='group',
+            )
 
             b = leave['baseline']
             print()
@@ -765,6 +838,14 @@ def main() -> None:
             for row in report['forward_ablation'].get('feature_sets', []):
                 if row.get('feature_set') == 'full' and not row.get('skipped'):
                     reusable_full_baseline = {
+                        'precision': row['precision'],
+                        'recall': row['recall'],
+                        'f1_score': row['f1_score'],
+                        'tp': row['tp'],
+                        'fn': row['fn'],
+                        'tn': row['tn'],
+                        'fp': row['fp'],
+                        'n_samples': row['n_samples'],
                         'f1_weighted': row['f1_weighted'],
                         'f1_macro': row['f1_macro'],
                         'f1_malicious': row['f1_malicious'],
@@ -788,6 +869,10 @@ def main() -> None:
             with open(rq2_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2)
             print(f'[OK] RQ2 script-analysis feature results: {rq2_path}')
+            write_metric_rows_csv(
+                rq2['feature_sets'],
+                out_dir / 'rq2_script_feature_metrics.csv',
+            )
 
             b = rq2['full_baseline']
             if b is not None:

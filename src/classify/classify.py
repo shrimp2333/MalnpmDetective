@@ -237,6 +237,29 @@ def align_feature_matrices(
     )
 
 
+def detection_summary_from_predictions(y_true: List[str], y_pred: List[str]) -> dict:
+    report = classification_report(
+        y_true,
+        y_pred,
+        labels=['benign', 'malicious'],
+        target_names=['benign', 'malicious'],
+        output_dict=True,
+        zero_division=0,
+    )
+    cm = confusion_matrix(y_true, y_pred, labels=['benign', 'malicious'])
+    tn, fp, fn, tp = [int(x) for x in cm.ravel()]
+    mal = report['malicious']
+    return {
+        'precision': float(mal['precision']),
+        'recall': float(mal['recall']),
+        'f1_score': float(mal['f1-score']),
+        'tp': tp,
+        'fn': fn,
+        'tn': tn,
+        'fp': fp,
+    }
+
+
 def predict_on_unknown(
     benign_dir: str,
     malicious_dirs: Union[str, List[str]],
@@ -428,6 +451,7 @@ def cross_validate_classification(X: pd.DataFrame, y: pd.Series, package_names: 
         'overall_accuracy': float(accuracy),
         'classification_report': report,
         'confusion_matrix': cm.tolist(),
+        'detection_summary': detection_summary_from_predictions(all_y_true, all_y_pred),
         'n_splits': n_splits,
         'n_samples': len(X),
         'n_features': len(X.columns),
@@ -678,4 +702,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

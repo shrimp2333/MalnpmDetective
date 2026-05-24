@@ -199,6 +199,29 @@ def summarize_groups(groups: Sequence[str], y: pd.Series) -> Dict[str, Any]:
     }
 
 
+def detection_summary_from_predictions(y_true: List[str], y_pred: List[str]) -> Dict[str, Any]:
+    report = classification_report(
+        y_true,
+        y_pred,
+        labels=LABELS,
+        target_names=LABELS,
+        output_dict=True,
+        zero_division=0,
+    )
+    cm = confusion_matrix(y_true, y_pred, labels=LABELS)
+    tn, fp, fn, tp = [int(x) for x in cm.ravel()]
+    mal = report['malicious']
+    return {
+        'precision': float(mal['precision']),
+        'recall': float(mal['recall']),
+        'f1_score': float(mal['f1-score']),
+        'tp': tp,
+        'fn': fn,
+        'tn': tn,
+        'fp': fp,
+    }
+
+
 def run_grouped_cv(
     X: pd.DataFrame,
     y: pd.Series,
@@ -327,6 +350,7 @@ def run_grouped_cv(
         'overall_accuracy': float(accuracy_score(all_true, all_pred)),
         'classification_report': report,
         'confusion_matrix': cm.tolist(),
+        'detection_summary': detection_summary_from_predictions(all_true, all_pred),
     }
     return results, misclassified
 
@@ -398,9 +422,12 @@ def main() -> None:
 
     print('=' * 60)
     print('PACKAGE-GROUPED CV RESULTS')
-    print(f"Accuracy: {results['overall_accuracy']:.4f}")
-    print(f"Macro F1: {results['classification_report']['macro avg']['f1-score']:.4f}")
-    print(f"Malicious F1: {results['classification_report']['malicious']['f1-score']:.4f}")
+    ds = results['detection_summary']
+    print(f"Precision: {ds['precision']:.4f}")
+    print(f"Recall: {ds['recall']:.4f}")
+    print(f"F1-score: {ds['f1_score']:.4f}")
+    print(f"FN: {ds['fn']}")
+    print(f"FP: {ds['fp']}")
     print(f'Results saved to: {output_path}')
     print(f'Misclassified samples saved to: {misc_path}')
 

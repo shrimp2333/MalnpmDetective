@@ -20,6 +20,15 @@ The codebase is research-oriented and mixes Python orchestration with a Node.js/
 - `src/classify/`: TabPFN training, cross-validation, prediction, and result export.
 - `paper/`: manuscript and paper assets, not required for the runtime pipeline.
 
+## Paper Directory
+
+- `paper/manuscript/draft.md`: current Markdown manuscript. Chapter 4 is expected to be revised alongside experiment code and result files under `src/classify/`.
+- `paper/reference/`: local PDF copies of cited or closely related papers, including MalPacDetector, SpiderScan, DONAPI, AMALFI, MalTracker, CoT references, JavaScript obfuscation, LLM-based npm detection, and robust malicious package detection papers.
+- `paper/figure/`: source figures and exported PNGs for the manuscript, including the overall MalnpmDetective framework, coding-agent-assisted feature discovery workflow, and npm package structure / feature source figure.
+- `paper/sn-article-template/`: Springer Nature LaTeX article template for future manuscript conversion. It contains `sn-article.tex`, `sn-bibliography.bib`, `sn-jnl.cls`, bibliography styles under `bst/`, sample EPS/PDF files, and the template user manual.
+
+When converting `draft.md` to LaTeX or final submission files, prefer relative figure paths under `paper/figure/` and keep bibliography entries synchronized with `paper/sn-article-template/sn-bibliography.bib`.
+
 ## Primary Workflows
 
 ### 1. Feature extraction
@@ -72,6 +81,29 @@ Classification artifacts default to `src/classify/results/` unless overridden.
 - Python is required for orchestration, adversarial generation, script analysis, and classification.
 - Node.js is required for `src/featureExtract/` and the JS transforms under `src/generate_adversarial_sample/js/`.
 - The feature extractor should be compiled before running extraction workflows.
+
+## Local Research Environment
+
+- Activate the Python environment with `conda activate test` before running classification or analysis scripts.
+- Main experiment and Chapter 4 analysis code lives in `src/classify/`.
+- Non-metadata feature extraction lives in `src/featureExtract/`.
+- Metadata / `package.json` semantic analysis lives in `src/scriptAnalysis/`.
+- Manuscript draft lives in `paper/manuscript/draft.md`; Chapter 4 should stay synchronized with scripts and outputs under `src/classify/`.
+
+- features: `data/features`
+- Benign features: `data/features/unzip_benign`
+- Malicious features: `data/features/unzip_malicious`
+- Adversarial malicious features escaped: `data/features/adversarial_malicious_escaped`
+
+- Script analysis JSONs: `data/scriptAnalysis`
+
+Local dataset paths:
+
+- Benign packages: `/mnt/ssd/gongjinnan/malicious_npm/dataset/malnpmdb/unzip_benign`
+- Malicious packages: `/mnt/ssd/gongjinnan/malicious_npm/dataset/malnpmdb/unzip_malicious`
+- Adversarial malicious packages: `/mnt/ssd/gongjinnan/malicious_npm/dataset/malnpmdb/adversarial_malicious`
+
+When changing experiment code, update or regenerate the corresponding result files before revising Chapter 4. Keep the reported metric口径 explicit: dataset split, classifier, feature set, sample count, and whether adversarial hard samples are included.
 
 ## Documentation Expectations
 
