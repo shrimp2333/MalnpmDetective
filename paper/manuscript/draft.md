@@ -435,7 +435,7 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 | Adversarial query set               | -    | 3258 | RQ4 独立对抗查询                   |
 | MalnpmDB + hard adversarial samples | 3243 | 3479 | RQ4 困难样本增强                   |
 
-为评估包名与版本族隔离后的泛化能力，本文进一步构建 package-name/version grouped split。具体做法是先剥离已知对抗变换后缀，再去掉尾部 semver 版本号，并以归一化后的包名作为分组键。同一组中的良性、原始恶意或对抗恶意变体不会同时出现在训练折与测试折中。该设置覆盖 5238 个分组，其中 6 组存在跨标签共享的真实命名冲突，例如 conventional-changelog、cli、react、eslint-scope、rc 和 event-stream。需要注意的是，该包级隔离规则用于 grouped split；表 10 中的困难样本增强实验仍采用常规 10 折分层交叉验证，用于观察加入 hard malicious samples 后的整体性能变化。
+为评估包名与版本族隔离后的泛化能力，本文进一步构建 package-name/version grouped split。具体做法是先剥离已知对抗变换后缀，再去掉尾部 semver 版本号，并以归一化后的包名作为分组键。同一组中的良性、原始恶意或对抗恶意变体不会同时出现在训练折与测试折中。该设置覆盖 5238 个分组，其中 6 组存在跨标签共享的真实命名冲突，例如 conventional-changelog、cli、react、eslint-scope、rc 和 event-stream。需要注意的是，该包级隔离规则用于 grouped split；表 9 中的困难样本增强实验仍采用常规 10 折分层交叉验证，用于观察加入 hard malicious samples 后的整体性能变化。
 
 ### 4.2 RQ1：原始集上的整体检测结果
 
@@ -505,22 +505,25 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 
 该样本展示了元数据分析器如何把多个 package.json 字段中的弱线索组合为结构化风险证据。首先，包名 `xdefi-distribution-rewards` 带有明确的项目语义，可能被用于仿冒相关生态中的真实依赖；其次，版本号 `99.9.9` 明显高于常规语义版本，符合依赖混淆攻击中通过高版本抢占解析优先级的常见特征；再次，依赖声明中同时出现 `request` 与 `requests`，体现出命名相近依赖带来的 Typosquatting 风险；最后，preinstall、postinstall 和 start 等多个生命周期脚本均指向同一入口文件，使该包具备安装阶段自动触发代码的条件。上述字段单独出现时未必足以判定恶意，但它们在同一 package.json 中同时出现，会显著放大供应链风险。因此，分析器将 hasSuspiciousPackageJson、hasInstallScript 和 potentialTyposquattingPacName 均置为 true，并给出 10 分的 packageJSONRiskScore。
 
-在实现中，LLM 输入仅包含原始 package.json 内容，不包含样本路径、数据集目录名、良恶性标签、来源数据集标识或训练/测试划分信息。所有 package.json 分析结果均由逐包独立调用生成，不共享会话上下文，以避免同一批样本或同一家族样本在上下文中相互影响。本文进一步统计 hasSuspiciousPackageJson、hasInstallScript、packageJSONRiskScore 和 potentialTyposquattingPacName 四个结构化特征在良性包和原始恶意包中的分布。其中，packageJSONRiskScore 的正例判定规则为 >= 6。
+在实现中，LLM 输入仅包含原始 package.json 内容，不包含样本路径、数据集目录名、良恶性标签、来源数据集标识或训练/测试划分信息。所有 package.json 分析结果均由逐包独立调用生成，不共享会话上下文，以避免同一批样本或同一家族样本在上下文中相互影响。本文进一步统计 hasSuspiciousPackageJson、hasInstallScript、packageJSONRiskScore 和 potentialTyposquattingPacName 四个结构化特征在良性包和原始恶意包中的分布。其中，三个布尔特征以 true 为命中，packageJSONRiskScore 的取值范围为 0--10，并以 score >= 6 作为风险正例阈值。
 
-表 5 package.json 语义特征在不同样本类型中的正例率
+图 7 展示了三个布尔型 package.json 语义特征在良性包和恶意包中的命中占比。hasSuspiciousPackageJson 在良性包中的命中率为 0.0006，在恶意包中为 0.8852；hasInstallScript 在良性包和恶意包中的命中率分别为 0.0225 和 0.8769；potentialTyposquattingPacName 在良性包和恶意包中的命中率分别为 0.0142 和 0.3923。
 
-| 特征                          | 良性正例率 | 恶意正例率 | 备注                        |
-| ----------------------------- | ---------- | ---------- | --------------------------- |
-| hasSuspiciousPackageJson      | 0.0006     | 0.8852     | 布尔特征，true 为正例       |
-| hasInstallScript              | 0.0225     | 0.8769     | 布尔特征，true 为正例       |
-| packageJSONRiskScore          | 0.0006     | 0.8834     | 0--10 分，score >= 6 为正例 |
-| potentialTyposquattingPacName | 0.0142     | 0.3923     | 布尔特征，true 为正例       |
+图 7 package.json 布尔语义特征在良性包与恶意包中的命中占比
 
-统计结果表明，四个 package.json 语义特征在良性包与恶意包之间都表现出清晰分离，尤其是 hasInstallScript、hasSuspiciousPackageJson 和 packageJSONRiskScore 在恶意样本中具有较高正例率。这一现象与 NPM 恶意包常在安装阶段或导入阶段触发攻击的事实一致：大量恶意包必须通过 package.json 暴露脚本入口、入口文件、依赖关系或伪装性元数据，才能在用户安装或导入时执行攻击逻辑。
+![package_json_boolean_positive_rates](../figure/package_json_boolean_positive_rates.png)
 
-进一步地，本文检验 package.json 语义特征组是否由单个字段主导。按照与消融实验相同的 10 折分层交叉验证设置，本文对 script_analysis 特征进行单独、整体去除和单字段去除实验。后续表 6--表 10 均固定采用 MalnpmDetective(TabPFN)，并以恶意类 Precision、Recall、F1-score、FN 和 FP 作为统一指标。结果如表 6 所示。
+图 8 进一步给出了 packageJSONRiskScore 在 0--10 分上的分布。良性包主要集中在 0 分，占比为 0.9217；恶意包则主要集中在 8、9 和 10 分，其中 9 分和 10 分分别占 0.4727 和 0.2139。按照 score >= 6 作为风险正例阈值时，良性包的正例率为 0.0015，恶意包的正例率为 0.8883。
 
-表 6 package.json 语义特征组单独与去除实验
+图 8 packageJSONRiskScore 在良性包与恶意包中的分布
+
+![package_json_risk_score_distribution](../figure/package_json_risk_score_distribution.png)
+
+统计结果表明，package.json 语义特征在良性包与恶意包之间表现出清晰分离，尤其是 hasInstallScript、hasSuspiciousPackageJson 和 packageJSONRiskScore 在恶意样本中具有较高命中率或高分集中趋势。这一现象与 NPM 恶意包常在安装阶段或导入阶段触发攻击的事实一致：大量恶意包必须通过 package.json 暴露脚本入口、入口文件、依赖关系或伪装性元数据，才能在用户安装或导入时执行攻击逻辑。
+
+进一步地，本文检验 package.json 语义特征组是否由单个字段主导。按照与消融实验相同的 10 折分层交叉验证设置，本文对 script_analysis 特征进行单独、整体去除和单字段去除实验。后续表 5--表 9 均固定采用 MalnpmDetective(TabPFN)，并以恶意类 Precision、Recall、F1-score、FN 和 FP 作为统一指标。结果如表 5 所示。
+
+表 5 package.json 语义特征组单独与去除实验
 
 | 特征设置                                                       | 特征数 | Precision | Recall | F1-score | FN  | FP  |
 | -------------------------------------------------------------- | ------ | --------- | ------ | -------- | --- | --- |
@@ -533,7 +536,7 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 | full_without_potentialTyposquattingPacName                     | 141    | 0.993     | 0.980  | 0.987    | 64  | 21  |
 | full_without_hasSuspiciousPackageJson_and_packageJSONRiskScore | 140    | 0.989     | 0.977  | 0.983    | 76  | 37  |
 
-表 6 中 full 行复用表 4 的 MalnpmDetective(TabPFN) 原始集结果作为参照。该结果说明两点。第一，仅使用四个 package.json 语义特征已经可以达到 0.959 的 F1-score，表明元数据风险信号本身是 NPM 恶意包检测中的强证据来源。第二，从完整模型中去掉整个 script_analysis 组会使 F1-score 从 0.988 降至 0.965，FN 从 59 增至 181，降幅明显大于只去掉单个字段。这表明完整模型同时利用安装脚本存在性、package.json 综合可疑性、风险评分和疑似仿冒命名等多个元数据语义信号，并将其与 MalPacDetector 基础静态特征、API 行为计数、混淆模式和包级结构特征形成互补。单独去除 hasSuspiciousPackageJson、hasInstallScript、packageJSONRiskScore 或 potentialTyposquattingPacName 时性能仅小幅下降，而同时去除 hasSuspiciousPackageJson 与 packageJSONRiskScore 会带来更明显的 FN 和 FP 增加，说明综合可疑性判断与风险评分之间存在互补关系。
+表 5 中 full 行复用表 4 的 MalnpmDetective(TabPFN) 原始集结果作为参照。该结果说明两点。第一，仅使用四个 package.json 语义特征已经可以达到 0.959 的 F1-score，表明元数据风险信号本身是 NPM 恶意包检测中的强证据来源。第二，从完整模型中去掉整个 script_analysis 组会使 F1-score 从 0.988 降至 0.965，FN 从 59 增至 181，降幅明显大于只去掉单个字段。这表明完整模型同时利用安装脚本存在性、package.json 综合可疑性、风险评分和疑似仿冒命名等多个元数据语义信号，并将其与 MalPacDetector 基础静态特征、API 行为计数、混淆模式和包级结构特征形成互补。单独去除 hasSuspiciousPackageJson、hasInstallScript、packageJSONRiskScore 或 potentialTyposquattingPacName 时性能仅小幅下降，而同时去除 hasSuspiciousPackageJson 与 packageJSONRiskScore 会带来更明显的 FN 和 FP 增加，说明综合可疑性判断与风险评分之间存在互补关系。
 
 需要说明的是，package.json 语义特征的高区分度并不意味着本文方法仅依赖元数据模板完成检测。该现象首先与 NPM 恶意包的攻击触发机制有关。大量真实恶意包为了在安装后立即执行代码，会通过 preinstall、install、postinstall 或 prepare 等生命周期脚本触发恶意逻辑；另一类恶意包则通过 main、bin、exports 等入口字段在导入阶段触发载荷；此外，typosquatting、异常版本号和可疑依赖声明通常服务于骗取下载、依赖混淆或提升被解析概率。因此，package.json 本身就是恶意 NPM 包攻击面的组成部分，而不是与恶意行为无关的外部元数据。
 
@@ -545,7 +548,7 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 
 RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征组角度分析多源证据的增量贡献。本文在 6501 个原始样本上进行 10 折分层交叉验证消融实验，随机种子设为 42。为控制变量，消融实验固定采用 MalnpmDetective(TabPFN)，并采用 forward ablation 口径，从 legacy_static_flags 出发，依次加入 api_behavior_counts、script_analysis、obfuscation 和 package_structure，并保留 full 作为完整特征口径。该消融是顺序相关的前向构建实验，主要用于观察特征工程流程中各组证据被加入后的增量效果，而不是对每个特征组作顺序无关的因果归因。
 
-表 7 特征组前向消融实验结果
+表 6 特征组前向消融实验结果
 
 | 特征集合              | 特征数 | Precision | Recall | F1-score | FN  | FP  |
 | --------------------- | ------ | --------- | ------ | -------- | --- | --- |
@@ -555,7 +558,7 @@ RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征�
 | + obfuscation         | 50     | 0.995     | 0.971  | 0.983    | 93  | 16  |
 | + package_structure   | 142    | 0.993     | 0.982  | 0.988    | 58  | 21  |
 
-从增益幅度看，api_behavior_counts 使 F1-score 从 0.872 提升到 0.901，并同时减少 FN 和 FP，说明高风险 API 调用计数能够补充基础静态布尔特征。加入 script_analysis 后，F1-score 进一步提升到 0.978，FP 从 430 大幅下降到 20，表明 package.json 语义风险在区分良性安装逻辑与恶意供应链入口方面具有重要作用。obfuscation 和 package_structure 则提供稳定补充，使 FN 继续从 119 降至 58。表 7 的最后一行对应该 forward ablation 运行中的完整 142 维特征口径。
+从增益幅度看，api_behavior_counts 使 F1-score 从 0.872 提升到 0.901，并同时减少 FN 和 FP，说明高风险 API 调用计数能够补充基础静态布尔特征。加入 script_analysis 后，F1-score 进一步提升到 0.978，FP 从 430 大幅下降到 20，表明 package.json 语义风险在区分良性安装逻辑与恶意供应链入口方面具有重要作用。obfuscation 和 package_structure 则提供稳定补充，使 FN 继续从 119 降至 58。表 6 的最后一行对应该 forward ablation 运行中的完整 142 维特征口径。
 
 ### 4.5 RQ4：泛化与鲁棒性评估
 
@@ -563,7 +566,7 @@ RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征�
 
 为评估模型在包名与版本族隔离后的泛化能力，本文在 package-name/version grouped split 下重新评估完整模型。相较随机 10-fold，这一设置更接近“包族级泛化”场景，用于检验模型是否学习到跨变体稳定的检测信号。
 
-表 8 package-name/version grouped split 结果
+表 7 package-name/version grouped split 结果
 
 | 设置                                | 样本数 | 恶意样本数 | Precision | Recall | F1-score | FN  | FP  |
 | ----------------------------------- | ------ | ---------- | --------- | ------ | -------- | --- | --- |
@@ -576,7 +579,7 @@ RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征�
 
 为进一步检验模型在非 MalnpmDB 恶意样本上的召回稳定性，本文将 MalTracker 仓库公开的恶意 npm 包样本集合构造为外部恶意查询集，虽然 MalTracker 检测器在本文环境中无法正常运行，但其公开的数据集可用。实验中，MalnpmDetective(TabPFN) 仅使用清洗后的 MalnpmDB 良性包和恶意包特征进行训练，然后对 MalTracker 恶意包进行 unknown-set prediction。该设置不将 MalTracker 样本加入训练过程，因此可用于观察模型面对外部恶意包集合时的检出能力。需要注意的是，该评估集仅包含恶意样本，因此只能报告恶意类 Recall 和漏报数量，不能评估外部良性样本上的误报率或 Precision。
 
-表 9 外部 MalTracker 恶意集预测结果
+表 8 外部 MalTracker 恶意集预测结果
 
 | 查询集                | 样本数 | 训练集                               | 预测为 malicious | 预测为 benign | Recall |
 | --------------------- | ------ | ------------------------------------ | ---------------- | -------------- | ------ |
@@ -592,14 +595,14 @@ RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征�
 
 进一步地，本文将这 221 个漏报样本作为 hard malicious samples 加入训练集，再次进行 10 折交叉验证。增强前后结果如下：
 
-表 10 对抗漏报样本增强前后的交叉验证结果
+表 9 对抗漏报样本增强前后的交叉验证结果
 
 | 设置         | 样本数 | 恶意样本数 | Precision | Recall | F1-score | FN  | FP  |
 | ------------ | ------ | ---------- | --------- | ------ | -------- | --- | --- |
 | Original set | 6501   | 3258       | 0.994     | 0.982  | 0.988    | 59  | 20  |
 | Enhanced set | 6722   | 3479       | 0.994     | 0.982  | 0.988    | 63  | 21  |
 
-表 10 中 Original set 与表 4 中 MalnpmDetective(TabPFN) 对应同一原始集 10-fold 设置，用作困难样本增强前的参照。Enhanced set 将 221 个独立对抗查询中被漏报的恶意变体加入恶意样本集合后重新进行常规 10 折分层交叉验证。增强后恶意类 Precision 为 0.9939、Recall 为 0.9819、F1-score 为 0.9879，与增强前基本持平。这组结果说明，将 hard malicious samples 纳入训练与测试总体后没有破坏原有检测性能；同时，考虑到增强集恶意样本数量增加到 3479，增强后仍能保持接近 0.988 的 F1-score，表明完整特征表示对代码表面形态扰动具有一定适应能力。结合 grouped split 的结果可以看出，MalnpmDetective 的性能提升更主要来自多源证据融合本身。该结果回答 RQ4 的第三部分：在代码表面形态发生扰动时，完整模型仍能识别多数恶意变体。
+表 9 中 Original set 与表 4 中 MalnpmDetective(TabPFN) 对应同一原始集 10-fold 设置，用作困难样本增强前的参照。Enhanced set 将 221 个独立对抗查询中被漏报的恶意变体加入恶意样本集合后重新进行常规 10 折分层交叉验证。增强后恶意类 Precision 为 0.9939、Recall 为 0.9819、F1-score 为 0.9879，与增强前基本持平。这组结果说明，将 hard malicious samples 纳入训练与测试总体后没有破坏原有检测性能；同时，考虑到增强集恶意样本数量增加到 3479，增强后仍能保持接近 0.988 的 F1-score，表明完整特征表示对代码表面形态扰动具有一定适应能力。结合 grouped split 的结果可以看出，MalnpmDetective 的性能提升更主要来自多源证据融合本身。该结果回答 RQ4 的第三部分：在代码表面形态发生扰动时，完整模型仍能识别多数恶意变体。
 
 ## 5 结果与讨论 Results and Discussion
 
@@ -678,9 +681,9 @@ Huang 等人提出 SpiderScan [17]，基于图的行为建模与匹配检测恶�
 综上，现有方法在效率、语义理解和鲁棒性之间各有取舍 [10,13,16,17,18,19]。规则方法高效且可解释，但难以覆盖未知变种；机器学习方法能够融合多类特征，但依赖特征设计质量，且对混淆和供应链元数据语义的表达不足；大语言模型方法提升了语义理解能力，但若直接用于全量源码分析，会受到成本和稳定性的限制。
 与上述工作不同，MalnpmDetective 将大语言模型限定在 package.json 层面的高价值语义分析任务中，以较低成本提取安装脚本、入口字段、包名、版本和依赖配置中的供应链风险；源码侧则将 coding agent 的完整包审计能力用于离线特征发现，而不是在检测阶段持续调用 agent 分析全包。直接全包级 LLM 检测在大规模批量场景中仍面临成本和时延问题，尤其当软件包包含大量文件时，持续调用模型会产生较高 token 开销和响应延迟 [19]。因此，本文在线检测阶段通过 MalPacDetector 基础静态特征、API 行为计数、混淆模式特征、包级结构特征和监督式分类器完成可扩展的包级检测。本文还进一步引入面向 JavaScript/TypeScript 的语义保持对抗样本生成模块，用于评估检测器面对代码变种时的鲁棒性。该设计使 MalnpmDetective 不依赖单一规则或单一模型，而是通过多源证据融合覆盖恶意 NPM 包的不同攻击面。
 
-表 11 从检测粒度、LLM 使用方式、元数据建模、结构特征和鲁棒性评估等维度概括了本文与代表性工作的差异。MalPacDetector、SpiderScan 与本文分别覆盖恶意 NPM 包检测中的不同技术问题：MalPacDetector 关注如何用 LLM 从恶意源码片段中发现行为特征，SpiderScan 关注如何用行为图建模和匹配可疑行为，本文关注如何把 package.json 中的供应链语义、源码中的可计数行为、混淆形态和包级文件结构统一映射到稳定的特征向量，并检验这种融合表示在包族隔离和代码变换条件下是否仍然有效。三者的主要输入、LLM 角色、输出表示和评估重点并不相同。
+表 10 从检测粒度、LLM 使用方式、元数据建模、结构特征和鲁棒性评估等维度概括了本文与代表性工作的差异。MalPacDetector、SpiderScan 与本文分别覆盖恶意 NPM 包检测中的不同技术问题：MalPacDetector 关注如何用 LLM 从恶意源码片段中发现行为特征，SpiderScan 关注如何用行为图建模和匹配可疑行为，本文关注如何把 package.json 中的供应链语义、源码中的可计数行为、混淆形态和包级文件结构统一映射到稳定的特征向量，并检验这种融合表示在包族隔离和代码变换条件下是否仍然有效。三者的主要输入、LLM 角色、输出表示和评估重点并不相同。
 
-表 11 与代表性恶意 NPM 包检测工作的对比
+表 10 与代表性恶意 NPM 包检测工作的对比
 
 | 方法            | 主要检测对象           | LLM 使用方式                                                                            | package.json 多字段语义                              | 源码/行为建模                  | 包级结构特征                   | 代码变换鲁棒性评估                    |
 | --------------- | ---------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------ | ------------------------------ | ------------------------------------- |

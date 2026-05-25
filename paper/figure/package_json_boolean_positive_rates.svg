@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-size:13px;fill:#222}.axis{stroke:#333;stroke-width:1}.grid{stroke:#ddd;stroke-width:1;stroke-dasharray:4 4}.legend{font-size:13px}.label{font-size:12px}</style>
+<line class="grid" x1="72" y1="322.00" x2="736" y2="322.00"/>
+<text class="label" x="62" y="326.00" text-anchor="end">0.0</text>
+<line class="grid" x1="72" y1="263.60" x2="736" y2="263.60"/>
+<text class="label" x="62" y="267.60" text-anchor="end">0.2</text>
+<line class="grid" x1="72" y1="205.20" x2="736" y2="205.20"/>
+<text class="label" x="62" y="209.20" text-anchor="end">0.4</text>
+<line class="grid" x1="72" y1="146.80" x2="736" y2="146.80"/>
+<text class="label" x="62" y="150.80" text-anchor="end">0.6</text>
+<line class="grid" x1="72" y1="88.40" x2="736" y2="88.40"/>
+<text class="label" x="62" y="92.40" text-anchor="end">0.8</text>
+<line class="grid" x1="72" y1="30.00" x2="736" y2="30.00"/>
+<text class="label" x="62" y="34.00" text-anchor="end">1.0</text>
+<line class="axis" x1="72" y1="322" x2="736" y2="322"/>
+<line class="axis" x1="72" y1="30" x2="72" y2="322"/>
+<rect x="157.33" y="321.82" width="24.00" height="0.18" fill="#4C78A8"/>
+<rect x="184.00" y="63.52" width="24.00" height="258.48" fill="#F58518"/>
+<text class="label" transform="translate(182.67,346.00) rotate(-18)" text-anchor="end">hasSuspiciousPackageJson</text>
+<rect x="378.67" y="315.43" width="24.00" height="6.57" fill="#4C78A8"/>
+<rect x="405.33" y="65.94" width="24.00" height="256.06" fill="#F58518"/>
+<text class="label" transform="translate(404.00,346.00) rotate(-18)" text-anchor="end">hasInstallScript</text>
+<rect x="600.00" y="317.86" width="24.00" height="4.14" fill="#4C78A8"/>
+<rect x="626.67" y="207.46" width="24.00" height="114.54" fill="#F58518"/>
+<text class="label" transform="translate(625.33,346.00) rotate(-18)" text-anchor="end">potentialTyposquattingPacName</text>
+<text transform="translate(18,176.00) rotate(-90)" text-anchor="middle">Positive rate</text>
+<rect x="566" y="20" width="14" height="14" fill="#4C78A8"/><text class="legend" x="586" y="32">Benign</text>
+<rect x="652" y="20" width="14" height="14" fill="#F58518"/><text class="legend" x="672" y="32">Malicious</text>
+</svg>

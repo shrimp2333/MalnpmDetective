@@ -1,34 +1,80 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Figure 2" id="SbxJQreIcWQBDvgHUQeS">
-    <mxGraphModel dx="1147" dy="1680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1660" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="720" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="AKm05piMJuVMzY_yS2bz-2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=18;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;a.&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;Package-Level Sample Collection&lt;/b&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="100" width="220" x="70" y="170" as="geometry" />
+        <mxCell id="a_panel" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;b&gt;a. Package-Level&lt;br&gt;Sample Collection&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="30" y="40" width="260" height="610" as="geometry" />
         </mxCell>
-        <mxCell id="AKm05piMJuVMzY_yS2bz-3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=18;" value="&lt;font style=&quot;&quot;&gt;&lt;b style=&quot;font-size: 22px;&quot;&gt;b.&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;Agent-Assisted Package Audit&lt;/b&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="100" width="229" x="351" y="170" as="geometry" />
+        <mxCell id="b_panel" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;b&gt;b. Agent-Assisted&lt;br&gt;Package Audit&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="330" y="40" width="310" height="610" as="geometry" />
         </mxCell>
-        <mxCell id="AKm05piMJuVMzY_yS2bz-6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=18;" value="&lt;font style=&quot;&quot;&gt;&lt;b style=&quot;font-size: 22px;&quot;&gt;c.&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;Cross-Sample Pattern Generalization&lt;/b&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="100" width="250" x="640" y="170" as="geometry" />
+        <mxCell id="c_panel" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;b&gt;c. Cross-Sample&lt;br&gt;Pattern Generalization&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="680" y="40" width="300" height="610" as="geometry" />
         </mxCell>
-        <mxCell id="AKm05piMJuVMzY_yS2bz-9" edge="1" parent="1" source="AKm05piMJuVMzY_yS2bz-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;" target="AKm05piMJuVMzY_yS2bz-3" value="">
+        <mxCell id="d_panel" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;b&gt;d. Manual Feature&lt;br&gt;Selection&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="1020" y="40" width="300" height="610" as="geometry" />
+        </mxCell>
+        <mxCell id="e_panel" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=12;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;&lt;b&gt;e. Deterministic&lt;br&gt;Feature Schema&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry x="1360" y="40" width="210" height="610" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_tree" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontFamily=Courier New;fontSize=13;align=left;verticalAlign=top;spacing=10;" value="&lt;b&gt;xdefi-distribution-rewards/&lt;/b&gt;&lt;br&gt;&amp;#9500;&amp;#9472; package.json&lt;br&gt;&amp;#9500;&amp;#9472; index.js&lt;br&gt;&amp;#9492;&amp;#9472; package-lock.json" vertex="1">
+          <mxGeometry x="50" y="120" width="220" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pkg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffdf7;strokeColor=#d6a84f;strokeWidth=1.5;fontFamily=Courier New;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="package.json&lt;br&gt;name: xdefi-distribution-rewards&lt;br&gt;version: 99.9.9&lt;br&gt;scripts:&lt;br&gt;&amp;nbsp;&amp;nbsp;preinstall: node index.js&lt;br&gt;&amp;nbsp;&amp;nbsp;postinstall: node index.js&lt;br&gt;dependencies:&lt;br&gt;&amp;nbsp;&amp;nbsp;request / requests" vertex="1">
+          <mxGeometry x="50" y="255" width="220" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="a_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=8;" value="Selection cues&lt;br&gt;&amp;bull; install-time entry&lt;br&gt;&amp;bull; abnormal version&lt;br&gt;&amp;bull; dependency/name confusion&lt;br&gt;&amp;bull; package-level context available" vertex="1">
+          <mxGeometry x="50" y="455" width="220" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b_code" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontFamily=Courier New;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="index.js&lt;br&gt;os.userInfo().username&lt;br&gt;os.hostname()&lt;br&gt;dns.getServers()&lt;br&gt;JSON.stringify(data)&lt;br&gt;Buffer/Base64 encoding&lt;br&gt;http.request(options)&lt;br&gt;req.write(postData)&lt;br&gt;fs.writeFileSync(...)" vertex="1">
+          <mxGeometry x="350" y="120" width="270" height="195" as="geometry" />
+        </mxCell>
+        <mxCell id="b_audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7f7;strokeColor=#d65f5f;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=8;" value="Agent audit notes&lt;br&gt;&lt;b&gt;Entry&lt;/b&gt;: install script triggers index.js&lt;br&gt;&lt;b&gt;Sources&lt;/b&gt;: host, user, DNS, path&lt;br&gt;&lt;b&gt;Transform&lt;/b&gt;: JSON/Base64 wrapping&lt;br&gt;&lt;b&gt;Sink&lt;/b&gt;: HTTP POST to remote host&lt;br&gt;&lt;b&gt;Effect&lt;/b&gt;: local file write" vertex="1">
+          <mxGeometry x="350" y="340" width="270" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rule" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=8;" value="The agent is used only for offline audit. Its natural-language notes are not used as detection-time labels." vertex="1">
+          <mxGeometry x="350" y="535" width="270" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_patterns" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=10;" value="Generalized patterns&lt;br&gt;&lt;b&gt;P1&lt;/b&gt; Install script activates payload&lt;br&gt;&lt;b&gt;P2&lt;/b&gt; Environment fingerprint collection&lt;br&gt;&lt;b&gt;P3&lt;/b&gt; Encoded outbound exfiltration&lt;br&gt;&lt;b&gt;P4&lt;/b&gt; Ordinary APIs form behavior chain&lt;br&gt;&lt;b&gt;P5&lt;/b&gt; Package metadata amplifies risk" vertex="1">
+          <mxGeometry x="700" y="130" width="260" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c_filter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=10;" value="Retained only if the pattern is:&lt;br&gt;&amp;bull; locatable in package files&lt;br&gt;&amp;bull; observed across samples/families&lt;br&gt;&amp;bull; convertible to Boolean or count features&lt;br&gt;&amp;bull; not dominated by benign build logic" vertex="1">
+          <mxGeometry x="700" y="370" width="260" height="155" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d_map" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=9;" value="Feature mapping&lt;br&gt;&lt;b&gt;script_analysis&lt;/b&gt;&lt;br&gt;hasInstallScript&lt;br&gt;packageJSONRiskScore&lt;br&gt;&lt;br&gt;&lt;b&gt;api_behavior_counts&lt;/b&gt;&lt;br&gt;os_api_count, dns_api_count&lt;br&gt;network_api_count, file_write_count&lt;br&gt;&lt;br&gt;&lt;b&gt;obfuscation&lt;/b&gt;&lt;br&gt;base64 / encoded string patterns" vertex="1">
+          <mxGeometry x="1040" y="120" width="260" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="d_more" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fbff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=9;" value="Additional package-level features&lt;br&gt;&lt;b&gt;package_structure&lt;/b&gt;&lt;br&gt;extension counts, binary/script resources&lt;br&gt;hasSyntaxError&lt;br&gt;&lt;br&gt;Discarded candidates&lt;br&gt;&amp;bull; one-off indicators&lt;br&gt;&amp;bull; broad rules causing benign false positives" vertex="1">
+          <mxGeometry x="1040" y="405" width="260" height="165" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_vector" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=14;align=center;verticalAlign=middle;spacing=8;" value="Fixed 142-dim&lt;br&gt;package-level&lt;br&gt;feature vector" vertex="1">
+          <mxGeometry x="1390" y="135" width="150" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e_groups" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8aa7d6;strokeWidth=1.5;fontSize=13;align=left;verticalAlign=top;spacing=8;" value="Detection-time inputs&lt;br&gt;&amp;bull; legacy_static_flags&lt;br&gt;&amp;bull; api_behavior_counts&lt;br&gt;&amp;bull; script_analysis&lt;br&gt;&amp;bull; obfuscation&lt;br&gt;&amp;bull; package_structure" vertex="1">
+          <mxGeometry x="1380" y="290" width="170" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="e_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffdf7;strokeColor=#d6a84f;strokeWidth=1.5;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="No coding agent call&lt;br&gt;during detection" vertex="1">
+          <mxGeometry x="1380" y="500" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow_ab" edge="1" parent="1" source="a_panel" target="b_panel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AKm05piMJuVMzY_yS2bz-10" edge="1" parent="1" source="AKm05piMJuVMzY_yS2bz-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="AKm05piMJuVMzY_yS2bz-6" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="660" y="270" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="arrow_bc" edge="1" parent="1" source="b_panel" target="c_panel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="izDk3hhaf0nO_JkYZYRH-2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#eef6ff;strokeColor=#0b4fb3;strokeWidth=2.5;fontSize=16;fontColor=#111111;align=center;verticalAlign=top;spacingTop=18;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;d.&amp;nbsp;&lt;/b&gt;&lt;/font&gt;&lt;span style=&quot;font-size: 22px;&quot;&gt;&lt;b&gt;Manual Feature Select&lt;/b&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="100" width="250" x="950" y="170" as="geometry" />
+        <mxCell id="arrow_cd" edge="1" parent="1" source="c_panel" target="d_panel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="izDk3hhaf0nO_JkYZYRH-3" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="izDk3hhaf0nO_JkYZYRH-2" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="890" y="220" as="sourcePoint" />
-            <mxPoint x="970" y="270" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="arrow_de" edge="1" parent="1" source="d_panel" target="e_panel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0b4fb3;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
