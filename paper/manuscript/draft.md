@@ -2,7 +2,7 @@
 
 ## 摘要
 
-NPM 生态已成为现代 JavaScript 软件供应链的重要基础设施，也成为攻击者传播恶意包、实施依赖混淆和隐藏恶意载荷的高价值目标。现有恶意 NPM 包检测方法通常依赖人工定义的敏感 API、规则匹配或单一代码视角，难以同时利用 package.json 元数据、源码静态行为、混淆模式和包级结构信息。本文提出 MalnpmDetective，一种面向恶意 NPM 包检测的多源证据融合框架。该框架首先利用 zero-shot structured prompt 引导大语言模型对 package.json 进行元数据风险分析，提取安装脚本、入口字段、包名、版本号和依赖声明中的供应链风险信号；随后通过类型覆盖的离线包级审计归纳恶意包中的可迁移行为共性，并将其固化为确定性的 AST/API 行为计数、混淆模式和包级结构特征提取器；最后使用监督式分类器对特征向量进行恶意性判别。基于 MalnpmDB 及其对抗变换扩展数据集的实验结果表明，MalnpmDetective 在完整特征设置下取得约 0.986 至 0.989 的 F1-score；其中 Random Forest、TabPFN 和 XGBoost 在相同 142 维特征向量上表现接近，说明性能主要来自多源包级特征表示而非单一分类器选择。在 3258 个语义保持对抗查询样本中，完整模型将 3037 个样本判定为恶意；在 229 个外部 MalTracker 恶意包中，模型检出 220 个样本。消融实验进一步显示，MalPacDetector 基础静态特征、API 行为计数、package.json 语义特征、混淆模式和包级结构特征均对检测性能具有贡献。本文结果表明，将 package.json 元数据语义分析、包级静态特征提取与特征向量分类、面向代码变换的鲁棒性评估结合起来，有助于提升恶意 NPM 包检测的有效性与对代码变换的适应能力；同时，当前评估主要基于 MalnpmDB、外部恶意集召回验证和恶意样本变换，外部良性样本与更系统的良性混淆场景仍有待进一步扩展。
+NPM 生态是 JavaScript 软件供应链的核心基础设施，也成为恶意包传播、依赖混淆和载荷隐藏的重要目标。现有恶意 NPM 包检测方法通常依赖人工规则、敏感 API 或单一源码视角，难以同时利用 package.json 元数据、源码行为、混淆模式和包级结构信息。本文提出 MalnpmDetective，一种面向恶意 NPM 包检测的多源证据融合框架：系统使用 zero-shot structured prompt 对 package.json 进行元数据风险分析，提取安装脚本、入口字段、包名、版本号和依赖声明中的供应链信号；通过离线包级审计归纳可迁移恶意行为，并将其固化为确定性的 AST/API 行为计数、混淆模式和包级结构特征；最后使用监督式分类器完成包级恶意性判别。基于 MalnpmDB 及其对抗变换扩展数据集的实验表明，MalnpmDetective 在完整 142 维特征设置下取得约 0.986--0.989 的 F1-score，且 Random Forest、TabPFN 和 XGBoost 表现接近，说明性能主要来自多源包级特征表示而非单一分类器选择。在 3258 个语义保持对抗查询样本中，完整模型将 3037 个判定为恶意；在 229 个外部 MalTracker 恶意包中，模型检出 220 个。消融实验进一步表明，MalPacDetector 基础静态特征、API 行为计数、package.json 语义特征、混淆模式和包级结构特征均对检测性能有贡献。结果说明，融合 package.json 语义、包级静态特征和代码变换评估有助于提升恶意 NPM 包检测效果；同时，当前评估仍主要基于 MalnpmDB、外部恶意集召回验证和恶意样本变换，外部良性样本与良性混淆场景仍需进一步扩展。
 
 **关键词：** 恶意 NPM 包检测；软件供应链安全；大语言模型；静态分析；对抗样本；特征融合；包级特征
 
@@ -17,7 +17,7 @@ NPM 生态已成为现代 JavaScript 软件供应链的重要基础设施，也�
 2. 现有静态特征对源码行为强度和包结构组成之间的互补关系刻画不足。已有工作广泛使用敏感 API、库函数导入、可疑字符串、URL 正则匹配、行为图或行为序列等特征 [13,16,17,18]，能够覆盖网络通信、文件读写、动态执行和子进程调用等高风险能力；但这些信号往往以布尔规则或单一行为视角出现，缺少对 API 调用强度、API 计数分布以及包文件后缀组成的统一包级建模。对于同时存在少量高风险调用、异常二进制/脚本资源和解析失败信号的恶意包，单一 API 列表或单一结构视角难以充分表达其攻击面。
 3. 对代码混淆、代码变换等对抗手段的鲁棒性仍然不足。恶意 NPM 包常通过字符串编码、标识符重命名、动态属性访问、无效代码注入和多层包装等方式改变代码表面形态，以规避基于规则或静态学习的检测器。现有研究表明，混淆会显著影响静态机器学习 JavaScript 恶意检测器的效果[9]；与此同时，传统混淆检测器通常只能判断代码是否存在混淆，而难以区分良性构建/压缩/保护性混淆与真正服务于恶意行为隐藏的混淆。因此，仅检测“是否混淆”并不足以支撑恶意包判定，检测器还需要更细粒度地刻画混淆模式，并系统评估自身面对语义保持代码变换时的稳定性。
 
-为解决上述局限性，本文提出 MalnpmDetective，一种面向恶意 NPM 包检测的分层证据融合框架。MalnpmDetective 将语义分析、静态特征建模与鲁棒性评估分别放置在不同层级：首先，系统将 LLM 限定在 package.json 中高语义密度的供应链元数据上，进行结构化风险分析，提取安装脚本、入口配置、依赖声明、包名和描述信息中的全局恶意性证据；其次，在离线特征设计阶段，本文参考 MalPacDetector 的特征发现思路，对覆盖不同恶意类型和可疑入口线索的 NPM 包进行包级审计，归纳代码结构、依赖关系、入口路径和真实行为模式，并将这些分析结果固化为可自动执行的 AST/API 行为计数、混淆模式与包级结构特征提取器；最后，检测阶段运行 package.json 元数据风险分析器和确定性静态特征提取器，并通过监督式分类器融合多源特征完成包级恶意性判别。同时，本文利用语义保持的 JavaScript/TypeScript 对抗样本生成机制评估模型在代码变换场景下的鲁棒性。
+为解决上述局限性，本文提出 MalnpmDetective，一种面向恶意 NPM 包检测的分层证据融合框架。MalnpmDetective 将语义分析、静态特征建模与鲁棒性评估分别放置在不同层级：首先，系统将 LLM 限定在 package.json 中高语义密度的供应链元数据上，进行结构化风险分析，提取安装脚本、入口配置、依赖声明、包名和描述信息中的全局恶意性证据；其次，在离线特征设计阶段，本文参考 MalPacDetector 的特征发现思路，对覆盖不同恶意类型和可疑入口线索的 NPM 包进行包级审计，形成恶意行为报告与跨样本模式归纳，并经人工筛选后固化为可自动执行的 AST/API 行为计数、混淆模式与包级结构特征提取器；最后，检测阶段运行 package.json 元数据风险分析器和确定性静态特征提取器，并通过监督式分类器融合多源特征完成包级恶意性判别。同时，本文利用语义保持的 JavaScript/TypeScript 对抗样本生成机制评估模型在代码变换场景下的鲁棒性。
 本文采用与已有 LLM 驱动检测工作不同的任务分工 [17,18,19]。MalnpmDetective 将 LLM 限定在 package.json 这一高语义密度、低上下文成本的元数据层，用于生成可复用的结构化供应链风险特征；源码侧和包结构侧则使用 MalPacDetector 基础静态特征、API 行为计数和包级结构特征进行补足，并在鲁棒性分析中进一步引入细粒度混淆模式。这样的设计使本文的核心问题从“LLM 能否发现恶意代码片段”转向“package.json 语义、源码行为、包结构和代码变换鲁棒性能否在统一特征向量表示中形成互补证据”。
 本文的主要贡献如下。
 
@@ -35,7 +35,8 @@ NPM 生态已成为现代 JavaScript 软件供应链的重要基础设施，也�
 
 图 1 典型 NPM 包结构与包级特征来源
 
-![npm_package_structure_features.drawio](E:\Chrome下载文件\npm_package_structure_features.drawio.png)
+![npm_package_structure_features](../figure/npm_package_structure_features.drawio.png)
+
 
 如图 1 所示，NPM 包天然提供了多层次检测信号。package.json 中的 scripts、main、bin、exports、name、version 和 dependencies 等字段可用于刻画安装入口、导入入口和供应链伪装风险；JS/TS 源码文件中的函数调用、库导入和字符串形态可用于提取 API 行为特征和混淆模式特征；包目录中的文件扩展名、可执行资源、Shell/PowerShell 脚本和解析失败情况则可进一步补充包级结构证据。因此，恶意 NPM 包检测需要从完整软件包出发，而不是只分析单个源码文件或单个安装脚本。基于这一结构特点，2.2 节进一步讨论 package.json 元数据组合关系，2.3 节讨论源码 API 行为与包级结构特征，2.4 节讨论源码混淆特征和代码变换评估。
 
@@ -47,24 +48,7 @@ NPM 包不同于单个 JavaScript 文件，其传播、安装和导入都依赖�
 
 图 2 xdefi-distribution-rewards 的 package.json 元数据风险
 
-```json
-{
-  "name": "xdefi-distribution-rewards",
-  "version": "99.9.9",
-  "main": "index.js",
-  "scripts": {
-    "postinstall": "node index.js --save-prod",
-    "preinstall": "node index.js --save-prod",
-    "start": "node index.js --save-prod"
-  },
-  "Dependencies": {
-    "request": "^2.88.2"
-  },
-  "dependencies": {
-    "requests": "^0.3.0"
-  }
-}
-```
+![fig2_package_json_metadata_risk](../figure/code_figures/fig2_package_json_metadata_risk.drawio.png)
 
 已有工作已经说明，分析安装脚本和入口字段有助于定位 NPM 包的安装阶段和导入阶段攻击入口 [16,17,34]。例如，SpiderScan 提取 package.json 中的安装脚本和入口文件，并利用大语言模型判断安装阶段 shell 命令是否恶意 [17]。然而，如果检测过程主要围绕 scripts、main、bin 或 exports 等触发入口展开，就容易把 package.json 简化为“入口发现文件”，而较少建模包名仿冒、异常版本、可疑依赖和描述信息之间的供应链语义。基于这一动机，本文在 3.1 节进一步讨论如何对完整 package.json 进行多字段元数据风险分析，使包级配置中的组合关系能够进入后续检测过程。
 
@@ -76,28 +60,7 @@ NPM 包不同于单个 JavaScript 文件，其传播、安装和导入都依赖�
 
 图 3 xdefi-distribution-rewards 的源码行为片段
 
-```javascript
-var os = require("os");
-const request = require("requests");
-var fs = require("fs");
-
-var hostname = os.hostname();
-var type = os.platform();
-var userInfo = os.userInfo();
-var currentPath = process.cwd();
-let host = "eoto6j4r3ne7bkk.m.pipedream.net";
-let company = "Xdefi";
-let packages = "xdefi-distribution-rewards";
-
-fs.writeFile("locatethisfileforpoc", "execution achieved", function (err) {
-  if (err) throw err;
-});
-
-var buff = Buffer.from(
-  JSON.stringify([hostname, type, userInfo, currentPath]),
-).toString("base64");
-request(`http://${host}/?${company}:${packages}=${buff}`, () => {});
-```
+![fig3_source_behavior_features](../figure/code_figures/fig3_source_behavior_features.drawio.png)
 
 这类样本说明，传统静态检测中的“敏感 API 是否出现”并不总是足够。基于规则的工具更容易捕获显式的 child_process、eval、硬编码 IP、危险 shell 命令或已知恶意字符串；而图 3 中的恶意意图来自 os、fs、Buffer 和 HTTP 请求之间的组合关系，单个调用本身未必构成高置信规则。学习型方法如果主要使用粗粒度布尔标记或少量源码片段表示，也难以区分“偶然使用一次编码函数”与“收集环境信息后编码并发送到外部地址”之间的行为差异。由此，恶意包检测不仅需要识别 API 类型，还需要在包级别组织调用强度、URL 形态、文件组成和解析状态等互补证据。基于这一动机，3.2 节进一步给出包级静态行为与结构特征提取器的设计。
 
@@ -109,38 +72,7 @@ request(`http://${host}/?${company}:${packages}=${buff}`, () => {});
 
 图 4 ca-bucky-client 的混淆逻辑片段
 
-```javascript
-function propValue(getter, prop) {
-  return getter
-    .toString()
-    .split("\n")
-    .filter((x) => x.trim().startsWith("//"))
-    .map((x) => x.trim().split(" ").pop())[prop];
-}
-
-function type() {
-  function propGetter(prop) {
-    // 1. west
-    // 2. question
-    // 3. Ireland
-    return propValue(propGetter, prop);
-  }
-  const idxs = [
-    [2, 4],
-    [0, 3],
-    [1, 3],
-  ];
-  return [0, 1, 2]
-    .map((i) => propGetter(i).slice(idxs[i][0], idxs[i][1]))
-    .reverse()
-    .join("");
-}
-
-function asB64(buff) {
-  var d = buff.toString("base64");
-  return d.slice(0, 2) + "poo" + d.slice(2);
-}
-```
+![fig4_obfuscation_patterns](../figure/code_figures/fig4_obfuscation_patterns.drawio.png)
 
 这类写法会削弱多种传统检测信号。对于 GuardDog 或 Semgrep/YARA 风格的规则，如果规则依赖稳定的字符串、固定属性名、显式 URL 或直接的方法调用，注释取词、字符串切片和数组拼接会让真实语义在源码表面被拆散。对于学习型静态检测器，如果输入主要来自词法 token、敏感 API 是否出现或短代码片段表示，动态恢复的方法名和被扰动的编码字符串也可能降低特征稳定性。与此同时，混淆本身并不等价于恶意：良性包也可能因为压缩、打包、性能优化或商业保护而包含混淆代码。因此，检测器既需要区分不同混淆模式，也需要评估模型在语义保持代码变换下的稳定性。
 
@@ -152,7 +84,7 @@ function asB64(buff) {
 系统工作流程如下。首先，元数据风险分析器对 package.json 中的安装脚本、入口字段、依赖项与元数据字段进行风险分析，提取安装阶段、导入阶段和供应链伪装相关的语义信号。随后，特征提取器对包内 JavaScript 源码和包级文件结构进行静态分析，提取 API 调用、混淆模式、文件扩展名分布等结构化特征。之后，系统将 package.json 语义特征与源码层静态特征进行融合，并统一输入监督式分类器完成包级恶意性判断。最后，为了提高模型对代码变种与规避手法的鲁棒性，本文构建了语义保持的对抗样本生成模块，对恶意样本进行自动化变换，并用于鲁棒性评估和数据集增强。
 图 5 MalnpmDetective 整体方法框架
 
-![MalnpmDetective 整体方法框架](E:\Desktop\MalnpmDetective\paper\figure\malnpmdetective_final.drawio (2).png)
+![malnpmdetective_final](../figure/malnpmdetective_final.drawio.png)
 
 ### 3.1 基于 LLM 的 package.json 元数据风险分析器
 
@@ -178,46 +110,9 @@ hasSuspiciousPackageJson 表示分析器对完整 package.json 的综合可疑�
 为避免跨样本上下文对判定结果造成影响，元数据分析器以单包 package.json 为最小调用单位。每次调用均重新构造 prompt，并仅输入当前软件包的 package.json 内容；不同包之间不共享对话历史、样本标签、数据集来源或前序分析结果。因此，分析器无法在同一会话中根据已分析样本记忆某一攻击家族或数据集模式，并将其直接迁移到后续样本判断中。该设计使 package.json 语义特征更接近逐包独立的静态元数据分析结果。
 为便于说明，图示化的核心提示词可简化表示如下。实际实现中的提示词包含更完整的字段说明和输出约束，但其核心接口与该示例一致。
 
-```text
-You are an NPM package security analyst.
-Analyze the following complete package.json for suspicious supply-chain risk.
+图 6 package.json 元数据风险分析的核心提示词结构
 
-<PACKAGE_JSON>
-{package_json}
-</PACKAGE_JSON>
-
-Assess risk evidence in the following fields:
-scripts: install, preinstall, postinstall and other lifecycle commands.
-entry points: main, bin, exports and hidden execution paths.
-dependencies: suspicious, self-referential or confusing dependency names.
-metadata: name, version, description, binary, gypfile and config fields.
-
-Focus on suspicious install-time execution, system command execution,
-suspicious download, data exfiltration, hidden entry activation,
-typosquatting and dependency confusion.
-
-Assign packageJSONRiskScore on a 0-10 scale:
-0-2 low risk, 3-5 medium risk, 6-8 high risk,
-9-10 extremely high risk. Treat scores >= 6 as malicious-level risk.
-
-Return only JSON:
-{
-  "hasSuspiciousPackageJson": true | false,
-  "hasInstallScript": true | false,
-  "potentialTyposquattingPacName": true | false,
-  "riskType": "...",
-  "packageJSONRiskScore": 0-10,
-  "suspiciousFields": [
-    {
-      "field": "...",
-      "content": "...",
-      "type": "...",
-      "description": "...",
-      "severity": "low | medium | high"
-    }
-  ]
-}
-```
+![fig6_package_json_prompt](../figure/code_figures/fig6_package_json_prompt.drawio.png)
 
 该提示词的关键在于把 package.json 元数据风险判断约束为结构化特征生成任务：模型需要识别安装阶段触发点，综合入口字段、依赖字段和包元数据判断风险是否被放大，最后将字段级证据压缩为统一 JSON 输出。这样既利用了 LLM 对包名、依赖、版本号等组合语义的理解能力，也保证其结果能够被稳定映射到 hasInstallScript、hasSuspiciousPackageJson、potentialTyposquattingPacName 和 packageJSONRiskScore 等下游特征。论文中使用归一化后的特征名展示输出；实现中的原始 JSON 字段在写入特征表时会被转换为上述四个字段。
 
@@ -235,27 +130,27 @@ MalnpmDetective 的包级静态特征由三部分组成：继承自 MalPacDetect
 
 #### 3.2.1 面向包级审计的离线特征发现
 
-本文的离线特征发现流程如图 6 所示，可概括为四个阶段：Package-Level Sample Collection、Agent-Assisted Package Audit、Cross-Sample Pattern Generalization，以及 Manual Validation and Feature Selection。该流程的目标是对 NPM 包中的源码、package.json、依赖声明、入口路径和资源文件进行包级审计，并将跨样本反复出现的恶意行为线索转化为可定位、可复现、可批量提取的静态特征，而不是让 agent 在检测阶段直接输出恶意性判断。
+本文的离线特征发现流程如图 7 所示，可概括为五个步骤：Package-Level Sample Collection、Agent-Assisted Package Audit、Cross-Sample Pattern Generalization、Manual Feature Selection 和 Deterministic Feature Schema。该流程的目标是对 NPM 包中的源码、package.json、依赖声明、入口路径和资源文件进行包级审计，先形成可解释的恶意行为报告和候选特征线索，再将跨样本反复出现的线索转化为可定位、可复现、可批量提取的静态特征。Coding agent 在该流程中只参与离线特征发现，不在检测阶段直接输出恶意性判断。
 
-图 6 面向包级审计的离线特征发现流程
+图 7 面向包级审计的离线特征发现流程
 
-![coding_agent_assist.drawio (1)](E:\Chrome下载文件\coding_agent_assist.drawio (1).png)
+![coding_agent_assist](../figure/coding_agent_assist.drawio.png)
 
-步骤 a，本文参考 MalPacDetector 的特征发现思路，将恶意包作为完整包目录进行离线审计，而不是只针对最终实验中的误报或漏报样本进行特征补丁式分析。具体而言，研究者首先根据已有恶意类型、可疑关键词和包级入口线索筛选待审计样本，并覆盖安装脚本、依赖混淆、typosquatting、源码混淆、远程载荷、凭证窃取和非 JavaScript 资源等不同风险维度。每个样本均以完整包目录为分析对象，从而保留 package.json、入口文件、源码目录、依赖声明和包内资源文件之间的上下文关系，用于帮助发现基础静态特征难以覆盖的证据类型，以及识别容易命中良性构建脚本、压缩代码或正常安装逻辑的过宽规则。
+步骤 a，研究者首先进行包级样本收集。本文参考 MalPacDetector 的特征发现思路，将恶意包作为完整包目录进行离线审计，而不是只针对最终实验中的误报或漏报样本进行特征补丁式分析。具体而言，待审计样本根据已有恶意类型、可疑关键词和包级入口线索进行筛选，并覆盖安装脚本、依赖混淆、typosquatting、源码混淆、远程载荷、凭证窃取和非 JavaScript 资源等不同风险维度。每个样本均以完整包目录为分析对象，从而保留 package.json、入口文件、源码目录、依赖声明和包内资源文件之间的上下文关系。
 
-步骤 b，Coding agent 被用于工具增强的包级审计，而不是直接承担最终分类器角色。它结合文件检索、代码搜索和局部语义解释，在包内追踪 package.json 入口、源码调用、依赖关系和潜在载荷之间的联系；对于经过 Base64、十六进制字符串、动态属性访问或字符串数组隐藏的片段，agent 辅助研究者恢复部分语义，并将脚本字段、源码调用、混淆痕迹和包级结构等证据整理为候选行为模式。
+步骤 b，coding agent 被用于工具增强的包级审计，而不是直接承担最终分类器角色。它结合文件检索、代码搜索和局部语义解释，在包内追踪 package.json 入口、源码调用、依赖关系和潜在载荷之间的联系，并输出面向研究者阅读的恶意行为报告。例如，对于安装脚本触发 `index.js`、收集主机与用户信息、经 JSON/Base64 编码后发送到外部端点的样本，agent 报告会标出入口、数据源、编码转换、外连端点和本地副作用等证据。对于经过 Base64、十六进制字符串、动态属性访问或字符串数组隐藏的片段，agent 辅助研究者恢复部分语义，并将脚本字段、源码调用、混淆痕迹和包级结构等证据整理为候选行为模式。
 
-步骤 c，研究者对候选证据进行跨样本归纳，重点保留三类可补充信号：其一，围绕隐藏载荷恢复、动态执行和模块名恢复形成的恶意混淆模式；其二，能够反映行为强度和组合关系的 API 调用计数；其三，能够补充非 JavaScript 载荷的文件后缀与语法健壮性信号。该阶段关注跨样本可迁移的共性，而不是为单个样本生成个案解释。
+步骤 c，研究者对候选证据进行跨样本模式归纳。该阶段将单个样本中的代码片段和恶意行为描述对齐为“代码位置--行为语义”的映射，例如安装期触发、主机指纹收集、编码数据封装、外部端点通信和本地文件写入等。跨样本归纳重点保留三类可补充信号：其一，围绕隐藏载荷恢复、动态执行和模块名恢复形成的恶意混淆模式；其二，能够反映行为强度和组合关系的 API 调用计数；其三，能够补充非 JavaScript 载荷的文件后缀与语法健壮性信号。该阶段关注跨样本可迁移的共性，而不是为单个样本生成个案解释。
 
-步骤 d，本文对候选模式进行人工核对和特征固化，仅保留同时满足三个条件的模式：第一，能够从源码、package.json 或包目录结构中直接定位；第二，能够在多个样本或攻击家族中复现；第三，能够转化为确定性的布尔或数值统计特征。仅在个别样本中出现、难以自动化提取，或容易导致良性代码误报的候选规则会被丢弃。
+步骤 d，本文对候选模式进行人工特征筛选。该步骤并不把 agent 报告中的自然语言条目直接作为模型输入，而是将其转化为候选特征线索，例如安装脚本触发、元数据风险线索、OS/环境 API 使用、用户信息访问、当前工作目录访问、JSON 序列化、Buffer-based Base64 编码、外部端点字符串、编码外传数据流和文件写入副作用等。候选线索只有同时满足三个条件才会被保留：第一，能够从源码、package.json 或包目录结构中直接定位；第二，能够在多个样本或攻击家族中复现；第三，能够转化为确定性的布尔或数值统计特征。仅在个别样本中出现、难以自动化提取，或容易导致良性代码误报的候选规则会被丢弃。
 
-在完成候选特征筛选后，本文固定最终 142 维特征 schema；第四章 RQ1--RQ4 中的基线对比、分类器对照、消融实验、grouped split 和对抗样本评估均基于该固定特征集合重新提取特征并完成评估。
+步骤 e，在完成候选特征筛选后，本文将保留的线索固化为确定性特征 schema。该 schema 在第四章所有实验运行之前即已冻结；RQ1--RQ4 实验期间，本文未根据任一交叉验证折、grouped split、外部查询集或对抗查询集的误报/漏报结果新增、删除或调整特征，也未修改特征提取代码。最终进入分类器的是由同一套 TypeScript/Node.js 提取器生成的包级特征向量，而不是 agent 的个案解释或自然语言判断。第四章 RQ1--RQ4 中的基线对比、分类器对照、消融实验、grouped split、外部 MalTracker 恶意集预测和对抗样本评估均基于该冻结特征集合重新提取特征并完成评估。
 
 #### 3.2.2 自动化特征提取与输出表示
 
-为了将离线总结得到的候选信号应用到大规模 NPM 包检测中，MalnpmDetective 构建了基于 Node.js/TypeScript 的自动化静态特征提取器。该提取器以完整包目录为输入，读取 package.json 中的安装脚本和 JavaScript 入口线索，并在排除 node_modules 的条件下遍历包内文件。对于 JavaScript 源码，系统通过 AST 解析与正则匹配提取函数调用、模块导入、字符串字面量、成员访问、动态执行和编码解码等源码侧证据；对于整个包目录，系统进一步统计文件组成，以保留非 JavaScript 载荷和异常资源文件带来的结构信号。上述过程不执行包代码，所有输出均被聚合为包级布尔值或数值特征。
+为了将 3.2.1 节离线流程筛选出的候选特征线索应用到大规模 NPM 包检测中，MalnpmDetective 构建了基于 Node.js/TypeScript 的自动化静态特征提取器。该提取器以完整包目录为输入，读取 package.json 中的安装脚本和 JavaScript 入口线索，并在排除 node_modules 的条件下遍历包内文件。对于 JavaScript 源码，系统通过 AST 解析与正则匹配提取函数调用、模块导入、字符串字面量、成员访问、动态执行和编码解码等源码侧证据；对于整个包目录，系统进一步统计文件组成，以保留非 JavaScript 载荷和异常资源文件带来的结构信号。上述过程不执行包代码，所有输出均被聚合为包级布尔值或数值特征。
 
-自动化提取器的设计遵循两个原则。第一，候选模式必须被转化为可批量、确定性提取的程序化定义，避免将 agent 的开放式解释直接作为分类输入。第二，特征表示应保持包级视角，使 package.json 触发入口、源码行为能力、混淆形态和包结构异常能够在同一特征向量中共同参与判别。
+自动化提取器的设计遵循两个原则。第一，候选特征线索必须被转化为可批量、确定性提取的程序化定义，避免将 agent 的恶意行为报告或开放式解释直接作为分类输入。第二，特征表示应保持包级视角，使 package.json 触发入口、源码行为能力、混淆形态和包结构异常能够在同一特征向量中共同参与判别。
 
 表 1 展示了 MalnpmDetective 包级特征向量的五个特征组。本文按证据来源组织特征，并将每组映射到后文消融实验中的固定口径。其中，命令执行、文件读写、网络通信、动态执行和编码解码等底层风险能力已被已有工作广泛用作敏感行为信号；本文进一步将这些信号细化为包级计数，并与 package.json 语义、恶意混淆模式和包结构统计统一到固定长度的特征向量中。
 
@@ -462,60 +357,23 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 
 为展示 package.json 元数据风险如何被压缩为结构化特征，下面给出 xdefi-distribution-rewards 样本经元数据分析器分析的结果。
 
-```json
-{
-  "package_name": "xdefi-distribution-rewards-99.9.9",
-  "hasSuspiciousPackageJson": true,
-  "hasInstallScript": true,
-  "potentialTyposquattingPacName": true,
-  "riskType": "Dependency Confusion, Typosquatting, Malicious Install Script",
-  "packageJSONRiskScore": 10,
-  "suspiciousFields": [
-    {
-      "field": "name",
-      "content": "xdefi-distribution-rewards",
-      "type": "Dependency Confusion / Typosquatting",
-      "description": "包名包含 XDEFI 相关语义，可能用于仿冒或依赖混淆。",
-      "severity": "high"
-    },
-    {
-      "field": "version",
-      "content": "99.9.9",
-      "type": "Abnormal Version",
-      "description": "异常高版本号可用于抢占依赖解析或制造依赖混淆优势。",
-      "severity": "high"
-    },
-    {
-      "field": "dependencies",
-      "content": "request / requests",
-      "type": "Typosquatting",
-      "description": "同时出现 request 与 requests，体现依赖命名混淆风险。",
-      "severity": "high"
-    },
-    {
-      "field": "scripts",
-      "content": "preinstall/postinstall/start: node index.js --save-prod",
-      "type": "Malicious Install Script",
-      "description": "多个生命周期脚本均自动执行同一入口文件，增加安装阶段触发机会。",
-      "severity": "high"
-    }
-  ]
-}
-```
+图 8 xdefi-distribution-rewards 的 package.json 语义分析结构化输出示例
+
+![fig8_package_json_analysis_output](../figure/code_figures/fig8_package_json_analysis_output.drawio.png)
 
 该样本展示了元数据分析器如何把多个 package.json 字段中的弱线索组合为结构化风险证据。首先，包名 `xdefi-distribution-rewards` 带有明确的项目语义，可能被用于仿冒相关生态中的真实依赖；其次，版本号 `99.9.9` 明显高于常规语义版本，符合依赖混淆攻击中通过高版本抢占解析优先级的常见特征；再次，依赖声明中同时出现 `request` 与 `requests`，体现出命名相近依赖带来的 Typosquatting 风险；最后，preinstall、postinstall 和 start 等多个生命周期脚本均指向同一入口文件，使该包具备安装阶段自动触发代码的条件。上述字段单独出现时未必足以判定恶意，但它们在同一 package.json 中同时出现，会显著放大供应链风险。因此，分析器将 hasSuspiciousPackageJson、hasInstallScript 和 potentialTyposquattingPacName 均置为 true，并给出 10 分的 packageJSONRiskScore。
 
 在实现中，LLM 输入仅包含原始 package.json 内容，不包含样本路径、数据集目录名、良恶性标签、来源数据集标识或训练/测试划分信息。所有 package.json 分析结果均由逐包独立调用生成，不共享会话上下文，以避免同一批样本或同一家族样本在上下文中相互影响。本文进一步统计 hasSuspiciousPackageJson、hasInstallScript、packageJSONRiskScore 和 potentialTyposquattingPacName 四个结构化特征在良性包和原始恶意包中的分布。其中，三个布尔特征以 true 为命中，packageJSONRiskScore 的取值范围为 0--10，并以 score >= 6 作为风险正例阈值。
 
-图 7 展示了三个布尔型 package.json 语义特征在良性包和恶意包中的命中占比。hasSuspiciousPackageJson 在良性包中的命中率为 0.0006，在恶意包中为 0.8852；hasInstallScript 在良性包和恶意包中的命中率分别为 0.0225 和 0.8769；potentialTyposquattingPacName 在良性包和恶意包中的命中率分别为 0.0142 和 0.3923。
+图 9 展示了三个布尔型 package.json 语义特征在良性包和恶意包中的命中占比。hasSuspiciousPackageJson 在良性包中的命中率为 0.0006，在恶意包中为 0.8852；hasInstallScript 在良性包和恶意包中的命中率分别为 0.0225 和 0.8769；potentialTyposquattingPacName 在良性包和恶意包中的命中率分别为 0.0142 和 0.3923。
 
-图 7 package.json 布尔语义特征在良性包与恶意包中的命中占比
+图 9 package.json 布尔语义特征在良性包与恶意包中的命中占比
 
 ![package_json_boolean_positive_rates](../figure/package_json_boolean_positive_rates.png)
 
-图 8 进一步给出了 packageJSONRiskScore 在 0--10 分上的分布。良性包主要集中在 0 分，占比为 0.9217；恶意包则主要集中在 8、9 和 10 分，其中 9 分和 10 分分别占 0.4727 和 0.2139。按照 score >= 6 作为风险正例阈值时，良性包的正例率为 0.0015，恶意包的正例率为 0.8883。
+图 10 进一步给出了 packageJSONRiskScore 在 0--10 分上的分布。良性包主要集中在 0 分，占比为 0.9217；恶意包则主要集中在 8、9 和 10 分，其中 9 分和 10 分分别占 0.4727 和 0.2139。按照 score >= 6 作为风险正例阈值时，良性包的正例率为 0.0015，恶意包的正例率为 0.8883。
 
-图 8 packageJSONRiskScore 在良性包与恶意包中的分布
+图 10 packageJSONRiskScore 在良性包与恶意包中的分布
 
 ![package_json_risk_score_distribution](../figure/package_json_risk_score_distribution.png)
 
@@ -628,11 +486,13 @@ RQ2 已分析 script_analysis 组内字段敏感性，RQ3 进一步从跨特征�
 
 本文主要基于清洗后的 MalnpmDB 进行评估。该数据集为恶意 NPM 包检测研究提供了统一基准，但其良性样本、恶意样本和攻击家族分布仍可能与真实 NPM 生态中持续发布的新包存在差异。特别地，NPM 生态中的良性包会包含大量构建脚本、压缩代码、安装钩子和跨平台资源文件，而恶意包也会随攻击活动不断演化。因此，MalnpmDB 上的实验结果不能完全代表检测器在未来未知包或真实持续部署场景中的表现。
 
-此外，本文最终 142 维特征 schema 是在 MalnpmDB 上通过类型覆盖的包级审计、跨样本归纳和人工筛选形成的，复现 MalPacDetector 后得到的误报/漏报样本仅作为补充检查来源。虽然后续基线对比、消融实验、grouped split、外部 MalTracker 恶意集预测和对抗样本评估均在固定特征集合后完成，且 RQ1--RQ4 未根据各折测试结果动态调整特征 schema，但同一基准数据集也参与了离线特征发现过程。因此，标准 10 折交叉验证结果应被理解为对所提出包级特征表示的数据集内评估，而不是对未来未知 NPM 包检测性能的完全独立估计。为缓解这一问题，本文进一步报告 package-name/version grouped split、外部 MalTracker 恶意集预测和独立对抗查询评估，用于检验模型在包族隔离、外部恶意样本召回和代码形态扰动下的稳定性。需要注意的是，MalTracker 外部查询集仅包含恶意包，因此只能评估恶意样本召回迁移能力，不能回答外部良性样本上的误报边界；更完整的外部数据集和真实 NPM 生态部署评测仍有待进一步开展。
+此外，本文最终 142 维特征 schema 是在 MalnpmDB 上通过包级样本收集、agent 辅助审计、跨样本模式归纳和人工特征筛选形成的，复现 MalPacDetector 后得到的误报/漏报样本仅作为补充检查来源。由于同一基准数据集也参与了离线特征发现过程，本文主实验不能被解释为完全独立于 MalnpmDB 的外部泛化评估。为降低测试反馈驱动特征修补的风险，本文在第四章所有实验运行前冻结特征 schema；RQ1--RQ4 期间，本文未根据任何交叉验证测试折、grouped split 测试组、外部查询集或对抗查询集的误报/漏报结果新增、删除或调整特征，也未修改特征提取代码。
+
+因此，标准 10 折交叉验证结果应被理解为对所提出包级特征表示的数据集内评估，而不是对未来未知 NPM 包检测性能的完全独立估计。为缓解这一问题，本文进一步报告 package-name/version grouped split、外部 MalTracker 恶意集预测和独立对抗查询评估，用于检验模型在包族隔离、外部恶意样本召回和代码形态扰动下的稳定性。需要注意的是，MalTracker 外部查询集仅包含恶意包，因此只能评估恶意样本召回迁移能力，不能回答外部良性样本上的误报边界；更完整的外部数据集和真实 NPM 生态部署评测仍有待进一步开展。
 
 ### 6.2 特征工程与研究者偏差
 
-MalnpmDetective 的特征设计包含人工参与的 audit-driven feature engineering 过程。研究者和 coding agent 通过分析覆盖不同恶意类型、关键词和入口线索的软件包，总结 package.json 语义、API 行为计数、混淆模式和包级结构等候选信号，并将其固化为确定性的特征提取器。复现基线后得到的误报和漏报样本用于补充检查候选特征的覆盖不足和误报风险，而不是作为唯一特征来源。这一流程有助于发现已有特征难以覆盖的包级证据，但也可能使特征集合偏向已观察到的攻击模式和研究者关注的风险维度。
+MalnpmDetective 的特征设计包含人工参与的 audit-driven feature engineering 过程。研究者和 coding agent 通过分析覆盖不同恶意类型、关键词和入口线索的软件包，先形成恶意行为报告和“代码位置--行为语义”映射，再从中筛选 package.json 语义、API 行为计数、混淆模式和包级结构等候选特征线索，并将其固化为确定性的特征提取器。复现基线后得到的误报和漏报样本用于补充检查候选特征的覆盖不足和误报风险，而不是作为唯一特征来源。这一流程有助于发现已有特征难以覆盖的包级证据，但也可能使特征集合偏向已观察到的攻击模式和研究者关注的风险维度。
 
 为降低开放式 agent 输出带来的不稳定性，本文仅在离线特征发现阶段使用 coding agent；检测阶段不使用 agent 的自然语言判断，也不将个案解释直接输入分类器。所有进入模型的字段均由固定程序提取为布尔值或数值特征，并在 RQ1--RQ4 中保持相同 schema。尽管如此，人工筛选候选特征的过程仍可能引入研究者判断偏差。未来工作需要在冻结特征集合后引入独立时间切分测试集或跨数据集验证，以进一步检验这些特征是否具有跨攻击活动的稳定性。
 
@@ -679,7 +539,7 @@ Huang 等人提出 SpiderScan [17]，基于图的行为建模与匹配检测恶�
 ### 7.4 与本文工作的区别
 
 综上，现有方法在效率、语义理解和鲁棒性之间各有取舍 [10,13,16,17,18,19]。规则方法高效且可解释，但难以覆盖未知变种；机器学习方法能够融合多类特征，但依赖特征设计质量，且对混淆和供应链元数据语义的表达不足；大语言模型方法提升了语义理解能力，但若直接用于全量源码分析，会受到成本和稳定性的限制。
-与上述工作不同，MalnpmDetective 将大语言模型限定在 package.json 层面的高价值语义分析任务中，以较低成本提取安装脚本、入口字段、包名、版本和依赖配置中的供应链风险；源码侧则将 coding agent 的完整包审计能力用于离线特征发现，而不是在检测阶段持续调用 agent 分析全包。直接全包级 LLM 检测在大规模批量场景中仍面临成本和时延问题，尤其当软件包包含大量文件时，持续调用模型会产生较高 token 开销和响应延迟 [19]。因此，本文在线检测阶段通过 MalPacDetector 基础静态特征、API 行为计数、混淆模式特征、包级结构特征和监督式分类器完成可扩展的包级检测。本文还进一步引入面向 JavaScript/TypeScript 的语义保持对抗样本生成模块，用于评估检测器面对代码变种时的鲁棒性。该设计使 MalnpmDetective 不依赖单一规则或单一模型，而是通过多源证据融合覆盖恶意 NPM 包的不同攻击面。
+与上述工作不同，MalnpmDetective 将大语言模型限定在 package.json 层面的高价值语义分析任务中，以较低成本提取安装脚本、入口字段、包名、版本和依赖配置中的供应链风险；源码侧则将 coding agent 的完整包审计能力用于离线特征发现，辅助形成恶意行为报告、跨样本模式归纳和候选特征线索，而不是在检测阶段持续调用 agent 分析全包。直接全包级 LLM 检测在大规模批量场景中仍面临成本和时延问题，尤其当软件包包含大量文件时，持续调用模型会产生较高 token 开销和响应延迟 [19]。因此，本文在线检测阶段通过 MalPacDetector 基础静态特征、API 行为计数、混淆模式特征、包级结构特征和监督式分类器完成可扩展的包级检测。本文还进一步引入面向 JavaScript/TypeScript 的语义保持对抗样本生成模块，用于评估检测器面对代码变种时的鲁棒性。该设计使 MalnpmDetective 不依赖单一规则或单一模型，而是通过多源证据融合覆盖恶意 NPM 包的不同攻击面。
 
 表 10 从检测粒度、LLM 使用方式、元数据建模、结构特征和鲁棒性评估等维度概括了本文与代表性工作的差异。MalPacDetector、SpiderScan 与本文分别覆盖恶意 NPM 包检测中的不同技术问题：MalPacDetector 关注如何用 LLM 从恶意源码片段中发现行为特征，SpiderScan 关注如何用行为图建模和匹配可疑行为，本文关注如何把 package.json 中的供应链语义、源码中的可计数行为、混淆形态和包级文件结构统一映射到稳定的特征向量，并检验这种融合表示在包族隔离和代码变换条件下是否仍然有效。三者的主要输入、LLM 角色、输出表示和评估重点并不相同。
 
