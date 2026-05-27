@@ -15,6 +15,9 @@
 \newcommand{\tool}{MalnpmDetective}
 \newcommand{\pkgjson}{\texttt{package.json}}
 \newcommand{\feature}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 \raggedbottom
 
@@ -184,23 +187,23 @@ The automated extractor is implemented in Node.js/TypeScript. It takes a complet
 
 The extractor follows two design principles. First, candidate feature clues must be converted into batchable and deterministic program definitions, rather than using agent-generated malicious-behavior reports or open-ended explanations directly as classifier inputs. Second, the representation should remain package-level, so that \pkgjson{} trigger entries, source-code behavior capabilities, obfuscation forms, and package-structure anomalies can jointly participate in the same feature vector.
 
-Table~\ref{tab:feature-groups} shows the five feature groups in the \tool{} package-level feature vector. We organize features by evidence source and map each group to the fixed ablation setting used later. Low-level risk capabilities such as command execution, file access, network communication, dynamic execution, and encoding/decoding have been widely used as sensitive behavior signals in prior work; we further refine these signals into package-level counts and combine them with \pkgjson{} semantics, malicious obfuscation patterns, and package-structure statistics in a fixed-length feature vector.
+Table~\ref{tab:feature-groups} shows the five feature groups in the \tool{} package-level feature vector. We organize features by evidence source and map each group to the fixed ablation setting used later. Low-level risk capabilities such as command execution, file access, network communication, dynamic execution, and encoding/decoding have been widely used as sensitive behavior signals in prior work; we further refine these signals into package-level counts and combine them with \pkgjson{} semantics, malicious obfuscation patterns, and package-structure statistics in a fixed-length feature vector. Table~\ref{tab:feature-groups} keeps only the group-level schema; field-level details are provided in Appendix~\ref{app:feature-schema}.
 
-\begin{sidewaystable*}[p]
+\begin{table*}[t]
 \caption{\tool{} package-level feature groups.}\label{tab:feature-groups}
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.0cm}cp{5.3cm}p{3.0cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y C{1.0cm}C{1.0cm}L{3.2cm}@{}}
 \toprule
-Feature group & Feature type & Dim. & Source / position & Ablation setting & Main role\\
+Feature group & Feature summary & Type & Size & Ablation setting\\
 \midrule
-\texttt{legacy\_static\_flags} & MalPacDetector basic static features & 14 & Adapted from MalPacDetector baseline features~\cite{wang2025malpacdetector} & base & Counts library imports, suspicious strings, URL matches, and other basic static signals to mark network, file, code-transformation, and child-process risk capabilities.\\
-\texttt{api\_behavior\_counts} & Package-level counts of high-risk APIs and string shapes & 21 & Added from package-level audit and sensitive-API literature~\cite{sejfia2022amalfi,huang2024donapi,huang2024spiderscan,wang2025malpacdetector} & +api\_behavior\_counts & Captures behavior strength, density, and combinations that cannot be expressed by Boolean flags alone.\\
-\texttt{script\_analysis} & Multi-field \pkgjson{} semantic risk & 4 & New \pkgjson{} semantic feature group & +script\_analysis & Adds install triggers, name/version/dependency-combination risks, and the overall metadata risk score to the classifier.\\
-\texttt{obfuscation} & Typical malicious obfuscation-pattern flags & 11 & Added from package-level audit and adapted from obfuscation concepts~\cite{huang2024donapi,huang2024spiderscan,montaruli2025robust} & +obfuscation & Captures stable traces such as hidden payloads, dynamic module-name recovery, decode-then-execute chains, and obfuscator shells.\\
-\texttt{package\_structure} & File-extension distribution and syntax robustness & 92 & Adopted/adapted package-level aggregation inspired by package-structure features~\cite{sejfia2022amalfi,ladisa2023crosslanguage,montaruli2025robust} & +package\_structure & Represents abnormal binaries, scripts, native components, cross-platform execution resources, and parse-failure signals.\\
+\texttt{legacy\_static\_flags} & MalPacDetector basic static risk flags & B/N & 14 & base\\
+\texttt{api\_behavior\_counts} & Package-level counts of high-risk APIs and string shapes & N & 21 & +api\_behavior\_counts\\
+\texttt{script\_analysis} & LLM-based multi-field \pkgjson{} semantic signals & B/N & 4 & +script\_analysis\\
+\texttt{obfuscation} & Malicious obfuscation-pattern flags & B & 11 & +obfuscation\\
+\texttt{package\_structure} & File-extension distribution and syntax robustness & B/N & 92 & +package\_structure\\
 \botrule
 \end{tabularx}
-\end{sidewaystable*}
+\end{table*}
 
 Based on these groups, we further explain the major feature types. First, static behavior features consist of MalPacDetector basic static flags and fine-grained API behavior counts. The basic flags cover common risk signals such as IPs, domains, Base64 strings, Buffer, eval, process, file-system access, network communication, environment variables, sensitive strings, cryptographic/encoding operations, and OS access. Package-level audit shows that some malicious samples do not rely on explicit install commands or a single high-confidence sensitive API. Instead, they combine ordinary APIs to collect environment information, encode data, contact external endpoints, write files, or dynamically load payloads. Therefore, we count 21 categories of high-risk APIs and string shapes, including \texttt{child\_process}, \texttt{fs}, network communication, Buffer/Base64, crypto, eval-like calls, dynamic import, non-literal require, and URL/IP strings.
 
@@ -210,36 +213,28 @@ Third, malicious obfuscation-pattern features focus on recurring package-level p
 
 Finally, package-structure features complement resource files and structural anomalies that source-level AST analysis cannot cover. Offline package-level audit shows that some malicious payloads are not located in ordinary JavaScript files, but are hidden in \texttt{.sh}, \texttt{.py}, binaries, native components, WebAssembly, or other resource files. Inspired by file-extension statistics in malicious PyPI package detection~\cite{montaruli2025robust}, we introduce 91 file-extension count features to describe package composition. For source files that cannot be parsed by Babel, the extractor records \feature{hasSyntaxError}; parse failures may result from incompatible syntax, obfuscator output, or intentionally broken source fragments, and can serve as package-level robustness-anomaly evidence.
 
-Table~\ref{tab:feature-categories} further details the newly added or extended feature categories. Risk capabilities such as \texttt{child\_process}, \texttt{fs}, network communication, eval, Buffer, and Base64 have already appeared in AMALFI, DONAPI, SpiderScan, and MalPacDetector as sensitive APIs, behavior sequences, behavior graphs, or LLM-generated features~\cite{sejfia2022amalfi,huang2024donapi,huang2024spiderscan,wang2025malpacdetector}; file-extension statistics are also related to prior package-structure features~\cite{sejfia2022amalfi,ladisa2023crosslanguage,montaruli2025robust}. Our additions are threefold: we refine high-risk capabilities from presence flags to package-level call strength and combination counts; we summarize malicious obfuscation patterns closer to hidden-payload recovery and dynamic execution; and we combine non-JavaScript payload observations from offline audit with file-composition statistics to form package-structure features. Together with \pkgjson{} semantics, these features form the fixed feature vector used in the ablation studies.
+Table~\ref{tab:feature-categories} further details the newly added or extended feature categories at a category level. Risk capabilities such as \texttt{child\_process}, \texttt{fs}, network communication, eval, Buffer, and Base64 have already appeared in AMALFI, DONAPI, SpiderScan, and MalPacDetector as sensitive APIs, behavior sequences, behavior graphs, or LLM-generated features~\cite{sejfia2022amalfi,huang2024donapi,huang2024spiderscan,wang2025malpacdetector}; file-extension statistics are also related to prior package-structure features~\cite{sejfia2022amalfi,ladisa2023crosslanguage,montaruli2025robust}. Our additions are threefold: we refine high-risk capabilities from presence flags to package-level call strength and combination counts; we summarize malicious obfuscation patterns closer to hidden-payload recovery and dynamic execution; and we combine non-JavaScript payload observations from offline audit with file-composition statistics to form package-structure features. Together with \pkgjson{} semantics, these features form the fixed feature vector used in the ablation studies.
 
-\begin{sidewaystable*}[p]
+\begin{table*}[t]
 \caption{Newly added or extended package-level feature categories.}\label{tab:feature-categories}
 \small
-\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.1cm}p{2.2cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}Y C{1.0cm}C{1.0cm}Y@{}}
 \toprule
-Feature group & Concrete feature & Feature type & Role\\
+Category & Feature summary & Type & Size & Increment\\
 \midrule
-\texttt{api\_behavior\_counts} & 21 high-risk API and string-shape counts & Count & Extends child\_process, fs, network communication, Buffer/Base64, crypto, eval-like calls, dynamic import, non-literal require, and URL/IP string signals from Boolean flags into package-level frequency statistics.\\
-\multirow{4}{=}{\texttt{script\_analysis}} & \feature{hasInstallScript} & Boolean & Records whether \pkgjson{} contains install-stage triggers such as \texttt{preinstall}, \texttt{install}, or \texttt{postinstall}.\\
-& \feature{hasSuspiciousPackageJson} & Boolean & Compresses the LLM's suspiciousness judgment over the complete \pkgjson{} into a Boolean metadata-risk feature.\\
-& \feature{packageJSONRiskScore} & Integer score (0--10) & Scores overall metadata risk from package names, versions, dependencies, entry fields, descriptions, and scripts.\\
-& \feature{potentialTyposquattingPacName} & Boolean & Marks possible impersonation, spelling confusion, or supply-chain naming risk that source-side features cannot express.\\
-\multirow{11}{=}{\texttt{obfuscation}} & \feature{obfStringArray} & Boolean & Detects centralized string arrays and index-based recovery of payload strings, module names, or remote addresses.\\
-& \feature{obfPacker} & Boolean & Detects Packer-style \texttt{eval(function(...))} shells.\\
-& \feature{obfArrayJoin} & Boolean & Detects recovery of commands, URLs, module names, or sensitive strings through array joins.\\
-& \feature{obfCommentChar} & Boolean & Detects hidden code or strings extracted from comments or character fragments.\\
-& \feature{obfBase64Tamper} & Boolean & Detects Base64 strings that are split, replaced, or slightly perturbed before recovery.\\
-& \feature{obfDynamicMethod} & Boolean & Detects dynamic property access used to recover sensitive method names such as exec, eval, or require.\\
-& \feature{obfBase64Exec} & Boolean & Detects Base64 decode-then-execute or decode-then-load chains.\\
-& \feature{obfHexModule} & Boolean & Detects hexadecimal strings used to recover module names and load modules.\\
-& \feature{obfHexExec} & Boolean & Detects hexadecimal strings that participate in command execution, dynamic execution, or payload triggering after decoding.\\
-& \feature{obfHexBuffer} & Boolean & Detects Buffer-based recovery of hidden strings or payload fragments from hexadecimal byte sequences.\\
-& \feature{obfJsShell} & Boolean & Detects javascript-obfuscator-style shells or self-protection wrappers.\\
-\multirow{2}{=}{\texttt{package\_structure}} & 91 file-extension counts & Count & Aggregates extensions such as .js, .json, .exe, .dll, .wasm, .sh, and .ps1 to capture abnormal binaries, scripts, native components, and cross-platform execution resources.\\
-& \feature{hasSyntaxError} & Boolean & Records source parse failures caused by unusual syntax, obfuscator output, or intentionally broken code.\\
+API behavior & High-risk API and string-shape counts & N & 21 & Extends sensitive behaviors from presence flags to package-level frequency statistics.\\
+\midrule
+\pkgjson{} semantics & Install triggers, suspicious metadata, typosquatting risk, and risk score & B/N & 4 & Adds multi-field metadata semantic risk.\\
+\midrule
+Obfuscation & Hidden string or payload recovery patterns & B & 5 & Captures hidden payload and sensitive-string recovery traces.\\
+Obfuscation & Decode/load/execute chains & B & 4 & Captures decode-then-execute and dynamic-loading patterns.\\
+Obfuscation & Obfuscator shells and self-protection & B & 2 & Captures template-like malicious obfuscation shells.\\
+\midrule
+Package structure & File-extension distribution & N & 91 & Aggregates abnormal binaries, scripts, native components, and cross-platform resources.\\
+Package structure & Syntax robustness & B & 1 & Records parse failures caused by unusual syntax or obfuscator output.\\
 \botrule
 \end{tabularx}
-\end{sidewaystable*}
+\end{table*}
 
 The obfuscation group in the main model contains 11 core obfuscation-pattern features. Each NPM package is finally represented as a 142-dimensional package-level structured numerical feature vector, which we refer to as the feature vector in the rest of the paper.
 
@@ -296,7 +291,7 @@ We also construct two external unknown query sets. The first is a Maltracker mal
 \begin{table*}[t]
 \caption{Experimental datasets.}\label{tab:datasets}
 \small
-\begin{tabularx}{\textwidth}{@{}XrrX@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}rrY@{}}
 \toprule
 Dataset & Benign & Malicious & Usage\\
 \midrule
@@ -304,7 +299,7 @@ Cleaned MalnpmDB & 3243 & 3258 & RQ1--RQ3; RQ4 grouped split\\
 Maltracker malicious query set & -- & 229 & RQ4 external malicious query\\
 TopDownload-Benign & 1000 & -- & RQ4 external benign FPR\\
 Adversarial query set & -- & 3258 & RQ4 adversarial query\\
-MalnpmDB + hard adversarial samples & 3243 & 3479 & RQ4 hard-sample augmentation\\
+MalnpmDB + hard samples & 3243 & 3479 & RQ4 hard-sample augmentation\\
 \botrule
 \end{tabularx}
 \end{table*}
@@ -318,16 +313,16 @@ Table~\ref{tab:rq1} reports the dataset-internal 10-fold results on cleaned Maln
 \begin{table}[t]
 \caption{Overall detection results on the same cleaned MalnpmDB dataset.}\label{tab:rq1}
 \small
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Model & Prec. & Rec. & F1 & TP & FN & TN & FP\\
+Model & Prec. & Rec. & F1 & FN/FP\\
 \midrule
-GuardDog & 0.833 & 0.951 & 0.888 & 3100 & 158 & 2621 & 622\\
-AMALFI & 0.800 & 0.808 & 0.803 & 2632 & 626 & 2585 & 658\\
-MalPacDetector & 0.996 & 0.935 & 0.964 & 3047 & 211 & 3231 & 12\\
-\tool{} (Random Forest) & 0.996 & 0.982 & 0.989 & 3198 & 60 & 3230 & 13\\
-\tool{} (TabPFN) & 0.994 & 0.982 & 0.988 & 3199 & 59 & 3223 & 20\\
-\tool{} (XGBoost) & 0.990 & 0.981 & 0.986 & 3196 & 62 & 3212 & 31\\
+GuardDog & 0.833 & 0.951 & 0.888 & 158/622\\
+AMALFI & 0.800 & 0.808 & 0.803 & 626/658\\
+MalPacDetector & 0.996 & 0.935 & 0.964 & 211/12\\
+\tool{} (Random Forest) & 0.996 & 0.982 & 0.989 & 60/13\\
+\tool{} (TabPFN) & 0.994 & 0.982 & 0.988 & 59/20\\
+\tool{} (XGBoost) & 0.990 & 0.981 & 0.986 & 62/31\\
 \botrule
 \end{tabular}
 \end{table}
@@ -417,12 +412,12 @@ Table~\ref{tab:grouped} reports grouped-split results. The original set row is a
 \begin{table*}[t]
 \caption{Package-name/version grouped split results.}\label{tab:grouped}
 \small
-\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.4cm}rrrrrr@{}}
 \toprule
 Dataset & Samples & Malicious & Prec. & Rec. & F1 & FN/FP\\
 \midrule
 MalnpmDB & 6501 & 3258 & 0.993 & 0.972 & 0.982 & 92/23\\
-MalnpmDB + hard adversarial samples & 6722 & 3479 & 0.993 & 0.971 & 0.982 & 101/24\\
+MalnpmDB + hard samples & 6722 & 3479 & 0.993 & 0.971 & 0.982 & 101/24\\
 \botrule
 \end{tabularx}
 \end{table*}
@@ -438,12 +433,12 @@ To address the concern that \pkgjson{} semantic features may be too strong or ma
 \begin{table*}[t]
 \caption{External query prediction with \pkgjson{} semantic feature ablation. MT denotes the Maltracker malicious query set, and TD denotes TopDownload-Benign.}\label{tab:external}
 \small
-\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}rrrrr@{}}
 \toprule
 Feature setting & Dim. & MT Rec. & MT FN & TD FPR & TD FP\\
 \midrule
-\makecell[l]{script\_analysis\\only} & 4 & 0.900 & 23 & 0.059 & 59\\
-\makecell[l]{full without\\script\_analysis} & 138 & 0.965 & 8 & 0.018 & 18\\
+\texttt{script\_analysis\_only} & 4 & 0.900 & 23 & 0.059 & 59\\
+\texttt{full\_without\_script\_analysis} & 138 & 0.965 & 8 & 0.018 & 18\\
 full & 142 & 0.961 & 9 & 0.018 & 18\\
 \botrule
 \end{tabularx}
@@ -563,6 +558,62 @@ Compared with MalPacDetector, \tool{} moves the LLM boundary from malicious sour
 This paper presented \tool{}, a multi-source evidence fusion framework for malicious NPM package detection. It combines LLM-based \pkgjson{} semantic analysis, deterministic AST/API behavior counts, malicious obfuscation patterns, package-structure features, feature-vector classification, and adversarial-sample evaluation. The experiments show that \tool{} maintains strong dataset-internal performance on cleaned MalnpmDB, stable performance under hard-sample augmentation and grouped split, high recall on an external Maltracker malicious query set, and a low false-positive rate on TopDownload-Benign. External ablation further shows that the full model is not solely driven by \pkgjson{} semantic features.
 
 The results indicate that \pkgjson{} semantics, MalPacDetector static features, API behavior counts, obfuscation patterns, and package-structure features provide complementary evidence. Semantics-preserving malicious variants also provide a useful supplement for evaluating recall stability under code-surface perturbations. Future work will evaluate \tool{} under real NPM deployment and temporal splits, build benign transformed sets with minified, bundled, transpiled, and protected packages, extend adversarial generation to more complex data-flow rewrites and cross-file payload splitting, and explore transfer to other package ecosystems such as PyPI and RubyGems.
+
+\appendix
+
+\section{Feature Schema Details}\label{app:feature-schema}
+
+Tables~\ref{tab:appendix-script-features}--\ref{tab:appendix-structure-features} list field-level details for \texttt{script\_analysis}, \texttt{obfuscation}, and key \texttt{package\_structure} signals. The \texttt{api\_behavior\_counts} group and the 91 file-extension count features are aggregate numerical features; the full field names are released with the source code and feature extraction scripts.
+
+\begin{table*}[t]
+\caption{Detailed \texttt{script\_analysis} features.}\label{tab:appendix-script-features}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{5.0cm}p{2.2cm}X@{}}
+\toprule
+Concrete feature & Type & Role\\
+\midrule
+\feature{hasInstallScript} & Boolean & Records install-stage triggers such as \texttt{preinstall}, \texttt{install}, or \texttt{postinstall}.\\
+\feature{hasSuspiciousPackageJson} & Boolean & Compresses the LLM suspiciousness judgment over the complete \pkgjson{} into a Boolean metadata-risk feature.\\
+\feature{packageJSONRiskScore} & Integer score (0--10) & Scores overall metadata risk from names, versions, dependencies, entries, descriptions, and scripts.\\
+\feature{potentialTyposquattingPacName} & Boolean & Marks possible impersonation, spelling confusion, or supply-chain naming risk.\\
+\botrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Detailed \texttt{obfuscation} features.}\label{tab:appendix-obfuscation-features}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.4cm}p{1.8cm}X@{}}
+\toprule
+Concrete feature & Type & Role\\
+\midrule
+\feature{obfStringArray} & Boolean & Detects centralized string arrays and index-based recovery of payload strings, module names, or remote addresses.\\
+\feature{obfPacker} & Boolean & Detects Packer-style eval shells.\\
+\feature{obfArrayJoin} & Boolean & Detects recovery of commands, URLs, module names, or sensitive strings through array joins.\\
+\feature{obfCommentChar} & Boolean & Detects hidden code or strings extracted from comments or character fragments.\\
+\feature{obfBase64Tamper} & Boolean & Detects Base64 strings that are split, replaced, or perturbed before recovery.\\
+\feature{obfDynamicMethod} & Boolean & Detects dynamic property access used to recover sensitive method names.\\
+\feature{obfBase64Exec} & Boolean & Detects Base64 decode-then-execute or decode-then-load chains.\\
+\feature{obfHexModule} & Boolean & Detects hexadecimal strings used to recover module names and load modules.\\
+\feature{obfHexExec} & Boolean & Detects hexadecimal strings used in command execution, dynamic execution, or payload triggering after decoding.\\
+\feature{obfHexBuffer} & Boolean & Detects Buffer-based recovery of hidden strings or payload fragments from hexadecimal byte sequences.\\
+\feature{obfJsShell} & Boolean & Detects javascript-obfuscator-style shells or self-protection wrappers.\\
+\botrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Detailed \texttt{package\_structure} features.}\label{tab:appendix-structure-features}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.4cm}p{1.8cm}X@{}}
+\toprule
+Concrete feature & Type & Role\\
+\midrule
+91 file-extension counts & Count & Aggregates extensions such as .js, .json, .exe, .dll, .wasm, .sh, and .ps1 to capture abnormal binaries, scripts, native components, and cross-platform execution resources.\\
+\feature{hasSyntaxError} & Boolean & Records source parse failures caused by unusual syntax, obfuscator output, or intentionally broken code.\\
+\botrule
+\end{tabularx}
+\end{table*}
 
 \begin{thebibliography}{34}
 

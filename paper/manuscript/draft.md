@@ -152,17 +152,17 @@ hasSuspiciousPackageJson 表示分析器对完整 package.json 的二值综合�
 
 自动化提取器的设计遵循两个原则。第一，候选特征线索必须被转化为可批量、确定性提取的程序化定义，避免将 agent 的恶意行为报告或开放式解释直接作为分类输入。第二，特征表示应保持包级视角，使 package.json 触发入口、源码行为能力、混淆形态和包结构异常能够在同一特征向量中共同参与判别。
 
-表 1 展示了 MalnpmDetective 包级特征向量的五个特征组。本文按证据来源组织特征，并将每组映射到后文消融实验中的固定口径。其中，命令执行、文件读写、网络通信、动态执行和编码解码等底层风险能力已被已有工作广泛用作敏感行为信号；本文进一步将这些信号细化为包级计数，并与 package.json 语义、恶意混淆模式和包结构统计统一到固定长度的特征向量中。
+表 1 展示了 MalnpmDetective 包级特征向量的五个特征组。本文按证据来源组织特征，并将每组映射到后文消融实验中的固定口径。其中，命令执行、文件读写、网络通信、动态执行和编码解码等底层风险能力已被已有工作广泛用作敏感行为信号；本文进一步将这些信号细化为包级计数，并与 package.json 语义、恶意混淆模式和包结构统计统一到固定长度的特征向量中。表 1 只保留特征组、维度、类型和消融口径，用于给出整体特征 schema；字段级细节见附录 A。
 
 表 1 MalnpmDetective 包级特征组
 
-| 特征组              | 特征类型                          | 维度 | 来源/定位                                                                                                | 消融口径             | 主要作用                                                                                                  |
-| ------------------- | --------------------------------- | ---- | -------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| legacy_static_flags | MalPacDetector 基础静态特征       | 14   | adapted from MalPacDetector baseline features [15]                                                       | base                 | 统计库函数导入、可疑字符串和 URL 正则匹配等基础静态信号，快速标记网络、文件、代码转换和子进程等高风险能力 |
-| api_behavior_counts | 高风险 API 与字符串形态的包级计数 | 21   | added from package-level audit and sensitive-API literature [10,13,14,15]                              | +api_behavior_counts | 刻画高风险行为的强度、密度和组合方式，补充布尔特征无法表达的频次信息                                      |
-| script_analysis     | package.json 多字段语义风险       | 4    | new package.json semantic feature group                                                                  | +script_analysis     | 将安装触发点、包名/版本/依赖组合风险和整体元数据评分引入分类器                                            |
-| obfuscation         | 典型恶意混淆模式标记              | 11   | added from package-level audit, adapted from obfuscation concepts [13,14,23]                            | +obfuscation         | 捕获隐藏载荷、动态恢复模块名、解码后执行和混淆器壳代码等稳定痕迹                                          |
-| package_structure   | 文件扩展名分布与语法健壮性        | 92   | adopted/adapted package-level aggregation inspired by package-structure features [10,12,23]              | +package_structure   | 表征包是否携带异常二进制、脚本、原生组件或跨平台执行资源，并保留解析失败信号                              |
+| 特征组              | 特征概述                          | 类型 | 维度 | 消融口径             |
+| ------------------- | --------------------------------- | ---- | ---- | -------------------- |
+| legacy_static_flags | MalPacDetector 基础静态风险标记   | B/N  | 14   | base                 |
+| api_behavior_counts | 高风险 API 与字符串形态的包级计数 | N    | 21   | +api_behavior_counts |
+| script_analysis     | LLM package.json 多字段语义信号   | B/N  | 4    | +script_analysis     |
+| obfuscation         | 恶意混淆模式标记                  | B    | 11   | +obfuscation         |
+| package_structure   | 文件扩展名分布与语法健壮性        | B/N  | 92   | +package_structure   |
 
 围绕上述特征组，本文进一步说明其中的主要特征类型。首先，静态行为特征由 MalPacDetector 基础静态标志和细粒度 API 行为计数组成。基础静态标志覆盖 IP、域名、Base64 字符串、Buffer、eval、process、文件系统、网络通信、环境变量、敏感字符串、加密编码和操作系统访问等常见风险信号。包级审计显示，部分恶意样本并不依赖显式安装命令或单个高置信敏感 API，而是通过多个普通 API 的组合完成环境收集、编码、外连、文件写入或动态加载。因此，本文进一步统计 child_process、fs、网络通信、Buffer/Base64、crypto、eval-like 调用、动态 import、非字面量 require，以及 URL/IP 形态字符串等 21 类 API 计数，用于刻画高风险行为的频次、强度和组合关系。
 
@@ -172,116 +172,19 @@ hasSuspiciousPackageJson 表示分析器对完整 package.json 的二值综合�
 
 最后，包级结构特征用于补充源码 AST 分析难以覆盖的资源文件与结构异常。离线包级审计显示，部分恶意载荷并不位于普通 JavaScript 文件，而是隐藏在 `.sh`、`.py`、二进制文件、原生组件、WebAssembly 或其他资源文件中。因此，本文参考 PyPI 恶意包检测工作中的文件后缀统计思想 [23]，引入 91 维文件扩展名计数描述包内文件组成。对于无法被 Babel 正常解析的源码，系统记录 hasSyntaxError；解析失败可能来自语法不兼容、混淆器输出或刻意破坏的源码片段，因此也可作为包级健壮性异常信号。
 
-表 2 进一步展开本文新增或扩展的特征类别。child_process、fs、网络通信、eval、Buffer 或 Base64 等风险能力已经在 AMALFI、DONAPI、SpiderScan、MalPacDetector 等工作中以敏感 API、行为序列、行为图或 LLM 生成特征的形式出现 [10,13,14,15]；文件后缀统计也已有包级结构特征思想可参考 [10,12,23]。本文在此基础上形成三方面增量：第一，将已有高风险能力从“是否出现”细化为包级调用强度和组合计数；第二，面向包级审计中反复出现的隐藏载荷恢复与动态执行场景，总结更贴近恶意行为链的混淆模式；第三，将离线审计发现的非 JavaScript 载荷现象与已有文件后缀统计思想结合，形成包级结构特征。最终，这些特征与 package.json 语义共同构成可消融检验的固定特征向量。
+表 2 进一步以类别级方式展开本文新增或扩展的特征。child_process、fs、网络通信、eval、Buffer 或 Base64 等风险能力已经在 AMALFI、DONAPI、SpiderScan、MalPacDetector 等工作中以敏感 API、行为序列、行为图或 LLM 生成特征的形式出现 [10,13,14,15]；文件后缀统计也已有包级结构特征思想可参考 [10,12,23]。本文在此基础上形成三方面增量：第一，将已有高风险能力从“是否出现”细化为包级调用强度和组合计数；第二，面向包级审计中反复出现的隐藏载荷恢复与动态执行场景，总结更贴近恶意行为链的混淆模式；第三，将离线审计发现的非 JavaScript 载荷现象与已有文件后缀统计思想结合，形成包级结构特征。最终，这些特征与 package.json 语义共同构成可消融检验的固定特征向量。
 
 表 2 新增或扩展的包级特征类别
 
-<table>
-  <thead>
-    <tr>
-      <th>特征组</th>
-      <th>具体特征</th>
-      <th>特征类型</th>
-      <th>作用</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>api_behavior_counts</td>
-      <td>21 类高风险 API 与字符串形态计数</td>
-      <td>Count</td>
-      <td>将 child_process、fs、网络通信、Buffer/Base64、crypto、eval-like 调用、动态 import、非字面量 require 以及 URL/IP 形态字符串等信号从布尔标记扩展为包级频次统计，用于刻画行为强度和组合关系。</td>
-    </tr>
-    <tr>
-      <td rowspan="4">script_analysis</td>
-      <td>hasInstallScript</td>
-      <td>Boolean</td>
-      <td>记录 package.json 中是否存在 preinstall、install、postinstall 等安装阶段触发点，为安装期攻击提供入口证据。</td>
-    </tr>
-    <tr>
-      <td>hasSuspiciousPackageJson</td>
-      <td>Boolean</td>
-      <td>将 LLM 对完整 package.json 的综合可疑性判断压缩为布尔特征，用于刻画多字段元数据风险。</td>
-    </tr>
-    <tr>
-      <td>packageJSONRiskScore</td>
-      <td>Integer score (0--10)</td>
-      <td>综合包名、版本号、依赖声明、入口字段、描述信息和脚本字段，形成 0--10 的元数据整体风险评分。</td>
-    </tr>
-    <tr>
-      <td>potentialTyposquattingPacName</td>
-      <td>Boolean</td>
-      <td>标记包名是否存在疑似仿冒、拼写混淆或供应链伪装倾向，补充源码侧特征难以表达的命名风险。</td>
-    </tr>
-    <tr>
-      <td rowspan="11">obfuscation</td>
-      <td>obfStringArray</td>
-      <td>Boolean</td>
-      <td>捕获字符串数组集中存储和索引恢复模式，用于识别载荷字符串、模块名或远程地址被隐藏的情况。</td>
-    </tr>
-    <tr>
-      <td>obfPacker</td>
-      <td>Boolean</td>
-      <td>识别 Packer 风格 eval(function(...)) 壳代码，刻画压缩/混淆器生成的动态恢复执行外观。</td>
-    </tr>
-    <tr>
-      <td>obfArrayJoin</td>
-      <td>Boolean</td>
-      <td>识别通过数组拼接恢复命令、URL、模块名或敏感字符串的模式。</td>
-    </tr>
-    <tr>
-      <td>obfCommentChar</td>
-      <td>Boolean</td>
-      <td>识别从注释或字符片段中抽取有效代码/字符串的隐藏方式。</td>
-    </tr>
-    <tr>
-      <td>obfBase64Tamper</td>
-      <td>Boolean</td>
-      <td>捕获 Base64 字符串被拆分、替换或轻微扰动后再恢复的载荷隐藏方式。</td>
-    </tr>
-    <tr>
-      <td>obfDynamicMethod</td>
-      <td>Boolean</td>
-      <td>识别通过动态属性访问恢复敏感方法名的模式，例如将 exec、eval、require 等调用目标拆分或间接访问。</td>
-    </tr>
-    <tr>
-      <td>obfBase64Exec</td>
-      <td>Boolean</td>
-      <td>识别 Base64 解码结果被进一步执行或加载的模式，直接刻画“解码后执行”的恶意载荷链。</td>
-    </tr>
-    <tr>
-      <td>obfHexModule</td>
-      <td>Boolean</td>
-      <td>识别通过十六进制字符串恢复模块名并加载模块的模式。</td>
-    </tr>
-    <tr>
-      <td>obfHexExec</td>
-      <td>Boolean</td>
-      <td>识别十六进制字符串解码后参与命令执行、动态执行或载荷触发的模式。</td>
-    </tr>
-    <tr>
-      <td>obfHexBuffer</td>
-      <td>Boolean</td>
-      <td>识别通过 Buffer 和十六进制字节序列恢复隐藏字符串或载荷片段的模式。</td>
-    </tr>
-    <tr>
-      <td>obfJsShell</td>
-      <td>Boolean</td>
-      <td>识别 javascript-obfuscator 风格壳代码或自保护外壳，用于捕获高度模板化的恶意混淆外观。</td>
-    </tr>
-    <tr>
-      <td rowspan="2">package_structure</td>
-      <td>91 类文件扩展名出现次数</td>
-      <td>Count</td>
-      <td>参考已有包结构/文件组成特征，将 .js、.json、.exe、.dll、.wasm、.sh、.ps1 等扩展名统一聚合到包级表示中，用于刻画异常二进制、脚本、原生组件或跨平台执行资源；该类扩展名统计本身不作为本文首创点。</td>
-    </tr>
-    <tr>
-      <td>hasSyntaxError</td>
-      <td>Boolean</td>
-      <td>补充源码解析失败信号，保留由非常规语法、混淆器输出或刻意破坏语法造成的包级健壮性异常，并与其他结构特征共同参与融合判断。</td>
-    </tr>
-  </tbody>
-</table>
+| 特征类别 | 特征概述 | 类型 | 维度 | 增量定位 |
+| -------- | -------- | ---- | ---- | -------- |
+| API 行为计数 | 高风险 API 与字符串形态计数 | N | 21 | 将敏感行为从布尔标记扩展为包级频次统计 |
+| package.json 语义 | 安装触发点、综合可疑性、疑似仿冒命名与风险评分 | B/N | 4 | 新增多字段元数据语义风险组 |
+| 混淆：隐藏字符串/载荷恢复 | 字符串数组、数组拼接、注释字符提取、Base64 扰动和动态方法恢复 | B | 5 | 捕获隐藏载荷和敏感字符串恢复痕迹 |
+| 混淆：解码/加载/执行链 | Base64 解码执行、十六进制模块恢复、十六进制执行和 Buffer 十六进制恢复 | B | 4 | 捕获解码后执行或动态加载链条 |
+| 混淆：壳代码/自保护 | Packer 风格壳和 javascript-obfuscator 风格壳 | B | 2 | 捕获高度模板化的恶意混淆外观 |
+| 包级结构：文件组成 | 文件扩展名分布 | N | 91 | 统计异常二进制、脚本、原生组件和跨平台执行资源 |
+| 包级结构：语法健壮性 | hasSyntaxError | B | 1 | 保留非常规语法、混淆器输出或刻意破坏语法造成的解析失败信号 |
 
 主模型中的 obfuscation 组包含 11 个核心混淆模式特征。最终，每个 NPM 包被表示为包含 142 维字段的包级结构化数值特征向量。后文简称为特征向量。
 
@@ -353,14 +256,14 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 
 表 4 同一清洗后 MalnpmDB 数据集上的整体检测结果
 
-| 模型                           | Precision | Recall | F1-score | TP(true positive) | FN  | TN   | FP  |
-| ------------------------------ | --------- | ------ | -------- | ----------------- | --- | ---- | --- |
-| Guarddog                       | 0.833     | 0.951  | 0.888    | 3100              | 158 | 2621 | 622 |
-| AMALFI                         | 0.800     | 0.808  | 0.803    | 2632              | 626 | 2585 | 658 |
-| MalPacDetector                 | 0.996     | 0.935  | 0.964    | 3047              | 211 | 3231 | 12  |
-| MalnpmDetective(Random Forest) | 0.996     | 0.982  | 0.989    | 3198              | 60  | 3230 | 13  |
-| MalnpmDetective(TabPFN)        | 0.994     | 0.982  | 0.988    | 3199              | 59  | 3223 | 20  |
-| MalnpmDetective(XGBoost)       | 0.990     | 0.981  | 0.986    | 3196              | 62  | 3212 | 31  |
+| 模型                           | Precision | Recall | F1-score | FN  | FP  |
+| ------------------------------ | --------- | ------ | -------- | --- | --- |
+| Guarddog                       | 0.833     | 0.951  | 0.888    | 158 | 622 |
+| AMALFI                         | 0.800     | 0.808  | 0.803    | 626 | 658 |
+| MalPacDetector                 | 0.996     | 0.935  | 0.964    | 211 | 12  |
+| MalnpmDetective(Random Forest) | 0.996     | 0.982  | 0.989    | 60  | 13  |
+| MalnpmDetective(TabPFN)        | 0.994     | 0.982  | 0.988    | 59  | 20  |
+| MalnpmDetective(XGBoost)       | 0.990     | 0.981  | 0.986    | 62  | 31  |
 
 表中 MalPacDetector 的结果来自在上述清洗后 MalnpmDB 数据集上的重新运行，而非直接引用原论文数值。该设置使 MalPacDetector、Guarddog、AMALFI 与 MalnpmDetective 使用相同的良性/恶意样本集合进行比较，并减少原始 benign 数据中空包对复现结果的影响。所有可运行 baseline 均在同一清洗后的 MalnpmDB 样本集合上评估。
 
@@ -590,6 +493,32 @@ Huang 等人提出 SpiderScan [14]，基于图的行为建模与匹配检测恶�
 
 未来工作可从以下几个方向继续推进。第一，在真实 NPM 生态中部署 MalnpmDetective，持续评估其在新发布包、良性构建脚本、真实混淆代码和新型攻击活动中的检测效果。第二，扩展对抗样本生成策略，引入更复杂的数据流改写、跨文件载荷拆分与第三方依赖伪装，以更接近真实攻击者的规避方式。第三，将本文方法推广到 PyPI、RubyGems 等其他软件包生态，探索更具通用性的跨语言恶意包检测框架。
 
+## 附录 A 特征 schema 细节
+
+表 A1 给出正文表 2 中 script_analysis、obfuscation 和 package_structure 关键字段的字段级说明。api_behavior_counts 和 package_structure 中的文件扩展名计数为聚合型数值特征，正文按类别报告其维度；完整字段名随源代码和特征提取脚本一并提供。
+
+表 A1 关键字段级特征说明
+
+| 特征组 | 具体特征 | 类型 | 作用 |
+| ------ | -------- | ---- | ---- |
+| script_analysis | hasInstallScript | Boolean | 记录 package.json 中是否存在 preinstall、install、postinstall 等安装阶段触发点。 |
+| script_analysis | hasSuspiciousPackageJson | Boolean | 将 LLM 对完整 package.json 的综合可疑性判断压缩为布尔特征。 |
+| script_analysis | packageJSONRiskScore | Integer score (0--10) | 综合包名、版本号、依赖声明、入口字段、描述信息和脚本字段，形成元数据整体风险评分。 |
+| script_analysis | potentialTyposquattingPacName | Boolean | 标记包名是否存在疑似仿冒、拼写混淆或供应链伪装倾向。 |
+| obfuscation | obfStringArray | Boolean | 捕获字符串数组集中存储和索引恢复模式。 |
+| obfuscation | obfPacker | Boolean | 识别 Packer 风格 eval(function(...)) 壳代码。 |
+| obfuscation | obfArrayJoin | Boolean | 识别通过数组拼接恢复命令、URL、模块名或敏感字符串的模式。 |
+| obfuscation | obfCommentChar | Boolean | 识别从注释或字符片段中抽取有效代码或字符串的隐藏方式。 |
+| obfuscation | obfBase64Tamper | Boolean | 捕获 Base64 字符串被拆分、替换或轻微扰动后再恢复的载荷隐藏方式。 |
+| obfuscation | obfDynamicMethod | Boolean | 识别通过动态属性访问恢复敏感方法名的模式。 |
+| obfuscation | obfBase64Exec | Boolean | 识别 Base64 解码结果被进一步执行或加载的模式。 |
+| obfuscation | obfHexModule | Boolean | 识别通过十六进制字符串恢复模块名并加载模块的模式。 |
+| obfuscation | obfHexExec | Boolean | 识别十六进制字符串解码后参与命令执行、动态执行或载荷触发的模式。 |
+| obfuscation | obfHexBuffer | Boolean | 识别通过 Buffer 和十六进制字节序列恢复隐藏字符串或载荷片段的模式。 |
+| obfuscation | obfJsShell | Boolean | 识别 javascript-obfuscator 风格壳代码或自保护外壳。 |
+| package_structure | 91 类文件扩展名出现次数 | Count | 聚合 .js、.json、.exe、.dll、.wasm、.sh、.ps1 等扩展名，刻画异常二进制、脚本、原生组件和跨平台执行资源。 |
+| package_structure | hasSyntaxError | Boolean | 记录源码解析失败信号，保留非常规语法、混淆器输出或刻意破坏语法造成的包级异常。 |
+
 ## 参考文献
 
 [1] N. Zahan, T. Zimmermann, P. Godefroid, B. Murphy, C. Maddila, and L. Williams, “What are weak links in the npm supply chain?,” in Proc. IEEE/ACM 44th Int. Conf. Softw. Engineering: Softw. Eng. Pract. (ICSESEIP), Pittsburgh, PA, USA, May 2022, pp. 331–340.
@@ -659,4 +588,3 @@ Huang 等人提出 SpiderScan [14]，基于图的行为建模与匹配检测恶�
 [33] Microsoft. OSS Detect Backdoor[EB/OL]. OSSGadget Wiki. Available: https://github.com/microsoft/OSSGadget/wiki/OSS-Detect-Backdoor.
 
 [34] Yu Zhang, Haipeng Qu, Lingyun Ying, Linghui Wang. Maldet: An Automated Malicious npm Package Detector Based on Behavior Characteristics and Attack Vectors[C]//Proceedings of the 2024 IEEE International Conference on Trust, Security and Privacy in Computing and Communications. 2024: 1942-1947. https://doi.org/10.1109/TrustCom63139.2024.00269.
-
