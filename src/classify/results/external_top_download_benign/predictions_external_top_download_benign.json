@@ -1,0 +1,6028 @@
+{
+  "mode": "predict",
+  "n_labeled_benign_malicious": 6501,
+  "n_query": 1000,
+  "benign_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/data/features/unzip_benign",
+  "malicious_dirs": [
+    "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/data/features/unzip_malicious"
+  ],
+  "malicious_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/data/features/unzip_malicious",
+  "query_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/data/features/external_top_download_benign",
+  "n_features": 142,
+  "device": "cuda",
+  "random_state": 42,
+  "summary": {
+    "total": 1000,
+    "predicted_benign": 981,
+    "predicted_malicious": 19,
+    "by_predicted_label": {
+      "benign": 981,
+      "malicious": 19
+    }
+  },
+  "predictions": [
+    {
+      "package_name": "eslint-config-google-0.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994015693664551,
+      "p_malicious": 0.0005984156159684062
+    },
+    {
+      "package_name": "bootstrap-vue-2.23.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8021196126937866,
+      "p_malicious": 0.19788043200969696
+    },
+    {
+      "package_name": "eslint-webpack-plugin-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9978185892105103,
+      "p_malicious": 0.0021814340725541115
+    },
+    {
+      "package_name": "babelrc-rollup-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.997308075428009,
+      "p_malicious": 0.0026919511146843433
+    },
+    {
+      "package_name": "gulp-prompt-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9943642616271973,
+      "p_malicious": 0.005635709501802921
+    },
+    {
+      "package_name": "ffi-2.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9930238723754883,
+      "p_malicious": 0.006976112723350525
+    },
+    {
+      "package_name": "gulp-mocha-phantomjs-0.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.995596170425415,
+      "p_malicious": 0.004403852857649326
+    },
+    {
+      "package_name": "jest-html-reporter-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9132134914398193,
+      "p_malicious": 0.08678650110960007
+    },
+    {
+      "package_name": "grunt-publish-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8834313154220581,
+      "p_malicious": 0.11656872183084488
+    },
+    {
+      "package_name": "hidden-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966301321983337,
+      "p_malicious": 0.0033698994666337967
+    },
+    {
+      "package_name": "html-encoding-sniffer-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985753297805786,
+      "p_malicious": 0.0014246971113607287
+    },
+    {
+      "package_name": "gulp-json-editor-2.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999324381351471,
+      "p_malicious": 0.0006756198708899319
+    },
+    {
+      "package_name": "livescript-1.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9128612279891968,
+      "p_malicious": 0.0871388167142868
+    },
+    {
+      "package_name": "acorn-globals-7.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "karma-coffee-preprocessor-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9960138201713562,
+      "p_malicious": 0.003986204043030739
+    },
+    {
+      "package_name": "grunt-contrib-htmlmin-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "fis3-preprocessor-js-require-css-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "angular-language-service-19.2.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9668680429458618,
+      "p_malicious": 0.03313200920820236
+    },
+    {
+      "package_name": "job-logger-4.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9963921308517456,
+      "p_malicious": 0.0036078921984881163
+    },
+    {
+      "package_name": "babel-preset-airbnb-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996225833892822,
+      "p_malicious": 0.00037741975393146276
+    },
+    {
+      "package_name": "injectmock-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986114501953125,
+      "p_malicious": 0.0013885266380384564
+    },
+    {
+      "package_name": "babili-webpack-plugin-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "laravel-mix-6.0.49",
+      "predicted_label": "benign",
+      "p_benign": 0.9956643581390381,
+      "p_malicious": 0.004335622303187847
+    },
+    {
+      "package_name": "ax5core-1.4.126",
+      "predicted_label": "benign",
+      "p_benign": 0.9977133870124817,
+      "p_malicious": 0.002286612056195736
+    },
+    {
+      "package_name": "aframe-1.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8320733308792114,
+      "p_malicious": 0.16792668402194977
+    },
+    {
+      "package_name": "grunt-notify-0.4.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9207314252853394,
+      "p_malicious": 0.07926857471466064
+    },
+    {
+      "package_name": "cypress-webpack-preprocessor-6.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9988626837730408,
+      "p_malicious": 0.0011373277520760894
+    },
+    {
+      "package_name": "lodash.isstring-4.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987645745277405,
+      "p_malicious": 0.001235404284670949
+    },
+    {
+      "package_name": "jswork-next-1.2.13",
+      "predicted_label": "benign",
+      "p_benign": 0.9981995224952698,
+      "p_malicious": 0.0018004660960286856
+    },
+    {
+      "package_name": "apollo-cache-inmemory-1.6.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9996821880340576,
+      "p_malicious": 0.00031782890437170863
+    },
+    {
+      "package_name": "create-require-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9978718161582947,
+      "p_malicious": 0.002128155902028084
+    },
+    {
+      "package_name": "energyweb-exchange-irec-client-1.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9961744546890259,
+      "p_malicious": 0.003825535997748375
+    },
+    {
+      "package_name": "coz-7.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980223178863525,
+      "p_malicious": 0.0019776946865022182
+    },
+    {
+      "package_name": "eslint-plugin-format-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "ember-try-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9968955516815186,
+      "p_malicious": 0.0031044436618685722
+    },
+    {
+      "package_name": "energyweb-origin-backend-client-10.0.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9624489545822144,
+      "p_malicious": 0.03755109757184982
+    },
+    {
+      "package_name": "babel-preset-stage-2-7.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9983488321304321,
+      "p_malicious": 0.0016511506401002407
+    },
+    {
+      "package_name": "gulp-tslint-8.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9977760314941406,
+      "p_malicious": 0.002223995281383395
+    },
+    {
+      "package_name": "energyweb-exchange-token-account-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9989246129989624,
+      "p_malicious": 0.0010753959650173783
+    },
+    {
+      "package_name": "dob-2.5.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9965261816978455,
+      "p_malicious": 0.00347379338927567
+    },
+    {
+      "package_name": "conventional-changelog-cli-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9858444929122925,
+      "p_malicious": 0.014155500568449497
+    },
+    {
+      "package_name": "cake-test-0.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9761808514595032,
+      "p_malicious": 0.023819174617528915
+    },
+    {
+      "package_name": "lodash.startcase-4.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993957877159119,
+      "p_malicious": 0.0006042353925295174
+    },
+    {
+      "package_name": "dnd-kit-core-6.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987980723381042,
+      "p_malicious": 0.0012019501300528646
+    },
+    {
+      "package_name": "expo-vector-icons-14.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9773156642913818,
+      "p_malicious": 0.022684386000037193
+    },
+    {
+      "package_name": "grunt-mocha-cov-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7829316258430481,
+      "p_malicious": 0.2170684039592743
+    },
+    {
+      "package_name": "chalk-animation-2.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "image-webpack-loader-8.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9923006892204285,
+      "p_malicious": 0.007699314970523119
+    },
+    {
+      "package_name": "git-up-8.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "create-hmac-1.1.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9983808994293213,
+      "p_malicious": 0.0016191031318157911
+    },
+    {
+      "package_name": "iobroker-adapter-core-3.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9925915598869324,
+      "p_malicious": 0.0074084848165512085
+    },
+    {
+      "package_name": "gm-util-5.12.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9975758790969849,
+      "p_malicious": 0.0024241365026682615
+    },
+    {
+      "package_name": "eslint-plugin-n8n-nodes-base-1.16.3",
+      "predicted_label": "benign",
+      "p_benign": 0.605602502822876,
+      "p_malicious": 0.394397497177124
+    },
+    {
+      "package_name": "is-absolute-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "cf-blob.js-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9546226263046265,
+      "p_malicious": 0.04537738114595413
+    },
+    {
+      "package_name": "iobroker-testing-5.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9315335750579834,
+      "p_malicious": 0.06846646219491959
+    },
+    {
+      "package_name": "lodash.range-3.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993439316749573,
+      "p_malicious": 0.0006560520851053298
+    },
+    {
+      "package_name": "eslint-plugin-qunit-8.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9997265338897705,
+      "p_malicious": 0.0002734768786467612
+    },
+    {
+      "package_name": "karma-qunit-4.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989283680915833,
+      "p_malicious": 0.001071632606908679
+    },
+    {
+      "package_name": "ape-tasking-4.0.12",
+      "predicted_label": "benign",
+      "p_benign": 0.9995771646499634,
+      "p_malicious": 0.00042286707321181893
+    },
+    {
+      "package_name": "eslint-plugin-security-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9960267543792725,
+      "p_malicious": 0.003973226994276047
+    },
+    {
+      "package_name": "babel-plugin-rewire-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9977466464042664,
+      "p_malicious": 0.002253333106637001
+    },
+    {
+      "package_name": "dprint-0.49.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7363232374191284,
+      "p_malicious": 0.26367679238319397
+    },
+    {
+      "package_name": "ember-cli-jshint-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9994367361068726,
+      "p_malicious": 0.0005632363026961684
+    },
+    {
+      "package_name": "eslint-config-postcss-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "microbundle-0.15.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985610246658325,
+      "p_malicious": 0.0014389982679858804
+    },
+    {
+      "package_name": "gulp-conventional-changelog-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9968085289001465,
+      "p_malicious": 0.0031914785504341125
+    },
+    {
+      "package_name": "eslint-compat-1.2.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "daisyui-5.0.27",
+      "predicted_label": "benign",
+      "p_benign": 0.976628303527832,
+      "p_malicious": 0.023371681571006775
+    },
+    {
+      "package_name": "eastasianwidth-0.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "babel-node-7.26.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9845864772796631,
+      "p_malicious": 0.01541354414075613
+    },
+    {
+      "package_name": "jsii-diff-1.111.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987064599990845,
+      "p_malicious": 0.0012935248669236898
+    },
+    {
+      "package_name": "eslint-config-semistandard-17.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9955421686172485,
+      "p_malicious": 0.0044577717781066895
+    },
+    {
+      "package_name": "gulp-terser-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9974796772003174,
+      "p_malicious": 0.002520374022424221
+    },
+    {
+      "package_name": "ethersproject-bignumber-5.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986443519592285,
+      "p_malicious": 0.0013556575868278742
+    },
+    {
+      "package_name": "angular-eslint-builder-19.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9959094524383545,
+      "p_malicious": 0.004090570844709873
+    },
+    {
+      "package_name": "grunt-contrib-less-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985261559486389,
+      "p_malicious": 0.0014738604659214616
+    },
+    {
+      "package_name": "ant-design-vue-4.2.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9762682914733887,
+      "p_malicious": 0.02373172901570797
+    },
+    {
+      "package_name": "is-boolean-object-1.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966790676116943,
+      "p_malicious": 0.0033209584653377533
+    },
+    {
+      "package_name": "angular-1.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9966911673545837,
+      "p_malicious": 0.0033088061027228832
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-theme-lark-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9762917160987854,
+      "p_malicious": 0.02370828576385975
+    },
+    {
+      "package_name": "is-relative-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "cosmjs-stargate-0.33.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9996203184127808,
+      "p_malicious": 0.00037971645360812545
+    },
+    {
+      "package_name": "gulp-svgmin-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.997717022895813,
+      "p_malicious": 0.0022829589433968067
+    },
+    {
+      "package_name": "material-design-icons-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7411952018737793,
+      "p_malicious": 0.2588047683238983
+    },
+    {
+      "package_name": "diff-match-patch-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9966354966163635,
+      "p_malicious": 0.0033645539078861475
+    },
+    {
+      "package_name": "babili-0.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.7897970080375671,
+      "p_malicious": 0.21020300686359406
+    },
+    {
+      "package_name": "bs-platform-9.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8061770796775818,
+      "p_malicious": 0.1938229352235794
+    },
+    {
+      "package_name": "lerna-changelog-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994154572486877,
+      "p_malicious": 0.0005845698178745806
+    },
+    {
+      "package_name": "less-combiner-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7954894304275513,
+      "p_malicious": 0.20451058447360992
+    },
+    {
+      "package_name": "lodash.set-4.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9993629455566406,
+      "p_malicious": 0.0006370830233208835
+    },
+    {
+      "package_name": "ava-babel-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9977695941925049,
+      "p_malicious": 0.0022304144222289324
+    },
+    {
+      "package_name": "enzyme-adapter-react-15-1.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9990583062171936,
+      "p_malicious": 0.0009416869143024087
+    },
+    {
+      "package_name": "gulp-nodemon-2.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9152376055717468,
+      "p_malicious": 0.08476238697767258
+    },
+    {
+      "package_name": "eslint-plugin-es5-1.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995405673980713,
+      "p_malicious": 0.00045947686885483563
+    },
+    {
+      "package_name": "eslint-plugin-vitest-0.5.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "jest-sonar-reporter-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9964829683303833,
+      "p_malicious": 0.003517032600939274
+    },
+    {
+      "package_name": "hapi-lab-26.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9713788032531738,
+      "p_malicious": 0.028621230274438858
+    },
+    {
+      "package_name": "commitlint-prompt-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9997190833091736,
+      "p_malicious": 0.0002809084253385663
+    },
+    {
+      "package_name": "css-mqpacker-7.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9710426330566406,
+      "p_malicious": 0.02895740605890751
+    },
+    {
+      "package_name": "grunt-kss-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9913734197616577,
+      "p_malicious": 0.008626588620245457
+    },
+    {
+      "package_name": "circular-json-0.5.9",
+      "predicted_label": "benign",
+      "p_benign": 0.99834805727005,
+      "p_malicious": 0.0016519720666110516
+    },
+    {
+      "package_name": "codecov.io-0.1.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9865684509277344,
+      "p_malicious": 0.013431567698717117
+    },
+    {
+      "package_name": "energyweb-exchange-irec-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9671834111213684,
+      "p_malicious": 0.03281661495566368
+    },
+    {
+      "package_name": "codeclimate-test-reporter-0.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9937333464622498,
+      "p_malicious": 0.006266651209443808
+    },
+    {
+      "package_name": "gulp-ignore-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9931750297546387,
+      "p_malicious": 0.006824941840022802
+    },
+    {
+      "package_name": "imagemin-mozjpeg-10.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "babel-preset-react-es2015-1.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "gulp-format-md-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989782571792603,
+      "p_malicious": 0.0010217531817033887
+    },
+    {
+      "package_name": "eslint-plugin-jsonc-2.20.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979751706123352,
+      "p_malicious": 0.0020248019136488438
+    },
+    {
+      "package_name": "globule-1.3.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9979878664016724,
+      "p_malicious": 0.002012159675359726
+    },
+    {
+      "package_name": "babel-istanbul-0.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9466860294342041,
+      "p_malicious": 0.053313955664634705
+    },
+    {
+      "package_name": "formdata-node-6.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9989224076271057,
+      "p_malicious": 0.0010776178678497672
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-dev-utils-43.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9988640546798706,
+      "p_malicious": 0.0011359706986695528
+    },
+    {
+      "package_name": "babel-preset-stage-2-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "es-check-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.947636604309082,
+      "p_malicious": 0.05236343294382095
+    },
+    {
+      "package_name": "ethereum-waffle-4.0.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9943913221359253,
+      "p_malicious": 0.005608650855720043
+    },
+    {
+      "package_name": "grunt-banner-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990411996841431,
+      "p_malicious": 0.0009587871027179062
+    },
+    {
+      "package_name": "better-docs-2.7.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9924057126045227,
+      "p_malicious": 0.007594313006848097
+    },
+    {
+      "package_name": "gulp-rollup-2.17.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9952880144119263,
+      "p_malicious": 0.004712029360234737
+    },
+    {
+      "package_name": "karma-html-reporter-0.2.7",
+      "predicted_label": "benign",
+      "p_benign": 0.8762574791908264,
+      "p_malicious": 0.12374251335859299
+    },
+    {
+      "package_name": "gulp-sequence-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985860586166382,
+      "p_malicious": 0.0014139341656118631
+    },
+    {
+      "package_name": "intelli-espower-loader-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998563289642334,
+      "p_malicious": 0.001436722814105451
+    },
+    {
+      "package_name": "ember-template-lint-7.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990761280059814,
+      "p_malicious": 0.0009238836937583983
+    },
+    {
+      "package_name": "brittle-3.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9832620620727539,
+      "p_malicious": 0.01673794724047184
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-arrow-functions-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "license-checker-25.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.992707371711731,
+      "p_malicious": 0.007292683236300945
+    },
+    {
+      "package_name": "is-array-buffer-3.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9966790676116943,
+      "p_malicious": 0.0033209584653377533
+    },
+    {
+      "package_name": "http-0.0.1-security",
+      "predicted_label": "benign",
+      "p_benign": 0.8762062191963196,
+      "p_malicious": 0.12379376590251923
+    },
+    {
+      "package_name": "metamask-eslint-config-typescript-14.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "jest-dom-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9800252318382263,
+      "p_malicious": 0.019974788650870323
+    },
+    {
+      "package_name": "koa-send-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9877210855484009,
+      "p_malicious": 0.01227894239127636
+    },
+    {
+      "package_name": "mcss-0.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7134893536567688,
+      "p_malicious": 0.286510705947876
+    },
+    {
+      "package_name": "autocast-0.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9988213777542114,
+      "p_malicious": 0.0011786727700382471
+    },
+    {
+      "package_name": "eslint-config-oclif-6.0.46",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "greedy-split-1.0.555",
+      "predicted_label": "benign",
+      "p_benign": 0.9882038831710815,
+      "p_malicious": 0.011796124279499054
+    },
+    {
+      "package_name": "docz-2.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995287656784058,
+      "p_malicious": 0.0004712165391538292
+    },
+    {
+      "package_name": "capacitor-cli-7.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9791889786720276,
+      "p_malicious": 0.020811043679714203
+    },
+    {
+      "package_name": "hubot-test-helper-1.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980876445770264,
+      "p_malicious": 0.001912385574541986
+    },
+    {
+      "package_name": "eslint-plugin-babel-5.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9995882511138916,
+      "p_malicious": 0.00041169265750795603
+    },
+    {
+      "package_name": "lodash.mergewith-4.6.2",
+      "predicted_label": "benign",
+      "p_benign": 0.999384343624115,
+      "p_malicious": 0.000615627970546484
+    },
+    {
+      "package_name": "astro-5.7.5",
+      "predicted_label": "benign",
+      "p_benign": 0.993222713470459,
+      "p_malicious": 0.006777261383831501
+    },
+    {
+      "package_name": "hidefile-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9932777285575867,
+      "p_malicious": 0.006722254678606987
+    },
+    {
+      "package_name": "bumpp-10.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "cp-cli-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "grunt-istanbul-0.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.994360089302063,
+      "p_malicious": 0.005639934446662664
+    },
+    {
+      "package_name": "cspell-8.19.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9215539693832397,
+      "p_malicious": 0.07844602316617966
+    },
+    {
+      "package_name": "memorize-decorator-0.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "eth-sig-util-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.998639702796936,
+      "p_malicious": 0.0013602727558463812
+    },
+    {
+      "package_name": "dexie-4.0.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9989475011825562,
+      "p_malicious": 0.00105252955108881
+    },
+    {
+      "package_name": "markdown-it-emoji-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994667172431946,
+      "p_malicious": 0.0005332772270776331
+    },
+    {
+      "package_name": "file-exists-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9895878434181213,
+      "p_malicious": 0.010412182658910751
+    },
+    {
+      "package_name": "isparta-loader-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "es-define-property-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966790676116943,
+      "p_malicious": 0.0033209584653377533
+    },
+    {
+      "package_name": "grunt-webpack-7.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995872974395752,
+      "p_malicious": 0.0004126936837565154
+    },
+    {
+      "package_name": "grunt-bump-0.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9945961833000183,
+      "p_malicious": 0.0054037971422076225
+    },
+    {
+      "package_name": "mdi-js-7.4.47",
+      "predicted_label": "benign",
+      "p_benign": 0.9981894493103027,
+      "p_malicious": 0.0018105471972376108
+    },
+    {
+      "package_name": "babel-watch-7.8.1",
+      "predicted_label": "benign",
+      "p_benign": 0.989065408706665,
+      "p_malicious": 0.010934598743915558
+    },
+    {
+      "package_name": "grunt-exec-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986979961395264,
+      "p_malicious": 0.0013019994366914034
+    },
+    {
+      "package_name": "eslint-config-rackt-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9888906478881836,
+      "p_malicious": 0.011109331622719765
+    },
+    {
+      "package_name": "gulp-rimraf-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988637566566467,
+      "p_malicious": 0.001136255101300776
+    },
+    {
+      "package_name": "grpc-1.24.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9384066462516785,
+      "p_malicious": 0.061593394726514816
+    },
+    {
+      "package_name": "cake-publish-0.1.10",
+      "predicted_label": "benign",
+      "p_benign": 0.8747637271881104,
+      "p_malicious": 0.12523630261421204
+    },
+    {
+      "package_name": "chai-passport-strategy-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990583062171936,
+      "p_malicious": 0.0009416869143024087
+    },
+    {
+      "package_name": "koa-body-6.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9994597434997559,
+      "p_malicious": 0.0005403059767559171
+    },
+    {
+      "package_name": "dora-plugin-livereload-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9958053827285767,
+      "p_malicious": 0.004194637294858694
+    },
+    {
+      "package_name": "kadira-storybook-2.35.3",
+      "predicted_label": "malicious",
+      "p_benign": 0.3641595244407654,
+      "p_malicious": 0.6358404755592346
+    },
+    {
+      "package_name": "jiti-2.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "gulp-conflict-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9956147074699402,
+      "p_malicious": 0.004385284148156643
+    },
+    {
+      "package_name": "gulp-angular-templatecache-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.996151328086853,
+      "p_malicious": 0.0038486658595502377
+    },
+    {
+      "package_name": "ionic-swiftlint-config-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "justo-plugin-npm-0.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9945300817489624,
+      "p_malicious": 0.005469910800457001
+    },
+    {
+      "package_name": "grunt-simple-mocha-0.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9983068704605103,
+      "p_malicious": 0.0016931439749896526
+    },
+    {
+      "package_name": "graphql-subscriptions-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991434216499329,
+      "p_malicious": 0.0008565495954826474
+    },
+    {
+      "package_name": "karma-junit-reporter-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9946025013923645,
+      "p_malicious": 0.005397451110184193
+    },
+    {
+      "package_name": "gatsby-plugin-mdx-5.14.1",
+      "predicted_label": "benign",
+      "p_benign": 0.999589204788208,
+      "p_malicious": 0.0004107848508283496
+    },
+    {
+      "package_name": "hono-4.7.7",
+      "predicted_label": "benign",
+      "p_benign": 0.838641881942749,
+      "p_malicious": 0.16135813295841217
+    },
+    {
+      "package_name": "bytebuffer-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9973545670509338,
+      "p_malicious": 0.0026454427279531956
+    },
+    {
+      "package_name": "eslint-config-alloy-5.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9892901182174683,
+      "p_malicious": 0.010709867812693119
+    },
+    {
+      "package_name": "jest-mock-extended-4.0.0-beta1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990630149841309,
+      "p_malicious": 0.0009369830368086696
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-editor-classic-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9969570636749268,
+      "p_malicious": 0.0030429628677666187
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-adapter-ckfinder-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9480575323104858,
+      "p_malicious": 0.05194247141480446
+    },
+    {
+      "package_name": "angular-eslint-schematics-19.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9977708458900452,
+      "p_malicious": 0.002229206031188369
+    },
+    {
+      "package_name": "markdown-it-container-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992925524711609,
+      "p_malicious": 0.0007074489840306342
+    },
+    {
+      "package_name": "bun-types-1.2.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9683251976966858,
+      "p_malicious": 0.03167477622628212
+    },
+    {
+      "package_name": "inquirer-path-1.0.0-beta5",
+      "predicted_label": "benign",
+      "p_benign": 0.9838052988052368,
+      "p_malicious": 0.016194675117731094
+    },
+    {
+      "package_name": "hot-loader-react-dom-17.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9117975234985352,
+      "p_malicious": 0.08820253610610962
+    },
+    {
+      "package_name": "extract-loader-5.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9977024793624878,
+      "p_malicious": 0.002297489671036601
+    },
+    {
+      "package_name": "immutable-ai-0.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "defu-6.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "graphql-tester-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9983780384063721,
+      "p_malicious": 0.0016219455283135176
+    },
+    {
+      "package_name": "babel-preset-es2015-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "azure-storage-2.10.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9984453916549683,
+      "p_malicious": 0.0015546007780358195
+    },
+    {
+      "package_name": "jswork-gulp-pkg-header-1.0.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9932575225830078,
+      "p_malicious": 0.006742485798895359
+    },
+    {
+      "package_name": "http-markup-server-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9490224719047546,
+      "p_malicious": 0.05097753927111626
+    },
+    {
+      "package_name": "esbuild-loader-4.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "core-decorators-0.20.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992327690124512,
+      "p_malicious": 0.0007672143401578069
+    },
+    {
+      "package_name": "ember-auto-import-2.10.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991647005081177,
+      "p_malicious": 0.0008352824952453375
+    },
+    {
+      "package_name": "gulp-open-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985842704772949,
+      "p_malicious": 0.001415726263076067
+    },
+    {
+      "package_name": "derequire-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990226626396179,
+      "p_malicious": 0.0009772818302735686
+    },
+    {
+      "package_name": "browserify-istanbul-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987917542457581,
+      "p_malicious": 0.0012082490138709545
+    },
+    {
+      "package_name": "dable-effect-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9328805804252625,
+      "p_malicious": 0.06711944937705994
+    },
+    {
+      "package_name": "ember-source-6.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9965325593948364,
+      "p_malicious": 0.003467447590082884
+    },
+    {
+      "package_name": "generate-changelog-1.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990593194961548,
+      "p_malicious": 0.0009407085599377751
+    },
+    {
+      "package_name": "babel-5.8.38",
+      "predicted_label": "benign",
+      "p_benign": 0.5788840651512146,
+      "p_malicious": 0.4211159348487854
+    },
+    {
+      "package_name": "iobroker-adapter-dev-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9392077922821045,
+      "p_malicious": 0.06079214811325073
+    },
+    {
+      "package_name": "browser-resolve-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988642334938049,
+      "p_malicious": 0.0011357858311384916
+    },
+    {
+      "package_name": "aws-lambda-1.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9424334764480591,
+      "p_malicious": 0.057566508650779724
+    },
+    {
+      "package_name": "hbs-4.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986324906349182,
+      "p_malicious": 0.0013674835208803415
+    },
+    {
+      "package_name": "grunt-contrib-csslint-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985261559486389,
+      "p_malicious": 0.0014738604659214616
+    },
+    {
+      "package_name": "eslint-config-360fy-1.1.12",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "karma-babel-preprocessor-8.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "capacitor-core-7.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8389382362365723,
+      "p_malicious": 0.16106176376342773
+    },
+    {
+      "package_name": "ethereumjs-abi-0.6.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9995911121368408,
+      "p_malicious": 0.0004089295689482242
+    },
+    {
+      "package_name": "create-package-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.822788655757904,
+      "p_malicious": 0.17721137404441833
+    },
+    {
+      "package_name": "child-process-es6-promise-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9956867694854736,
+      "p_malicious": 0.004313229583203793
+    },
+    {
+      "package_name": "energyweb-exchange-1.14.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9988172054290771,
+      "p_malicious": 0.0011827867710962892
+    },
+    {
+      "package_name": "eslint-plugin-springworks-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988352656364441,
+      "p_malicious": 0.0011647543869912624
+    },
+    {
+      "package_name": "energyweb-exchange-core-irec-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9559063911437988,
+      "p_malicious": 0.04409361258149147
+    },
+    {
+      "package_name": "element-plus-2.9.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9458244442939758,
+      "p_malicious": 0.05417554825544357
+    },
+    {
+      "package_name": "dva-model-extend-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.997934877872467,
+      "p_malicious": 0.0020651458762586117
+    },
+    {
+      "package_name": "ember-cli-terser-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9986194372177124,
+      "p_malicious": 0.0013805737253278494
+    },
+    {
+      "package_name": "commitlint-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "eslint-plugin-sonarjs-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9964520335197449,
+      "p_malicious": 0.0035479862708598375
+    },
+    {
+      "package_name": "graphql-tools-schema-10.0.23",
+      "predicted_label": "benign",
+      "p_benign": 0.9993327856063843,
+      "p_malicious": 0.0006672429153695703
+    },
+    {
+      "package_name": "libphamton-chatfanpage-16.29.325",
+      "predicted_label": "benign",
+      "p_benign": 0.9472522139549255,
+      "p_malicious": 0.052747778594493866
+    },
+    {
+      "package_name": "expo-config-plugins-9.0.17",
+      "predicted_label": "benign",
+      "p_benign": 0.9987032413482666,
+      "p_malicious": 0.0012967323418706656
+    },
+    {
+      "package_name": "angular-mocks-1.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9989286661148071,
+      "p_malicious": 0.0010713519295677543
+    },
+    {
+      "package_name": "angular-upgrade-19.2.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "jsii-docgen-10.7.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9985123872756958,
+      "p_malicious": 0.0014876355417072773
+    },
+    {
+      "package_name": "blakejs-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9994377493858337,
+      "p_malicious": 0.0005622495082207024
+    },
+    {
+      "package_name": "github-14.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9978529810905457,
+      "p_malicious": 0.00214705360122025
+    },
+    {
+      "package_name": "istanbul-harmony-0.3.16",
+      "predicted_label": "benign",
+      "p_benign": 0.9466860294342041,
+      "p_malicious": 0.053313955664634705
+    },
+    {
+      "package_name": "gulp-ruby-sass-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9909670352935791,
+      "p_malicious": 0.00903302151709795
+    },
+    {
+      "package_name": "deep-freeze-0.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982457160949707,
+      "p_malicious": 0.0017542751738801599
+    },
+    {
+      "package_name": "estraverse-fb-1.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9983736276626587,
+      "p_malicious": 0.0016264024889096618
+    },
+    {
+      "package_name": "aegir-45.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989297389984131,
+      "p_malicious": 0.0010702467989176512
+    },
+    {
+      "package_name": "axios-mock-adapter-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.983222246170044,
+      "p_malicious": 0.016777748242020607
+    },
+    {
+      "package_name": "colorsys-1.0.22",
+      "predicted_label": "benign",
+      "p_benign": 0.9989473223686218,
+      "p_malicious": 0.0010526500409469008
+    },
+    {
+      "package_name": "conventional-changelog-writer-8.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9995903968811035,
+      "p_malicious": 0.00040959217585623264
+    },
+    {
+      "package_name": "caf_transport-0.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9995958805084229,
+      "p_malicious": 0.0004041370702907443
+    },
+    {
+      "package_name": "grape-browser-3.27.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9995535016059875,
+      "p_malicious": 0.0004464985686354339
+    },
+    {
+      "package_name": "clime-0.5.16",
+      "predicted_label": "benign",
+      "p_benign": 0.9963275194168091,
+      "p_malicious": 0.003672535065561533
+    },
+    {
+      "package_name": "ava-typescript-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985860586166382,
+      "p_malicious": 0.0014139341656118631
+    },
+    {
+      "package_name": "has-yarn-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "doctoc-2.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9891566634178162,
+      "p_malicious": 0.010843361727893353
+    },
+    {
+      "package_name": "metamask-eslint-config-14.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9923427104949951,
+      "p_malicious": 0.007657286245375872
+    },
+    {
+      "package_name": "eslint-config-egg-14.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995059370994568,
+      "p_malicious": 0.0004940695944242179
+    },
+    {
+      "package_name": "gulp-exclude-gitignore-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.997308075428009,
+      "p_malicious": 0.0026919511146843433
+    },
+    {
+      "package_name": "apollo-server-3.13.0",
+      "predicted_label": "benign",
+      "p_benign": 0.969253420829773,
+      "p_malicious": 0.030746549367904663
+    },
+    {
+      "package_name": "aws-cdk-aws-iam-1.203.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980437159538269,
+      "p_malicious": 0.001956287771463394
+    },
+    {
+      "package_name": "chromatic-11.28.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9983933568000793,
+      "p_malicious": 0.0016066376119852066
+    },
+    {
+      "package_name": "bs58check-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "autod-egg-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9948357939720154,
+      "p_malicious": 0.005164215806871653
+    },
+    {
+      "package_name": "circular-dependency-plugin-5.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9872159957885742,
+      "p_malicious": 0.012784009799361229
+    },
+    {
+      "package_name": "lodash.difference-4.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993629455566406,
+      "p_malicious": 0.0006370830233208835
+    },
+    {
+      "package_name": "babel-minify-0.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9965633153915405,
+      "p_malicious": 0.0034366988111287355
+    },
+    {
+      "package_name": "gulp-spawn-mocha-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.99806809425354,
+      "p_malicious": 0.0019319336861371994
+    },
+    {
+      "package_name": "cloudflare-workers-types-4.20250425.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9179283380508423,
+      "p_malicious": 0.0820716843008995
+    },
+    {
+      "package_name": "babel-preset-expo-12.0.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9993387460708618,
+      "p_malicious": 0.0006612333236262202
+    },
+    {
+      "package_name": "metro-babel-transformer-0.82.1",
+      "predicted_label": "malicious",
+      "p_benign": 0.4359058737754822,
+      "p_malicious": 0.5640941262245178
+    },
+    {
+      "package_name": "form-data-encoder-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9988465905189514,
+      "p_malicious": 0.0011534153018146753
+    },
+    {
+      "package_name": "grunt-ts-6.0.0-beta.22",
+      "predicted_label": "benign",
+      "p_benign": 0.9899461269378662,
+      "p_malicious": 0.010053901933133602
+    },
+    {
+      "package_name": "jest-css-modules-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9844985008239746,
+      "p_malicious": 0.015501439571380615
+    },
+    {
+      "package_name": "jasmine-expect-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9972233772277832,
+      "p_malicious": 0.002776676556095481
+    },
+    {
+      "package_name": "ali-oss-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9742467403411865,
+      "p_malicious": 0.025753237307071686
+    },
+    {
+      "package_name": "git-cz-4.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9964278340339661,
+      "p_malicious": 0.003572138026356697
+    },
+    {
+      "package_name": "denodeify-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990634918212891,
+      "p_malicious": 0.0009365341393277049
+    },
+    {
+      "package_name": "ember-optional-features-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986144304275513,
+      "p_malicious": 0.001385564566589892
+    },
+    {
+      "package_name": "ios-utils-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9936540722846985,
+      "p_malicious": 0.006345937494188547
+    },
+    {
+      "package_name": "jscs-jsdoc-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980367422103882,
+      "p_malicious": 0.001963301096111536
+    },
+    {
+      "package_name": "class-variance-authority-0.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985860586166382,
+      "p_malicious": 0.0014139341656118631
+    },
+    {
+      "package_name": "ffmpeg-static-5.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8976079225540161,
+      "p_malicious": 0.10239209234714508
+    },
+    {
+      "package_name": "custom-loader-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "energyweb-exchange-io-erc1888-1.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992507696151733,
+      "p_malicious": 0.0007492409204132855
+    },
+    {
+      "package_name": "eslint-plugin-adonis-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9951599836349487,
+      "p_malicious": 0.004840024746954441
+    },
+    {
+      "package_name": "eslint-config-xo-0.47.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994258880615234,
+      "p_malicious": 0.0005740898195654154
+    },
+    {
+      "package_name": "gulp-streamify-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9993637800216675,
+      "p_malicious": 0.000636220327578485
+    },
+    {
+      "package_name": "jest-expo-52.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9922340512275696,
+      "p_malicious": 0.007765959482640028
+    },
+    {
+      "package_name": "expresso-0.9.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8240959048271179,
+      "p_malicious": 0.17590409517288208
+    },
+    {
+      "package_name": "install-peers-cli-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986987113952637,
+      "p_malicious": 0.0013012944255024195
+    },
+    {
+      "package_name": "grunt-postcss-0.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "gulp-unassert-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "fastclick-1.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9985977411270142,
+      "p_malicious": 0.0014022483956068754
+    },
+    {
+      "package_name": "gulp-wrap-0.15.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9672886729240417,
+      "p_malicious": 0.03271130844950676
+    },
+    {
+      "package_name": "jest-puppeteer-11.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9978451728820801,
+      "p_malicious": 0.0021547728683799505
+    },
+    {
+      "package_name": "cliffhanger-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "grunt-mocha-test-0.13.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9964696168899536,
+      "p_malicious": 0.0035304350312799215
+    },
+    {
+      "package_name": "grunt-replace-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9904319643974304,
+      "p_malicious": 0.009568043053150177
+    },
+    {
+      "package_name": "babel-tape-runner-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990391135215759,
+      "p_malicious": 0.000960858422331512
+    },
+    {
+      "package_name": "grunt-contrib-nodeunit-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8442612290382385,
+      "p_malicious": 0.15573880076408386
+    },
+    {
+      "package_name": "chai-things-0.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987645149230957,
+      "p_malicious": 0.001235495787113905
+    },
+    {
+      "package_name": "is-number-object-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966790676116943,
+      "p_malicious": 0.0033209584653377533
+    },
+    {
+      "package_name": "gulp-flatten-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998244047164917,
+      "p_malicious": 0.001755999051965773
+    },
+    {
+      "package_name": "lodash.has-4.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9993629455566406,
+      "p_malicious": 0.0006370830233208835
+    },
+    {
+      "package_name": "babel-eslint-10.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992569088935852,
+      "p_malicious": 0.0007430764962919056
+    },
+    {
+      "package_name": "loopback-3.28.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9819566011428833,
+      "p_malicious": 0.018043406307697296
+    },
+    {
+      "package_name": "antfu-ni-24.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "lodash.ismatch-4.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999384343624115,
+      "p_malicious": 0.000615627970546484
+    },
+    {
+      "package_name": "karma-jspm-2.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9988070726394653,
+      "p_malicious": 0.001192951574921608
+    },
+    {
+      "package_name": "lefthook-1.11.11",
+      "predicted_label": "benign",
+      "p_benign": 0.7729748487472534,
+      "p_malicious": 0.22702515125274658
+    },
+    {
+      "package_name": "koa-formidable-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "expo-module-scripts-4.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9940824508666992,
+      "p_malicious": 0.005917558912187815
+    },
+    {
+      "package_name": "exports-loader-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987208843231201,
+      "p_malicious": 0.0012791312765330076
+    },
+    {
+      "package_name": "grpc-grpc-js-1.13.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9947977066040039,
+      "p_malicious": 0.005202334839850664
+    },
+    {
+      "package_name": "mdx-js-loader-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.996088981628418,
+      "p_malicious": 0.003911004401743412
+    },
+    {
+      "package_name": "assemblyscript-0.27.36",
+      "predicted_label": "benign",
+      "p_benign": 0.9970596432685852,
+      "p_malicious": 0.0029403441585600376
+    },
+    {
+      "package_name": "angular-devkit-build-ng-packagr-0.1002.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984449744224548,
+      "p_malicious": 0.001555027673020959
+    },
+    {
+      "package_name": "eslint-plugin-yml-1.18.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992968440055847,
+      "p_malicious": 0.0007030967972241342
+    },
+    {
+      "package_name": "jsharmony-db-pgsql-1.13.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9979534149169922,
+      "p_malicious": 0.00204660976305604
+    },
+    {
+      "package_name": "happn-util-crypto-3.0.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9557467103004456,
+      "p_malicious": 0.04425327479839325
+    },
+    {
+      "package_name": "karma-html2js-preprocessor-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "gulp-minify-css-1.2.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9983219504356384,
+      "p_malicious": 0.0016781050944700837
+    },
+    {
+      "package_name": "greenkeeper-lockfile-1.15.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987879395484924,
+      "p_malicious": 0.0012120597530156374
+    },
+    {
+      "package_name": "is-negative-zero-2.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9993675351142883,
+      "p_malicious": 0.0006324654095806181
+    },
+    {
+      "package_name": "changesets-changelog-github-0.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9993512630462646,
+      "p_malicious": 0.0006487555801868439
+    },
+    {
+      "package_name": "babel-preset-es2015-node5-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "gulp-jsbeautifier-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982049465179443,
+      "p_malicious": 0.001795058837160468
+    },
+    {
+      "package_name": "biguint-format-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9839923977851868,
+      "p_malicious": 0.016007594764232635
+    },
+    {
+      "package_name": "babel-preset-stage-0-7.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9983488321304321,
+      "p_malicious": 0.0016511506401002407
+    },
+    {
+      "package_name": "eslint-plugin-storybook-0.12.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996914267539978,
+      "p_malicious": 0.00030856014927849174
+    },
+    {
+      "package_name": "jsrsasign-11.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985672831535339,
+      "p_malicious": 0.0014327551471069455
+    },
+    {
+      "package_name": "egg-bin-6.13.0",
+      "predicted_label": "benign",
+      "p_benign": 0.922998309135437,
+      "p_malicious": 0.07700168341398239
+    },
+    {
+      "package_name": "eslint-plugin-svelte-3.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990673661231995,
+      "p_malicious": 0.0009326159488409758
+    },
+    {
+      "package_name": "antfu-eslint-config-4.12.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987178444862366,
+      "p_malicious": 0.0012821527197957039
+    },
+    {
+      "package_name": "expo-status-bar-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9955421686172485,
+      "p_malicious": 0.0044577717781066895
+    },
+    {
+      "package_name": "hogan.js-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9731067419052124,
+      "p_malicious": 0.02689320407807827
+    },
+    {
+      "package_name": "eslint-plugin-github-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9967986345291138,
+      "p_malicious": 0.00320137245580554
+    },
+    {
+      "package_name": "jest-serializer-vue-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996206164360046,
+      "p_malicious": 0.00037938321474939585
+    },
+    {
+      "package_name": "ignore-loader-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "babel-plugin-espower-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992015361785889,
+      "p_malicious": 0.0007984893163666129
+    },
+    {
+      "package_name": "browser-env-3.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981787204742432,
+      "p_malicious": 0.0018213297007605433
+    },
+    {
+      "package_name": "bottleneck-2.19.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9985625147819519,
+      "p_malicious": 0.0014374656602740288
+    },
+    {
+      "package_name": "convict-6.2.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9955039620399475,
+      "p_malicious": 0.004496016539633274
+    },
+    {
+      "package_name": "karma-rollup-preprocessor-7.0.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9997476935386658,
+      "p_malicious": 0.00025231880135834217
+    },
+    {
+      "package_name": "intern-4.10.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9345723390579224,
+      "p_malicious": 0.06542769074440002
+    },
+    {
+      "package_name": "copyfiles-2.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9932467937469482,
+      "p_malicious": 0.006753235589712858
+    },
+    {
+      "package_name": "material-ui-pickers-3.3.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9994468092918396,
+      "p_malicious": 0.0005531682982109487
+    },
+    {
+      "package_name": "docz-theme-default-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9978059530258179,
+      "p_malicious": 0.0021940739825367928
+    },
+    {
+      "package_name": "istanbul-0.4.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9980120658874512,
+      "p_malicious": 0.0019879592582583427
+    },
+    {
+      "package_name": "babel-polyfill-7.12.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9396077394485474,
+      "p_malicious": 0.060392241925001144
+    },
+    {
+      "package_name": "grunt-npm-0.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5376989841461182,
+      "p_malicious": 0.46230101585388184
+    },
+    {
+      "package_name": "lodash.find-4.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994239211082458,
+      "p_malicious": 0.0005760642816312611
+    },
+    {
+      "package_name": "ipfs-http-client-60.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9777368903160095,
+      "p_malicious": 0.02226307988166809
+    },
+    {
+      "package_name": "cmake-js-7.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.879511296749115,
+      "p_malicious": 0.12048868089914322
+    },
+    {
+      "package_name": "matchdep-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988563060760498,
+      "p_malicious": 0.0011437159264460206
+    },
+    {
+      "package_name": "energyweb-migrations-3.2.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9970092177391052,
+      "p_malicious": 0.0029907901771366596
+    },
+    {
+      "package_name": "hard-rejection-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "eslint-plugin-sort-imports-es6-autofix-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "happypack-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9949937462806702,
+      "p_malicious": 0.005006236489862204
+    },
+    {
+      "package_name": "energyweb-origin-ui-core-4.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.967073917388916,
+      "p_malicious": 0.032926056534051895
+    },
+    {
+      "package_name": "lodash.escaperegexp-4.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9992734789848328,
+      "p_malicious": 0.0007265504100359976
+    },
+    {
+      "package_name": "esdoc-standard-plugin-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "jest-localstorage-mock-2.4.26",
+      "predicted_label": "benign",
+      "p_benign": 0.9995579719543457,
+      "p_malicious": 0.00044207676546648145
+    },
+    {
+      "package_name": "gulp-webpack-1.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "energyweb-localization-0.15.0",
+      "predicted_label": "malicious",
+      "p_benign": 0.4672083258628845,
+      "p_malicious": 0.5327916741371155
+    },
+    {
+      "package_name": "express-cors-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9650350213050842,
+      "p_malicious": 0.03496500477194786
+    },
+    {
+      "package_name": "codecov-3.8.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9992436170578003,
+      "p_malicious": 0.0007563626277260482
+    },
+    {
+      "package_name": "dts-generator-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986779093742371,
+      "p_malicious": 0.0013221079716458917
+    },
+    {
+      "package_name": "ban-sensitive-files-1.10.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9708096385002136,
+      "p_malicious": 0.029190365225076675
+    },
+    {
+      "package_name": "lightningcss-1.29.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9978982210159302,
+      "p_malicious": 0.0021017196122556925
+    },
+    {
+      "package_name": "codemirror-state-6.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9991293549537659,
+      "p_malicious": 0.0008706661756150424
+    },
+    {
+      "package_name": "evilmartians-lefthook-1.11.11",
+      "predicted_label": "benign",
+      "p_benign": 0.5936170816421509,
+      "p_malicious": 0.4063829183578491
+    },
+    {
+      "package_name": "discordjs-collection-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990637302398682,
+      "p_malicious": 0.0009362944401800632
+    },
+    {
+      "package_name": "abortcontroller-polyfill-1.7.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9996548891067505,
+      "p_malicious": 0.0003451117954682559
+    },
+    {
+      "package_name": "ast-pretty-print-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8464312553405762,
+      "p_malicious": 0.15356874465942383
+    },
+    {
+      "package_name": "eslint-define-config-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9947159290313721,
+      "p_malicious": 0.005284094251692295
+    },
+    {
+      "package_name": "dojo-typings-1.11.11",
+      "predicted_label": "benign",
+      "p_benign": 0.991916298866272,
+      "p_malicious": 0.008083724416792393
+    },
+    {
+      "package_name": "eslint-plugin-header-3.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992530345916748,
+      "p_malicious": 0.0007469293777830899
+    },
+    {
+      "package_name": "graphemer-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992656707763672,
+      "p_malicious": 0.0007343468023464084
+    },
+    {
+      "package_name": "deno-shim-deno-0.19.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9097656607627869,
+      "p_malicious": 0.09023438394069672
+    },
+    {
+      "package_name": "less-plugin-autoprefix-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989246129989624,
+      "p_malicious": 0.0010753959650173783
+    },
+    {
+      "package_name": "karma-edge-launcher-0.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9958363771438599,
+      "p_malicious": 0.00416361540555954
+    },
+    {
+      "package_name": "ionic-prettier-config-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "ember-cli-sri-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992312788963318,
+      "p_malicious": 0.0007687031757086515
+    },
+    {
+      "package_name": "ape-reporting-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9513125419616699,
+      "p_malicious": 0.048687487840652466
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-modules-umd-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "commitlint-travis-cli-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8171676397323608,
+      "p_malicious": 0.18283233046531677
+    },
+    {
+      "package_name": "amorphic-bindster-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9603883624076843,
+      "p_malicious": 0.03961165249347687
+    },
+    {
+      "package_name": "gluestick-4.6.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9489617943763733,
+      "p_malicious": 0.051038213074207306
+    },
+    {
+      "package_name": "energyweb-origin-energy-api-1.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.8927394151687622,
+      "p_malicious": 0.10726061463356018
+    },
+    {
+      "package_name": "fabric-6.6.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9988340139389038,
+      "p_malicious": 0.0011659994488582015
+    },
+    {
+      "package_name": "mdi-font-7.4.47",
+      "predicted_label": "benign",
+      "p_benign": 0.9591026306152344,
+      "p_malicious": 0.04089737683534622
+    },
+    {
+      "package_name": "jsonc-eslint-parser-2.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999603807926178,
+      "p_malicious": 0.00039620461757294834
+    },
+    {
+      "package_name": "g-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9978572130203247,
+      "p_malicious": 0.002142820507287979
+    },
+    {
+      "package_name": "import-from-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "inert-5.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9968547224998474,
+      "p_malicious": 0.0031452879775315523
+    },
+    {
+      "package_name": "gulp-jsdoc3-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.754730761051178,
+      "p_malicious": 0.24526925384998322
+    },
+    {
+      "package_name": "docsify-cli-4.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9976510405540466,
+      "p_malicious": 0.002348953392356634
+    },
+    {
+      "package_name": "jsx-loader-0.13.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "broccoli-merge-trees-4.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "jscoverage-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.993125855922699,
+      "p_malicious": 0.006874172482639551
+    },
+    {
+      "package_name": "memcached-2.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9930394887924194,
+      "p_malicious": 0.006960512604564428
+    },
+    {
+      "package_name": "itsa-utils-1.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9996793866157532,
+      "p_malicious": 0.0003206272376701236
+    },
+    {
+      "package_name": "ember-test-helpers-5.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9997989535331726,
+      "p_malicious": 0.00020106216834392399
+    },
+    {
+      "package_name": "karma-chai-spies-0.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "conventional-changelog-angular-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989660382270813,
+      "p_malicious": 0.0010339865693822503
+    },
+    {
+      "package_name": "jasmine-ts-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "jupyterlab-apputils-4.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.997081995010376,
+      "p_malicious": 0.002917999168857932
+    },
+    {
+      "package_name": "babel-preset-es2015-node6-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985106587409973,
+      "p_malicious": 0.0014893580228090286
+    },
+    {
+      "package_name": "custom-elements-manifest-analyzer-0.10.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9284594655036926,
+      "p_malicious": 0.07154054939746857
+    },
+    {
+      "package_name": "energyweb-origin-backend-11.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9973673820495605,
+      "p_malicious": 0.0026326486840844154
+    },
+    {
+      "package_name": "jsii-pacmak-1.111.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9983452558517456,
+      "p_malicious": 0.0016547415871173143
+    },
+    {
+      "package_name": "babel-preset-node6-11.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "lodash.upperfirst-4.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992225766181946,
+      "p_malicious": 0.0007774787954986095
+    },
+    {
+      "package_name": "father-4.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.998569130897522,
+      "p_malicious": 0.0014308555983006954
+    },
+    {
+      "package_name": "assume-2.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991660118103027,
+      "p_malicious": 0.0008339342894032598
+    },
+    {
+      "package_name": "crypto-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7719026803970337,
+      "p_malicious": 0.2280973196029663
+    },
+    {
+      "package_name": "egg-mock-5.15.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9943459630012512,
+      "p_malicious": 0.005654027685523033
+    },
+    {
+      "package_name": "bc-console-0.0.2",
+      "predicted_label": "malicious",
+      "p_benign": 0.4584006369113922,
+      "p_malicious": 0.5415993332862854
+    },
+    {
+      "package_name": "gulp-minify-html-1.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9941779971122742,
+      "p_malicious": 0.005821999628096819
+    },
+    {
+      "package_name": "gts-6.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9978135824203491,
+      "p_malicious": 0.002186399418860674
+    },
+    {
+      "package_name": "ember-cli-deploy-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8775349855422974,
+      "p_malicious": 0.12246501445770264
+    },
+    {
+      "package_name": "karma-requirejs-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998746395111084,
+      "p_malicious": 0.0012536318972706795
+    },
+    {
+      "package_name": "animejs-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9997479915618896,
+      "p_malicious": 0.00025201780954375863
+    },
+    {
+      "package_name": "actions-github-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985253214836121,
+      "p_malicious": 0.0014746604720130563
+    },
+    {
+      "package_name": "grunt-kevoree-6.0.0-alpha.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8756864070892334,
+      "p_malicious": 0.124313585460186
+    },
+    {
+      "package_name": "jest-axe-10.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9983891844749451,
+      "p_malicious": 0.0016107871197164059
+    },
+    {
+      "package_name": "eslint-plugin-functional-9.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985381364822388,
+      "p_malicious": 0.0014618390705436468
+    },
+    {
+      "package_name": "graphql-codegen-cli-5.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.8829019069671631,
+      "p_malicious": 0.11709802597761154
+    },
+    {
+      "package_name": "compodoc-compodoc-1.1.26",
+      "predicted_label": "malicious",
+      "p_benign": 0.3751608431339264,
+      "p_malicious": 0.624839186668396
+    },
+    {
+      "package_name": "karma-chai-sinon-0.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.998746395111084,
+      "p_malicious": 0.0012536318972706795
+    },
+    {
+      "package_name": "grunt-gh-pages-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9976489543914795,
+      "p_malicious": 0.002351030707359314
+    },
+    {
+      "package_name": "doc-js-1.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9721759557723999,
+      "p_malicious": 0.027824049815535545
+    },
+    {
+      "package_name": "fs-promise-2.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9981504082679749,
+      "p_malicious": 0.0018495989497750998
+    },
+    {
+      "package_name": "handlebars-helpers-0.10.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9965188503265381,
+      "p_malicious": 0.0034811641089618206
+    },
+    {
+      "package_name": "better-assert-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9985765814781189,
+      "p_malicious": 0.0014234203845262527
+    },
+    {
+      "package_name": "eslint-plugin-jasmine-4.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9997461438179016,
+      "p_malicious": 0.0002538691333029419
+    },
+    {
+      "package_name": "apollo-server-express-3.13.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "lib-flexible-0.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6430085301399231,
+      "p_malicious": 0.3569914996623993
+    },
+    {
+      "package_name": "bootstrap-icons-1.11.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9391780495643616,
+      "p_malicious": 0.060821935534477234
+    },
+    {
+      "package_name": "grunt-complexity-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9805014729499817,
+      "p_malicious": 0.019498566165566444
+    },
+    {
+      "package_name": "ljharb-eslint-config-21.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9957223534584045,
+      "p_malicious": 0.004277625121176243
+    },
+    {
+      "package_name": "ecurve-1.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.999358594417572,
+      "p_malicious": 0.0006414253730326891
+    },
+    {
+      "package_name": "blanket-1.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.997128963470459,
+      "p_malicious": 0.0028710365295410156
+    },
+    {
+      "package_name": "gulp-jscs-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986720085144043,
+      "p_malicious": 0.0013279954437166452
+    },
+    {
+      "package_name": "awesome-typescript-loader-5.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.7316033840179443,
+      "p_malicious": 0.26839664578437805
+    },
+    {
+      "package_name": "grunt-saucelabs-9.0.1",
+      "predicted_label": "malicious",
+      "p_benign": 0.4787055552005768,
+      "p_malicious": 0.5212944746017456
+    },
+    {
+      "package_name": "add-stream-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999240517616272,
+      "p_malicious": 0.0007594777853228152
+    },
+    {
+      "package_name": "jupyterlab-services-7.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9967861771583557,
+      "p_malicious": 0.003213797463104129
+    },
+    {
+      "package_name": "blue-tape-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "eslint-config-vue-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9975564479827881,
+      "p_malicious": 0.00244359252974391
+    },
+    {
+      "package_name": "heroicons-react-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979839324951172,
+      "p_malicious": 0.002016055630519986
+    },
+    {
+      "package_name": "electron-packager-17.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.995082676410675,
+      "p_malicious": 0.0049173301085829735
+    },
+    {
+      "package_name": "eslint-config-rem-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "gulp-uglify-es-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8887878656387329,
+      "p_malicious": 0.11121212691068649
+    },
+    {
+      "package_name": "autod-3.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9924470782279968,
+      "p_malicious": 0.007552907336503267
+    },
+    {
+      "package_name": "energyweb-market-6.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9893718957901001,
+      "p_malicious": 0.010628104209899902
+    },
+    {
+      "package_name": "livereload-0.9.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9875361323356628,
+      "p_malicious": 0.012463897466659546
+    },
+    {
+      "package_name": "gulp-tag-version-1.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9727526903152466,
+      "p_malicious": 0.027247346937656403
+    },
+    {
+      "package_name": "ethereumjs-tx-2.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.998615026473999,
+      "p_malicious": 0.0013849560637027025
+    },
+    {
+      "package_name": "expo-modules-core-2.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9779472351074219,
+      "p_malicious": 0.022052796557545662
+    },
+    {
+      "package_name": "gulp-template-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.992531955242157,
+      "p_malicious": 0.007468073163181543
+    },
+    {
+      "package_name": "axios-cookiejar-support-6.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9978451728820801,
+      "p_malicious": 0.0021547728683799505
+    },
+    {
+      "package_name": "energyweb-exchange-client-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9974242448806763,
+      "p_malicious": 0.002575784223154187
+    },
+    {
+      "package_name": "eslint-plugin-regexp-2.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994412064552307,
+      "p_malicious": 0.0005588107742369175
+    },
+    {
+      "package_name": "clui-0.3.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9900140166282654,
+      "p_malicious": 0.009985964745283127
+    },
+    {
+      "package_name": "codemirror-view-6.36.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9992997050285339,
+      "p_malicious": 0.0007002907805144787
+    },
+    {
+      "package_name": "kronos-service-4.17.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9993624091148376,
+      "p_malicious": 0.0006376015371643007
+    },
+    {
+      "package_name": "isomorphic-ws-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984766840934753,
+      "p_malicious": 0.0015233354642987251
+    },
+    {
+      "package_name": "capacitor-ios-7.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7798212766647339,
+      "p_malicious": 0.2201787382364273
+    },
+    {
+      "package_name": "doubt-0.34.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8720288872718811,
+      "p_malicious": 0.1279711127281189
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-core-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9777162075042725,
+      "p_malicious": 0.022283807396888733
+    },
+    {
+      "package_name": "lodash-webpack-plugin-0.11.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9989238381385803,
+      "p_malicious": 0.0010761822341009974
+    },
+    {
+      "package_name": "happy-dom-17.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9987563490867615,
+      "p_malicious": 0.0012436766410246491
+    },
+    {
+      "package_name": "basic-logger-0.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9729687571525574,
+      "p_malicious": 0.02703128196299076
+    },
+    {
+      "package_name": "gatsby-plugin-sharp-5.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9974865317344666,
+      "p_malicious": 0.0025135045871138573
+    },
+    {
+      "package_name": "chai-enzyme-1.0.0-beta.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9970526099205017,
+      "p_malicious": 0.0029473924078047276
+    },
+    {
+      "package_name": "dirty-chai-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9993249773979187,
+      "p_malicious": 0.000675006362143904
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-computed-properties-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "chrome-remote-interface-0.33.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9480869174003601,
+      "p_malicious": 0.05191310495138168
+    },
+    {
+      "package_name": "driver-base-0.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9987645149230957,
+      "p_malicious": 0.001235495787113905
+    },
+    {
+      "package_name": "ionic-eslint-config-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993467926979065,
+      "p_malicious": 0.0006532354163937271
+    },
+    {
+      "package_name": "ember-page-title-9.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9995479583740234,
+      "p_malicious": 0.00045203242916613817
+    },
+    {
+      "package_name": "koa-cors-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989359974861145,
+      "p_malicious": 0.0010640252148732543
+    },
+    {
+      "package_name": "hasown-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9987202882766724,
+      "p_malicious": 0.001279655029065907
+    },
+    {
+      "package_name": "keypress-0.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989562630653381,
+      "p_malicious": 0.0010437635937705636
+    },
+    {
+      "package_name": "eslint-formatter-pretty-6.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9953868389129639,
+      "p_malicious": 0.004613205790519714
+    },
+    {
+      "package_name": "jest-junit-16.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9973429441452026,
+      "p_malicious": 0.0026570691261440516
+    },
+    {
+      "package_name": "gulp-data-1.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985860586166382,
+      "p_malicious": 0.0014139341656118631
+    },
+    {
+      "package_name": "gzip-size-cli-5.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "autoprefixer-core-6.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8335950374603271,
+      "p_malicious": 0.16640496253967285
+    },
+    {
+      "package_name": "mdx-js-react-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "dtslint-4.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9868990182876587,
+      "p_malicious": 0.013101029209792614
+    },
+    {
+      "package_name": "jupyterlab-application-4.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9729986786842346,
+      "p_malicious": 0.027001310139894485
+    },
+    {
+      "package_name": "deep-assign-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "fis-command-server-0.7.9",
+      "predicted_label": "benign",
+      "p_benign": 0.965846061706543,
+      "p_malicious": 0.03415396437048912
+    },
+    {
+      "package_name": "chai-string-1.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9974229335784912,
+      "p_malicious": 0.0025771039072424173
+    },
+    {
+      "package_name": "fedtools-commands-0.0.54",
+      "predicted_label": "benign",
+      "p_benign": 0.8494699597358704,
+      "p_malicious": 0.15053002536296844
+    },
+    {
+      "package_name": "document-visibility-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9983964562416077,
+      "p_malicious": 0.001603558543138206
+    },
+    {
+      "package_name": "fileup-core-1.2.7",
+      "predicted_label": "benign",
+      "p_benign": 0.6911024451255798,
+      "p_malicious": 0.30889755487442017
+    },
+    {
+      "package_name": "memoizer-0.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.99928879737854,
+      "p_malicious": 0.000711207278072834
+    },
+    {
+      "package_name": "commitlint-cz-commitlint-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996769428253174,
+      "p_malicious": 0.00032308496884070337
+    },
+    {
+      "package_name": "karma-sourcemap-loader-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9897231459617615,
+      "p_malicious": 0.01027687918394804
+    },
+    {
+      "package_name": "grunt-mocha-phantomjs-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9976892471313477,
+      "p_malicious": 0.0023107691667973995
+    },
+    {
+      "package_name": "koa-mount-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "caf_core-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994770288467407,
+      "p_malicious": 0.0005229476373642683
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-dev-webpack-plugin-31.1.13",
+      "predicted_label": "benign",
+      "p_benign": 0.9988709092140198,
+      "p_malicious": 0.001129114767536521
+    },
+    {
+      "package_name": "babel-plugin-tester-11.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9944338798522949,
+      "p_malicious": 0.00556610943749547
+    },
+    {
+      "package_name": "karma-sauce-launcher-4.3.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9993267059326172,
+      "p_malicious": 0.000673241971526295
+    },
+    {
+      "package_name": "iphone-inline-video-2.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9990583062171936,
+      "p_malicious": 0.0009416869143024087
+    },
+    {
+      "package_name": "define-data-property-1.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9993675351142883,
+      "p_malicious": 0.0006324654095806181
+    },
+    {
+      "package_name": "flow-0.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9993792772293091,
+      "p_malicious": 0.0006206943071447313
+    },
+    {
+      "package_name": "atma-libs-0.9.75",
+      "predicted_label": "benign",
+      "p_benign": 0.9958676695823669,
+      "p_malicious": 0.004132358357310295
+    },
+    {
+      "package_name": "libsodium-wrappers-0.7.15",
+      "predicted_label": "benign",
+      "p_benign": 0.9932143688201904,
+      "p_malicious": 0.006785679142922163
+    },
+    {
+      "package_name": "metamask-eslint-config-nodejs-14.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9923427104949951,
+      "p_malicious": 0.007657286245375872
+    },
+    {
+      "package_name": "eslint-find-rules-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9923425316810608,
+      "p_malicious": 0.007657509762793779
+    },
+    {
+      "package_name": "arraybuffer.prototype.slice-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9994251728057861,
+      "p_malicious": 0.0005748092080466449
+    },
+    {
+      "package_name": "csurf-1.10.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "aurelia-tools-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9975937604904175,
+      "p_malicious": 0.0024062844458967447
+    },
+    {
+      "package_name": "commit-and-pr-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9557765126228333,
+      "p_malicious": 0.04422348737716675
+    },
+    {
+      "package_name": "benny-3.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9974957704544067,
+      "p_malicious": 0.0025042835623025894
+    },
+    {
+      "package_name": "babel-preset-minify-0.5.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9929095506668091,
+      "p_malicious": 0.007090404164046049
+    },
+    {
+      "package_name": "jupyterlab-notebook-4.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9932538270950317,
+      "p_malicious": 0.006746166385710239
+    },
+    {
+      "package_name": "lorem-ipsum-2.0.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9991785287857056,
+      "p_malicious": 0.000821472960524261
+    },
+    {
+      "package_name": "intersection-observer-0.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9985556602478027,
+      "p_malicious": 0.0014443518593907356
+    },
+    {
+      "package_name": "markdownlint-cli-0.44.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9976552724838257,
+      "p_malicious": 0.002344787120819092
+    },
+    {
+      "package_name": "changesets-cli-2.29.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9897468686103821,
+      "p_malicious": 0.010253075510263443
+    },
+    {
+      "package_name": "code-5.2.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "kolorist-1.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987666606903076,
+      "p_malicious": 0.0012333361664786935
+    },
+    {
+      "package_name": "aws-sdk-lib-storage-3.796.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9983413219451904,
+      "p_malicious": 0.001658701105043292
+    },
+    {
+      "package_name": "jest-image-snapshot-6.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979407787322998,
+      "p_malicious": 0.0020591618958860636
+    },
+    {
+      "package_name": "craco-craco-7.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989702105522156,
+      "p_malicious": 0.0010297599947080016
+    },
+    {
+      "package_name": "gulp-svg-sprites-4.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.996036171913147,
+      "p_malicious": 0.003963845781981945
+    },
+    {
+      "package_name": "lodash.defaultsdeep-4.6.1",
+      "predicted_label": "benign",
+      "p_benign": 0.999384343624115,
+      "p_malicious": 0.000615627970546484
+    },
+    {
+      "package_name": "jsdonk-0.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.958103597164154,
+      "p_malicious": 0.041896432638168335
+    },
+    {
+      "package_name": "ecstatic-4.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9935985207557678,
+      "p_malicious": 0.006401480175554752
+    },
+    {
+      "package_name": "deep-metrics-0.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9927830696105957,
+      "p_malicious": 0.007216915488243103
+    },
+    {
+      "package_name": "babel-preset-es2015-node4-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "metro-cache-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9494353532791138,
+      "p_malicious": 0.05056463181972504
+    },
+    {
+      "package_name": "angular-ui-router-1.0.30",
+      "predicted_label": "benign",
+      "p_benign": 0.8833461999893188,
+      "p_malicious": 0.11665385961532593
+    },
+    {
+      "package_name": "grunt-jsdoc-2.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.997817873954773,
+      "p_malicious": 0.002182128606364131
+    },
+    {
+      "package_name": "jest-styled-components-7.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984943270683289,
+      "p_malicious": 0.0015057011041790247
+    },
+    {
+      "package_name": "less2sass-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9979126453399658,
+      "p_malicious": 0.0020874086767435074
+    },
+    {
+      "package_name": "angular-sanitize-1.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9995132684707642,
+      "p_malicious": 0.0004867584793828428
+    },
+    {
+      "package_name": "jasmine-node-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9676889777183533,
+      "p_malicious": 0.03231104463338852
+    },
+    {
+      "package_name": "grunt-mocha-cli-7.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9973634481430054,
+      "p_malicious": 0.002636558376252651
+    },
+    {
+      "package_name": "camptocamp-cesium-1.56.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9052402973175049,
+      "p_malicious": 0.09475970268249512
+    },
+    {
+      "package_name": "jssha-3.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9993148446083069,
+      "p_malicious": 0.0006851738435216248
+    },
+    {
+      "package_name": "cosmjs-proto-signing-0.33.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9991238713264465,
+      "p_malicious": 0.0008761367644183338
+    },
+    {
+      "package_name": "analsorhost-simple-bs-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9460550546646118,
+      "p_malicious": 0.05394497513771057
+    },
+    {
+      "package_name": "flake-idgen-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9727352857589722,
+      "p_malicious": 0.027264773845672607
+    },
+    {
+      "package_name": "markdown-expands-tab-1.2.0",
+      "predicted_label": "malicious",
+      "p_benign": 0.11705336719751358,
+      "p_malicious": 0.8829466700553894
+    },
+    {
+      "package_name": "esdoc-es7-plugin-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8435816764831543,
+      "p_malicious": 0.1564183235168457
+    },
+    {
+      "package_name": "bundle-loader-0.5.6",
+      "predicted_label": "benign",
+      "p_benign": 0.998651385307312,
+      "p_malicious": 0.0013486002571880817
+    },
+    {
+      "package_name": "flow-copy-source-2.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9993284940719604,
+      "p_malicious": 0.0006715647177770734
+    },
+    {
+      "package_name": "char-regex-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9983488321304321,
+      "p_malicious": 0.0016511506401002407
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-typeof-symbol-6.23.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "fis3-preprocessor-js-require-file-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9943584203720093,
+      "p_malicious": 0.005641581024974585
+    },
+    {
+      "package_name": "bigi-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9994745850563049,
+      "p_malicious": 0.0005254173302091658
+    },
+    {
+      "package_name": "architect-logs-5.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9988760352134705,
+      "p_malicious": 0.0011239602463319898
+    },
+    {
+      "package_name": "backend-skins-0.1.15",
+      "predicted_label": "benign",
+      "p_benign": 0.7910369634628296,
+      "p_malicious": 0.20896309614181519
+    },
+    {
+      "package_name": "eslint-config-ckeditor5-9.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991222023963928,
+      "p_malicious": 0.0008777977200224996
+    },
+    {
+      "package_name": "date-fns-tz-3.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996991157531738,
+      "p_malicious": 0.00030089140636846423
+    },
+    {
+      "package_name": "aws-sdk-lib-dynamodb-3.796.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996579885482788,
+      "p_malicious": 0.00034198479261249304
+    },
+    {
+      "package_name": "energyweb-issuer-api-0.7.1",
+      "predicted_label": "benign",
+      "p_benign": 0.995049774646759,
+      "p_malicious": 0.004950252361595631
+    },
+    {
+      "package_name": "material-ui-styles-4.11.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9993849992752075,
+      "p_malicious": 0.0006150422268547118
+    },
+    {
+      "package_name": "metamask-auto-changelog-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "jsii-5.8.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9982956051826477,
+      "p_malicious": 0.001704427064396441
+    },
+    {
+      "package_name": "jit-grunt-0.10.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998298168182373,
+      "p_malicious": 0.0017018509097397327
+    },
+    {
+      "package_name": "hash.fnv-1.0.10",
+      "predicted_label": "malicious",
+      "p_benign": 0.3866228461265564,
+      "p_malicious": 0.6133771538734436
+    },
+    {
+      "package_name": "karma-sinon-chai-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.998746395111084,
+      "p_malicious": 0.0012536318972706795
+    },
+    {
+      "package_name": "karma-phantomjs-shim-1.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998900830745697,
+      "p_malicious": 0.0010991493472829461
+    },
+    {
+      "package_name": "gulp-help-1.6.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9991992712020874,
+      "p_malicious": 0.0008007418946363032
+    },
+    {
+      "package_name": "jasmine-ajax-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.995471715927124,
+      "p_malicious": 0.004528278484940529
+    },
+    {
+      "package_name": "babel-standalone-6.26.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9925392270088196,
+      "p_malicious": 0.007460746914148331
+    },
+    {
+      "package_name": "gpio-0.2.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9948652386665344,
+      "p_malicious": 0.005134785547852516
+    },
+    {
+      "package_name": "babel-plugin-transform-es3-member-expression-literals-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "grunt-release-0.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979709982872009,
+      "p_malicious": 0.0020290170796215534
+    },
+    {
+      "package_name": "connect-livereload-0.6.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9988351464271545,
+      "p_malicious": 0.0011648716172203422
+    },
+    {
+      "package_name": "grunt-mocha-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980717301368713,
+      "p_malicious": 0.0019282846478745341
+    },
+    {
+      "package_name": "babel-preset-fbjs-3.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994413256645203,
+      "p_malicious": 0.0005586548941209912
+    },
+    {
+      "package_name": "gunzip-maybe-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9988586902618408,
+      "p_malicious": 0.001141321612522006
+    },
+    {
+      "package_name": "matcha-0.7.0",
+      "predicted_label": "malicious",
+      "p_benign": 0.012936433777213097,
+      "p_malicious": 0.9870635867118835
+    },
+    {
+      "package_name": "ignore-styles-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9994876980781555,
+      "p_malicious": 0.0005122899310663342
+    },
+    {
+      "package_name": "jshint-stylish-2.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "lesslint-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9990228414535522,
+      "p_malicious": 0.0009771740296855569
+    },
+    {
+      "package_name": "docco-0.9.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9493644833564758,
+      "p_malicious": 0.05063549801707268
+    },
+    {
+      "package_name": "less-bundle-0.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9781375527381897,
+      "p_malicious": 0.021862491965293884
+    },
+    {
+      "package_name": "ember-resolver-13.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9061264991760254,
+      "p_malicious": 0.093873530626297
+    },
+    {
+      "package_name": "grunt-concurrent-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.996527910232544,
+      "p_malicious": 0.003472046460956335
+    },
+    {
+      "package_name": "lab-18.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.968490481376648,
+      "p_malicious": 0.031509507447481155
+    },
+    {
+      "package_name": "gulp-git-2.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9968329668045044,
+      "p_malicious": 0.0031670599710196257
+    },
+    {
+      "package_name": "buster-0.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.994911789894104,
+      "p_malicious": 0.0050882152281701565
+    },
+    {
+      "package_name": "gulp-coffeelint-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982709884643555,
+      "p_malicious": 0.001729064853861928
+    },
+    {
+      "package_name": "grunt-babel-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "angular-http-7.2.16",
+      "predicted_label": "benign",
+      "p_benign": 0.9984436631202698,
+      "p_malicious": 0.001556331291794777
+    },
+    {
+      "package_name": "cucumber-6.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9938724040985107,
+      "p_malicious": 0.006127569824457169
+    },
+    {
+      "package_name": "kronos-service-koa-4.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.8862647414207458,
+      "p_malicious": 0.11373528093099594
+    },
+    {
+      "package_name": "cmdk-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.99021315574646,
+      "p_malicious": 0.009786848910152912
+    },
+    {
+      "package_name": "jupyterlab-builder-4.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9962192177772522,
+      "p_malicious": 0.003780818311497569
+    },
+    {
+      "package_name": "eslint-plugin-ava-15.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990915656089783,
+      "p_malicious": 0.0009084243793040514
+    },
+    {
+      "package_name": "grunt-coveralls-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9942137002944946,
+      "p_malicious": 0.005786309950053692
+    },
+    {
+      "package_name": "adonisjs-core-6.17.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9988741874694824,
+      "p_malicious": 0.0011257881997153163
+    },
+    {
+      "package_name": "eslint-config-rebem-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9960417151451111,
+      "p_malicious": 0.003958291374146938
+    },
+    {
+      "package_name": "fis3-deploy-skip-packed-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "hardhat-deploy-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9945390224456787,
+      "p_malicious": 0.005460995249450207
+    },
+    {
+      "package_name": "h3-1.15.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "lodash.isarray-3.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9994015693664551,
+      "p_malicious": 0.0005984156159684062
+    },
+    {
+      "package_name": "airdropfind-1.1.6",
+      "predicted_label": "benign",
+      "p_benign": 0.8604111671447754,
+      "p_malicious": 0.13958877325057983
+    },
+    {
+      "package_name": "energyweb-origin-backend-utils-1.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9197722673416138,
+      "p_malicious": 0.08022778481245041
+    },
+    {
+      "package_name": "harcon-9.2.50",
+      "predicted_label": "benign",
+      "p_benign": 0.9879537224769592,
+      "p_malicious": 0.01204629149287939
+    },
+    {
+      "package_name": "coz-tmpl-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9854302406311035,
+      "p_malicious": 0.014569766819477081
+    },
+    {
+      "package_name": "conventional-github-releaser-3.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9989913702011108,
+      "p_malicious": 0.0010086244437843561
+    },
+    {
+      "package_name": "cake-version-0.1.15",
+      "predicted_label": "benign",
+      "p_benign": 0.8645967841148376,
+      "p_malicious": 0.13540320098400116
+    },
+    {
+      "package_name": "grunt-jsonlint-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992931485176086,
+      "p_malicious": 0.0007068687700666487
+    },
+    {
+      "package_name": "cypress-code-coverage-3.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9937525391578674,
+      "p_malicious": 0.006247443612664938
+    },
+    {
+      "package_name": "express-ws-5.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9077594876289368,
+      "p_malicious": 0.09224051982164383
+    },
+    {
+      "package_name": "ember-data-5.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966755509376526,
+      "p_malicious": 0.0033244530204683542
+    },
+    {
+      "package_name": "markdown-it-sup-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992925524711609,
+      "p_malicious": 0.0007074489840306342
+    },
+    {
+      "package_name": "ember-load-initializers-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "mapbox-geojson-types-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9933544993400574,
+      "p_malicious": 0.006645542569458485
+    },
+    {
+      "package_name": "architect-env-4.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9962171316146851,
+      "p_malicious": 0.0037829172797501087
+    },
+    {
+      "package_name": "ape-formatting-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9959729313850403,
+      "p_malicious": 0.00402709748595953
+    },
+    {
+      "package_name": "coins-4.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9476203322410583,
+      "p_malicious": 0.05237969011068344
+    },
+    {
+      "package_name": "connected-react-router-6.9.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9988012909889221,
+      "p_malicious": 0.0011987016769126058
+    },
+    {
+      "package_name": "gulp-concat-css-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896330833435059,
+      "p_malicious": 0.010366963222622871
+    },
+    {
+      "package_name": "google-code-prettify-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9950206279754639,
+      "p_malicious": 0.00497935526072979
+    },
+    {
+      "package_name": "energyweb-issuer-api-client-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9962239861488342,
+      "p_malicious": 0.003775989171117544
+    },
+    {
+      "package_name": "d3-axis-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993403553962708,
+      "p_malicious": 0.0006596609018743038
+    },
+    {
+      "package_name": "koa-convert-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985860586166382,
+      "p_malicious": 0.0014139341656118631
+    },
+    {
+      "package_name": "esbuild-node-externals-1.18.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990084171295166,
+      "p_malicious": 0.0009915725095197558
+    },
+    {
+      "package_name": "happenstance-12.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9989246129989624,
+      "p_malicious": 0.0010753959650173783
+    },
+    {
+      "package_name": "ababel-6.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.999627947807312,
+      "p_malicious": 0.00037204474210739136
+    },
+    {
+      "package_name": "esno-4.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9367337822914124,
+      "p_malicious": 0.06326620280742645
+    },
+    {
+      "package_name": "eslint-config-eslint-11.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970261454582214,
+      "p_malicious": 0.002973844762891531
+    },
+    {
+      "package_name": "bcrypt-nodejs-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9761759638786316,
+      "p_malicious": 0.02382398396730423
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-easy-image-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990125894546509,
+      "p_malicious": 0.0009874121751636267
+    },
+    {
+      "package_name": "grunt-jscs-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8453101515769958,
+      "p_malicious": 0.15468984842300415
+    },
+    {
+      "package_name": "gulp-file-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9972484111785889,
+      "p_malicious": 0.002751625142991543
+    },
+    {
+      "package_name": "alfy-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9331958293914795,
+      "p_malicious": 0.06680417060852051
+    },
+    {
+      "package_name": "electron-settings-4.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9992178082466125,
+      "p_malicious": 0.0007821818580850959
+    },
+    {
+      "package_name": "elasticsearch-16.7.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9971645474433899,
+      "p_malicious": 0.002835442777723074
+    },
+    {
+      "package_name": "jscs-3.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9983223676681519,
+      "p_malicious": 0.0016776033444330096
+    },
+    {
+      "package_name": "browserify-css-0.15.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9960753917694092,
+      "p_malicious": 0.003924601245671511
+    },
+    {
+      "package_name": "install-0.13.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9674723744392395,
+      "p_malicious": 0.032527629286050797
+    },
+    {
+      "package_name": "gatsby-transformer-sharp-5.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979701638221741,
+      "p_malicious": 0.0020298752933740616
+    },
+    {
+      "package_name": "gulp-nsp-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9994221329689026,
+      "p_malicious": 0.0005778443301096559
+    },
+    {
+      "package_name": "dependency-check-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991158246994019,
+      "p_malicious": 0.0008841771632432938
+    },
+    {
+      "package_name": "angular2-template-loader-0.6.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9988351464271545,
+      "p_malicious": 0.0011648716172203422
+    },
+    {
+      "package_name": "eslint-plugin-cypress-4.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990929365158081,
+      "p_malicious": 0.0009070532978512347
+    },
+    {
+      "package_name": "lodash.reduce-4.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993957877159119,
+      "p_malicious": 0.0006042353925295174
+    },
+    {
+      "package_name": "gulp-uglifyjs-0.6.2",
+      "predicted_label": "benign",
+      "p_benign": 0.949431836605072,
+      "p_malicious": 0.05056818574666977
+    },
+    {
+      "package_name": "gulp-coveralls-0.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9977782964706421,
+      "p_malicious": 0.002221692120656371
+    },
+    {
+      "package_name": "coffee-loader-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.917717456817627,
+      "p_malicious": 0.08228253573179245
+    },
+    {
+      "package_name": "babel-plugin-component-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982939958572388,
+      "p_malicious": 0.0017060148529708385
+    },
+    {
+      "package_name": "es-set-tostringtag-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9815425872802734,
+      "p_malicious": 0.018457433208823204
+    },
+    {
+      "package_name": "dot-object-2.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9930666089057922,
+      "p_malicious": 0.006933368276804686
+    },
+    {
+      "package_name": "grunt-jasmine-node-0.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982286095619202,
+      "p_malicious": 0.0017713624984025955
+    },
+    {
+      "package_name": "istanbul-coveralls-1.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9970623254776001,
+      "p_malicious": 0.0029377294704318047
+    },
+    {
+      "package_name": "gulp-cssnano-2.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9968085289001465,
+      "p_malicious": 0.0031914785504341125
+    },
+    {
+      "package_name": "knip-5.50.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9975004196166992,
+      "p_malicious": 0.0024996239226311445
+    },
+    {
+      "package_name": "cacheable-lookup-7.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9975477457046509,
+      "p_malicious": 0.0024522878229618073
+    },
+    {
+      "package_name": "hermes-parser-0.28.1",
+      "predicted_label": "benign",
+      "p_benign": 0.998742938041687,
+      "p_malicious": 0.001257103169336915
+    },
+    {
+      "package_name": "ember-welcome-page-7.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9940838813781738,
+      "p_malicious": 0.005916120484471321
+    },
+    {
+      "package_name": "eslint-loader-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9984703660011292,
+      "p_malicious": 0.0015296435449272394
+    },
+    {
+      "package_name": "babel-preset-streamplace-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "metamask-snaps-cli-7.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "cids-1.1.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9954758882522583,
+      "p_malicious": 0.004524141550064087
+    },
+    {
+      "package_name": "lodash.clone-4.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993836879730225,
+      "p_malicious": 0.0006163013749755919
+    },
+    {
+      "package_name": "metro-config-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9951441287994385,
+      "p_malicious": 0.004855866078287363
+    },
+    {
+      "package_name": "better-sqlite3-11.9.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9695558547973633,
+      "p_malicious": 0.030444175004959106
+    },
+    {
+      "package_name": "jest-coverage-badges-1.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.7684526443481445,
+      "p_malicious": 0.23154732584953308
+    },
+    {
+      "package_name": "babel-eslint-plugin-7.27.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "dumi-2.4.20",
+      "predicted_label": "benign",
+      "p_benign": 0.9912799596786499,
+      "p_malicious": 0.00872005708515644
+    },
+    {
+      "package_name": "gulp-util-3.0.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9993760585784912,
+      "p_malicious": 0.0006239684880711138
+    },
+    {
+      "package_name": "babel-preset-es2016-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8645350933074951,
+      "p_malicious": 0.13546493649482727
+    },
+    {
+      "package_name": "isbinaryfile-5.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9944685101509094,
+      "p_malicious": 0.005531534552574158
+    },
+    {
+      "package_name": "amocha-7.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.8348726034164429,
+      "p_malicious": 0.16512736678123474
+    },
+    {
+      "package_name": "gulp-react-3.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9972484111785889,
+      "p_malicious": 0.002751625142991543
+    },
+    {
+      "package_name": "cli-ux-6.0.9",
+      "predicted_label": "benign",
+      "p_benign": 0.7597322463989258,
+      "p_malicious": 0.24026775360107422
+    },
+    {
+      "package_name": "danger-13.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9913642406463623,
+      "p_malicious": 0.008635767735540867
+    },
+    {
+      "package_name": "gulp-jsdoc-0.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9854603409767151,
+      "p_malicious": 0.01453967671841383
+    },
+    {
+      "package_name": "fast-extend-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "material-ui-core-4.12.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9958502054214478,
+      "p_malicious": 0.004149787127971649
+    },
+    {
+      "package_name": "egg-ci-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7014740705490112,
+      "p_malicious": 0.2985258996486664
+    },
+    {
+      "package_name": "kimkim-sum-1.0.11",
+      "predicted_label": "malicious",
+      "p_benign": 0.04038865119218826,
+      "p_malicious": 0.9596113562583923
+    },
+    {
+      "package_name": "eslint-config-defaults-9.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9997358918190002,
+      "p_malicious": 0.0002641253231558949
+    },
+    {
+      "package_name": "gitconfiglocal-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9978829026222229,
+      "p_malicious": 0.002117095747962594
+    },
+    {
+      "package_name": "fedtools-i18n-0.0.17",
+      "predicted_label": "benign",
+      "p_benign": 0.9850465059280396,
+      "p_malicious": 0.014953491277992725
+    },
+    {
+      "package_name": "grunt-karma-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9970425963401794,
+      "p_malicious": 0.002957412740215659
+    },
+    {
+      "package_name": "gulp-jasmine-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-sticky-regex-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "chai-datetime-1.8.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987291097640991,
+      "p_malicious": 0.0012709080474451184
+    },
+    {
+      "package_name": "grunt-open-0.2.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9981648921966553,
+      "p_malicious": 0.0018350610043853521
+    },
+    {
+      "package_name": "energyweb-user-registry-3.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9892796277999878,
+      "p_malicious": 0.010720353573560715
+    },
+    {
+      "package_name": "grunt-contrib-jasmine-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9965114593505859,
+      "p_malicious": 0.0034885299392044544
+    },
+    {
+      "package_name": "iniparser-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.8832615613937378,
+      "p_malicious": 0.11673843860626221
+    },
+    {
+      "package_name": "caf_components-0.4.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9991227388381958,
+      "p_malicious": 0.0008772910223342478
+    },
+    {
+      "package_name": "gulp-cucumber-0.0.24",
+      "predicted_label": "benign",
+      "p_benign": 0.9993481636047363,
+      "p_malicious": 0.0006518324371427298
+    },
+    {
+      "package_name": "emotion-cache-11.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988970160484314,
+      "p_malicious": 0.0011030052555724978
+    },
+    {
+      "package_name": "conventional-commits-filter-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982892274856567,
+      "p_malicious": 0.0017108023166656494
+    },
+    {
+      "package_name": "hoek-6.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9987311959266663,
+      "p_malicious": 0.0012688017450273037
+    },
+    {
+      "package_name": "babel-preset-es2015-loose-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "eslint-plugin-svelte3-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9973527789115906,
+      "p_malicious": 0.0026471945457160473
+    },
+    {
+      "package_name": "karma-typescript-5.5.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9608142971992493,
+      "p_malicious": 0.039185743778944016
+    },
+    {
+      "package_name": "karma-ng-html2js-preprocessor-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980652928352356,
+      "p_malicious": 0.001934730214998126
+    },
+    {
+      "package_name": "graphql-type-json-0.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9988656640052795,
+      "p_malicious": 0.0011343298247084022
+    },
+    {
+      "package_name": "eslint-plugin-tsdoc-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9961727857589722,
+      "p_malicious": 0.0038272293750196695
+    },
+    {
+      "package_name": "cryptojs-2.5.3",
+      "predicted_label": "benign",
+      "p_benign": 0.7333674430847168,
+      "p_malicious": 0.2666325569152832
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-function-name-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "ember-cli-qunit-4.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9979267120361328,
+      "p_malicious": 0.0020732791163027287
+    },
+    {
+      "package_name": "babel-plugin-transform-es3-property-literals-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-modules-systemjs-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "jest-runner-eslint-2.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9974226951599121,
+      "p_malicious": 0.002577349077910185
+    },
+    {
+      "package_name": "chai-spies-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9983536601066589,
+      "p_malicious": 0.0016463437350466847
+    },
+    {
+      "package_name": "karma-sinon-1.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "bundle-collapser-1.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980008602142334,
+      "p_malicious": 0.00199911929666996
+    },
+    {
+      "package_name": "jsdoc-babel-0.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989892244338989,
+      "p_malicious": 0.0010107830166816711
+    },
+    {
+      "package_name": "babel-preset-vue-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966646432876587,
+      "p_malicious": 0.0033353702165186405
+    },
+    {
+      "package_name": "easejs-0.2.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9984831213951111,
+      "p_malicious": 0.001516907475888729
+    },
+    {
+      "package_name": "ember-cli-shims-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9971481561660767,
+      "p_malicious": 0.0028518447652459145
+    },
+    {
+      "package_name": "grunt-env-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989498853683472,
+      "p_malicious": 0.0010500936768949032
+    },
+    {
+      "package_name": "babel-plugin-typecheck-3.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988261461257935,
+      "p_malicious": 0.0011738460743799806
+    },
+    {
+      "package_name": "japa-runner-4.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994432926177979,
+      "p_malicious": 0.0005566985346376896
+    },
+    {
+      "package_name": "cross-var-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8764510154724121,
+      "p_malicious": 0.1235489696264267
+    },
+    {
+      "package_name": "eslint-config-react-1.1.7",
+      "predicted_label": "benign",
+      "p_benign": 0.8694666028022766,
+      "p_malicious": 0.13053341209888458
+    },
+    {
+      "package_name": "itsa-react-button-16.0.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9892202019691467,
+      "p_malicious": 0.010779844596982002
+    },
+    {
+      "package_name": "esbuild-jest-0.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989465475082397,
+      "p_malicious": 0.001053434330970049
+    },
+    {
+      "package_name": "eslint-mocha-0.7.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9990725517272949,
+      "p_malicious": 0.000927424116525799
+    },
+    {
+      "package_name": "gitbook-cli-2.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9937905669212341,
+      "p_malicious": 0.006209442391991615
+    },
+    {
+      "package_name": "flux-4.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9985585808753967,
+      "p_malicious": 0.0014414439210668206
+    },
+    {
+      "package_name": "codemirror-asciidoc-2.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9977830052375793,
+      "p_malicious": 0.00221699639223516
+    },
+    {
+      "package_name": "bun-1.2.10",
+      "predicted_label": "malicious",
+      "p_benign": 0.028322963044047356,
+      "p_malicious": 0.9716770648956299
+    },
+    {
+      "package_name": "flow-remove-types-2.268.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988213777542114,
+      "p_malicious": 0.0011786727700382471
+    },
+    {
+      "package_name": "all-contributors-cli-6.26.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9897214770317078,
+      "p_malicious": 0.010278496891260147
+    },
+    {
+      "package_name": "dotenv-cli-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9952946305274963,
+      "p_malicious": 0.004705384373664856
+    },
+    {
+      "package_name": "fis-command-install-0.2.17",
+      "predicted_label": "benign",
+      "p_benign": 0.9796114563941956,
+      "p_malicious": 0.020388539880514145
+    },
+    {
+      "package_name": "coffeelint-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9165244102478027,
+      "p_malicious": 0.08347558975219727
+    },
+    {
+      "package_name": "hapi-code-9.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "chai-subset-1.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "gulp-inline-ng2-template-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9969407320022583,
+      "p_malicious": 0.0030593129340559244
+    },
+    {
+      "package_name": "mapbox-node-pre-gyp-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9413252472877502,
+      "p_malicious": 0.05867474526166916
+    },
+    {
+      "package_name": "gulp-mocha-10.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "grunt-umd-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9991559386253357,
+      "p_malicious": 0.0008440475212410092
+    },
+    {
+      "package_name": "dts-bundle-generator-9.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989113211631775,
+      "p_malicious": 0.0010887234238907695
+    },
+    {
+      "package_name": "condition-circle-2.0.2",
+      "predicted_label": "malicious",
+      "p_benign": 0.4639151692390442,
+      "p_malicious": 0.5360848307609558
+    },
+    {
+      "package_name": "ember-sinon-5.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966981410980225,
+      "p_malicious": 0.003301854943856597
+    },
+    {
+      "package_name": "assign.js-2.8.14",
+      "predicted_label": "benign",
+      "p_benign": 0.9988086819648743,
+      "p_malicious": 0.001191335846669972
+    },
+    {
+      "package_name": "jasmine-jquery-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9789856672286987,
+      "p_malicious": 0.021014288067817688
+    },
+    {
+      "package_name": "gulp-typedoc-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "jsondiffpatch-0.7.3",
+      "predicted_label": "benign",
+      "p_benign": 0.8050584197044373,
+      "p_malicious": 0.19494163990020752
+    },
+    {
+      "package_name": "adonisjs-mrm-preset-5.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.998047947883606,
+      "p_malicious": 0.0019520227797329426
+    },
+    {
+      "package_name": "auto-changelog-2.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8282883763313293,
+      "p_malicious": 0.17171165347099304
+    },
+    {
+      "package_name": "gulp-install-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9924992322921753,
+      "p_malicious": 0.007500754669308662
+    },
+    {
+      "package_name": "babel-preset-es2017-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8645350933074951,
+      "p_malicious": 0.13546493649482727
+    },
+    {
+      "package_name": "angular-devkit-build-angular-19.2.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9976584911346436,
+      "p_malicious": 0.0023415321484208107
+    },
+    {
+      "package_name": "core-1.0.67",
+      "predicted_label": "malicious",
+      "p_benign": 0.26861149072647095,
+      "p_malicious": 0.7313885688781738
+    },
+    {
+      "package_name": "esbuild-register-3.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9832582473754883,
+      "p_malicious": 0.01674174703657627
+    },
+    {
+      "package_name": "lodash.isempty-4.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992734789848328,
+      "p_malicious": 0.0007265504100359976
+    },
+    {
+      "package_name": "karma-script-launcher-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987730383872986,
+      "p_malicious": 0.0012269355356693268
+    },
+    {
+      "package_name": "microbundle-crl-0.13.11",
+      "predicted_label": "benign",
+      "p_benign": 0.9117512702941895,
+      "p_malicious": 0.08824872225522995
+    },
+    {
+      "package_name": "ape-updating-5.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9437442421913147,
+      "p_malicious": 0.056255750358104706
+    },
+    {
+      "package_name": "cz-conventional-changelog-3.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992137551307678,
+      "p_malicious": 0.0007862840429879725
+    },
+    {
+      "package_name": "0xflair-evm-contracts-1.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7686792016029358,
+      "p_malicious": 0.2313208281993866
+    },
+    {
+      "package_name": "grunt-coffeelint-0.0.16",
+      "predicted_label": "benign",
+      "p_benign": 0.9132269024848938,
+      "p_malicious": 0.08677311986684799
+    },
+    {
+      "package_name": "karma-phantomjs-launcher-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9991389513015747,
+      "p_malicious": 0.0008610205259174109
+    },
+    {
+      "package_name": "electron-lite-2019.1.7",
+      "predicted_label": "malicious",
+      "p_benign": 0.1796378195285797,
+      "p_malicious": 0.8203622102737427
+    },
+    {
+      "package_name": "inject-loader-4.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8678557872772217,
+      "p_malicious": 0.1321442574262619
+    },
+    {
+      "package_name": "dox-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995929598808289,
+      "p_malicious": 0.00040701680700294673
+    },
+    {
+      "package_name": "babel-plugin-external-helpers-7.25.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "json-templater-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993609189987183,
+      "p_malicious": 0.0006391311180777848
+    },
+    {
+      "package_name": "apeman-react-field-2.0.22",
+      "predicted_label": "benign",
+      "p_benign": 0.9994475245475769,
+      "p_malicious": 0.0005524842417798936
+    },
+    {
+      "package_name": "eslint-plugin-fp-2.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9996358752250671,
+      "p_malicious": 0.0003641138901002705
+    },
+    {
+      "package_name": "metro-resolver-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9996967315673828,
+      "p_malicious": 0.0003032771637663245
+    },
+    {
+      "package_name": "cz-customizable-7.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992399215698242,
+      "p_malicious": 0.0007601358229294419
+    },
+    {
+      "package_name": "karma-safari-launcher-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9034135341644287,
+      "p_malicious": 0.09658645838499069
+    },
+    {
+      "package_name": "escape-goat-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "conventional-changelog-eslint-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989699721336365,
+      "p_malicious": 0.0010300242574885488
+    },
+    {
+      "package_name": "metamask-eslint-config-jest-14.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "fullhuman-postcss-purgecss-7.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.99663907289505,
+      "p_malicious": 0.0033609557431191206
+    },
+    {
+      "package_name": "flow-typed-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9842758178710938,
+      "p_malicious": 0.01572420448064804
+    },
+    {
+      "package_name": "ember-frost-tabs-10.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9014730453491211,
+      "p_malicious": 0.09852699935436249
+    },
+    {
+      "package_name": "loader.js-4.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.6792009472846985,
+      "p_malicious": 0.3207990825176239
+    },
+    {
+      "package_name": "eslint-js-9.25.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9986801147460938,
+      "p_malicious": 0.0013198577798902988
+    },
+    {
+      "package_name": "beefy-2.1.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9498876929283142,
+      "p_malicious": 0.050112321972846985
+    },
+    {
+      "package_name": "apollo-boost-0.4.9",
+      "predicted_label": "benign",
+      "p_benign": 0.9991400241851807,
+      "p_malicious": 0.0008600016008131206
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-paste-from-office-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984270930290222,
+      "p_malicious": 0.0015729062724858522
+    },
+    {
+      "package_name": "btuyen-btn-events-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9250363707542419,
+      "p_malicious": 0.07496361434459686
+    },
+    {
+      "package_name": "git-semver-tags-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987645149230957,
+      "p_malicious": 0.001235495787113905
+    },
+    {
+      "package_name": "grunt-kevoree-genmodel-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9990668296813965,
+      "p_malicious": 0.0009331588516943157
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-unicode-regex-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "aws-sdk-client-lambda-3.796.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995882511138916,
+      "p_malicious": 0.0004117946664337069
+    },
+    {
+      "package_name": "lucide-react-0.503.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9962988495826721,
+      "p_malicious": 0.0037011399399489164
+    },
+    {
+      "package_name": "karma-remap-coverage-0.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9909543991088867,
+      "p_malicious": 0.009045619517564774
+    },
+    {
+      "package_name": "focus-trap-7.6.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9996554255485535,
+      "p_malicious": 0.0003445943584665656
+    },
+    {
+      "package_name": "ember-concurrency-4.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9996883869171143,
+      "p_malicious": 0.00031155519536696374
+    },
+    {
+      "package_name": "loglevel-mixin-7.2.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "energyweb-issuer-7.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9676811695098877,
+      "p_malicious": 0.032318856567144394
+    },
+    {
+      "package_name": "istanbuljs-nyc-config-typescript-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "lodash.mapvalues-4.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993957877159119,
+      "p_malicious": 0.0006042353925295174
+    },
+    {
+      "package_name": "jsonlint-1.6.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9955609440803528,
+      "p_malicious": 0.004439047072082758
+    },
+    {
+      "package_name": "babel-preset-latest-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "immutability-helper-3.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9974824786186218,
+      "p_malicious": 0.0025175001937896013
+    },
+    {
+      "package_name": "docdash-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.5706237554550171,
+      "p_malicious": 0.4293762445449829
+    },
+    {
+      "package_name": "expose-loader-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9990965127944946,
+      "p_malicious": 0.0009034754475578666
+    },
+    {
+      "package_name": "aws-cdk-assert-2.68.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982147216796875,
+      "p_malicious": 0.0017852941527962685
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-literals-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "babel-preset-skypager-29.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992504715919495,
+      "p_malicious": 0.000749537255614996
+    },
+    {
+      "package_name": "grunt-string-replace-1.3.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9994314908981323,
+      "p_malicious": 0.0005685362848453224
+    },
+    {
+      "package_name": "gulp-karma-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9951657056808472,
+      "p_malicious": 0.004834264982491732
+    },
+    {
+      "package_name": "gulp-vueify-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9746999144554138,
+      "p_malicious": 0.025300074368715286
+    },
+    {
+      "package_name": "chromatic-com-storybook-3.2.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9956969022750854,
+      "p_malicious": 0.004303115885704756
+    },
+    {
+      "package_name": "bitcore-lib-10.8.10",
+      "predicted_label": "benign",
+      "p_benign": 0.9957684874534607,
+      "p_malicious": 0.004231489263474941
+    },
+    {
+      "package_name": "left-pad-1.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9980760812759399,
+      "p_malicious": 0.0019238905515521765
+    },
+    {
+      "package_name": "bulma-1.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.8809720277786255,
+      "p_malicious": 0.11902794241905212
+    },
+    {
+      "package_name": "grunt-ng-annotate-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9985261559486389,
+      "p_malicious": 0.0014738604659214616
+    },
+    {
+      "package_name": "energyweb-origin-backend-core-8.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9705976843833923,
+      "p_malicious": 0.029402321204543114
+    },
+    {
+      "package_name": "is-installed-globally-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "faucet-0.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9974682927131653,
+      "p_malicious": 0.0025317035615444183
+    },
+    {
+      "package_name": "jupyterlab-coreutils-6.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9980465769767761,
+      "p_malicious": 0.0019534446764737368
+    },
+    {
+      "package_name": "gulp-istanbul-1.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9981098175048828,
+      "p_malicious": 0.0018901623552665114
+    },
+    {
+      "package_name": "auto-bind-5.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "eslint-plugin-ember-12.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9995087385177612,
+      "p_malicious": 0.0004912753356620669
+    },
+    {
+      "package_name": "japa-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988307356834412,
+      "p_malicious": 0.0011692361440509558
+    },
+    {
+      "package_name": "eslint-plugin-tailwindcss-3.18.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984502792358398,
+      "p_malicious": 0.0015497341519221663
+    },
+    {
+      "package_name": "jade-1.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9905274510383606,
+      "p_malicious": 0.00947252381592989
+    },
+    {
+      "package_name": "bip32-5.0.0-rc.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9968967437744141,
+      "p_malicious": 0.003103240393102169
+    },
+    {
+      "package_name": "loopback-datasource-juggler-5.1.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9943045973777771,
+      "p_malicious": 0.00569539051502943
+    },
+    {
+      "package_name": "jackspeak-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9983482956886292,
+      "p_malicious": 0.001651700702495873
+    },
+    {
+      "package_name": "embroider-test-setup-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9962074160575867,
+      "p_malicious": 0.003792587900534272
+    },
+    {
+      "package_name": "markdown-it-footnote-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992925524711609,
+      "p_malicious": 0.0007074489840306342
+    },
+    {
+      "package_name": "babel-preset-focus-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9731392860412598,
+      "p_malicious": 0.02686074748635292
+    },
+    {
+      "package_name": "cucumber-cucumber-11.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989508390426636,
+      "p_malicious": 0.0010491861030459404
+    },
+    {
+      "package_name": "angular-eslint-eslint-plugin-template-19.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999172568321228,
+      "p_malicious": 0.0008274517022073269
+    },
+    {
+      "package_name": "ape-covering-3.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9968873858451843,
+      "p_malicious": 0.0031126185785979033
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-alignment-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9986305236816406,
+      "p_malicious": 0.0013694731751456857
+    },
+    {
+      "package_name": "discord-api-types-0.38.1",
+      "predicted_label": "benign",
+      "p_benign": 0.978823184967041,
+      "p_malicious": 0.02117682434618473
+    },
+    {
+      "package_name": "jasmine-spec-reporter-7.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9842245578765869,
+      "p_malicious": 0.015775419771671295
+    },
+    {
+      "package_name": "jest-transform-stub-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "lodash.uniqby-4.7.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993957877159119,
+      "p_malicious": 0.0006042353925295174
+    },
+    {
+      "package_name": "energyweb-exchange-core-3.2.7",
+      "predicted_label": "benign",
+      "p_benign": 0.999602735042572,
+      "p_malicious": 0.0003972747072111815
+    },
+    {
+      "package_name": "hapi-18.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9329686164855957,
+      "p_malicious": 0.0670313835144043
+    },
+    {
+      "package_name": "har-validator-5.1.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9988213777542114,
+      "p_malicious": 0.0011786727700382471
+    },
+    {
+      "package_name": "ape-releasing-5.0.7",
+      "predicted_label": "benign",
+      "p_benign": 0.999248743057251,
+      "p_malicious": 0.0007512434385716915
+    },
+    {
+      "package_name": "lodash.groupby-4.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993957877159119,
+      "p_malicious": 0.0006042353925295174
+    },
+    {
+      "package_name": "addict-ioc-2.5.6",
+      "predicted_label": "benign",
+      "p_benign": 0.889268696308136,
+      "p_malicious": 0.1107313334941864
+    },
+    {
+      "package_name": "espower-typescript-10.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9978367686271667,
+      "p_malicious": 0.0021632257848978043
+    },
+    {
+      "package_name": "dts-bundle-0.7.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9963101148605347,
+      "p_malicious": 0.0036898867692798376
+    },
+    {
+      "package_name": "ember-qunit-9.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9973266124725342,
+      "p_malicious": 0.0026734115090221167
+    },
+    {
+      "package_name": "esmangle-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9975548386573792,
+      "p_malicious": 0.00244513968937099
+    },
+    {
+      "package_name": "ape-doc-2.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9887895584106445,
+      "p_malicious": 0.011210438795387745
+    },
+    {
+      "package_name": "angular2-inline-template-style-1.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.8686653971672058,
+      "p_malicious": 0.1313345730304718
+    },
+    {
+      "package_name": "hangul-js-0.2.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9980305433273315,
+      "p_malicious": 0.001969448057934642
+    },
+    {
+      "package_name": "grunt-contrib-compress-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9951838254928589,
+      "p_malicious": 0.004816189408302307
+    },
+    {
+      "package_name": "audit-0.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9985952377319336,
+      "p_malicious": 0.0014047692529857159
+    },
+    {
+      "package_name": "eslint-plugin-mdx-3.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9996774792671204,
+      "p_malicious": 0.00032252728124149144
+    },
+    {
+      "package_name": "hbs-cli-1.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.8210553526878357,
+      "p_malicious": 0.1789446622133255
+    },
+    {
+      "package_name": "father-build-1.22.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9857202172279358,
+      "p_malicious": 0.014279800467193127
+    },
+    {
+      "package_name": "eslint-plugin-deprecation-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993714690208435,
+      "p_malicious": 0.0006285622948780656
+    },
+    {
+      "package_name": "11ty-eleventy-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990009069442749,
+      "p_malicious": 0.0009991228580474854
+    },
+    {
+      "package_name": "glimmer-component-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9974503517150879,
+      "p_malicious": 0.0025496329180896282
+    },
+    {
+      "package_name": "chai-fs-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9956322908401489,
+      "p_malicious": 0.004367705900222063
+    },
+    {
+      "package_name": "karma-chai-plugins-0.9.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990105628967285,
+      "p_malicious": 0.0009894821560010314
+    },
+    {
+      "package_name": "es-dev-server-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.779678225517273,
+      "p_malicious": 0.22032183408737183
+    },
+    {
+      "package_name": "gulp-i18n-add-locales-0.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.994941234588623,
+      "p_malicious": 0.005058783106505871
+    },
+    {
+      "package_name": "fs-0.0.1-security",
+      "predicted_label": "malicious",
+      "p_benign": 0.001706049544736743,
+      "p_malicious": 0.9982939958572388
+    },
+    {
+      "package_name": "eslint-plugin-perfectionist-4.12.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9996132254600525,
+      "p_malicious": 0.0003867833875119686
+    },
+    {
+      "package_name": "metro-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9892862439155579,
+      "p_malicious": 0.010713727213442326
+    },
+    {
+      "package_name": "kbrandwijk-swagger-to-graphql-2.4.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9566704034805298,
+      "p_malicious": 0.04332958906888962
+    },
+    {
+      "package_name": "karma-commonjs-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9931211471557617,
+      "p_malicious": 0.006878893356770277
+    },
+    {
+      "package_name": "eslint-plugin-typescript-0.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.991777777671814,
+      "p_malicious": 0.008222263306379318
+    },
+    {
+      "package_name": "gatsby-mdx-0.6.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9509676694869995,
+      "p_malicious": 0.0490323044359684
+    },
+    {
+      "package_name": "ink-docstrap-1.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9590015411376953,
+      "p_malicious": 0.040998440235853195
+    },
+    {
+      "package_name": "metamocha-1.3.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9817989468574524,
+      "p_malicious": 0.018201107159256935
+    },
+    {
+      "package_name": "coffee-coverage-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9947879910469055,
+      "p_malicious": 0.005212031304836273
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-block-scoping-6.26.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981624484062195,
+      "p_malicious": 0.0018375321524217725
+    },
+    {
+      "package_name": "commitlint-prompt-cli-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "lolex-5.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9992655515670776,
+      "p_malicious": 0.0007344519253820181
+    },
+    {
+      "package_name": "connect-multiparty-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998651385307312,
+      "p_malicious": 0.0013486002571880817
+    },
+    {
+      "package_name": "isparta-4.1.1",
+      "predicted_label": "malicious",
+      "p_benign": 0.07776515185832977,
+      "p_malicious": 0.9222348928451538
+    },
+    {
+      "package_name": "grunt-text-replace-0.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9988075494766235,
+      "p_malicious": 0.0011924635618925095
+    },
+    {
+      "package_name": "auto-11.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.996525228023529,
+      "p_malicious": 0.0034747957251966
+    },
+    {
+      "package_name": "gulp-umd-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994695782661438,
+      "p_malicious": 0.0005304251099005342
+    },
+    {
+      "package_name": "karma-remap-istanbul-0.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "itsa-jsext-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9960669875144958,
+      "p_malicious": 0.0039330143481493
+    },
+    {
+      "package_name": "eslint-watch-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9738723039627075,
+      "p_malicious": 0.02612769976258278
+    },
+    {
+      "package_name": "capacitor-docgen-0.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992986917495728,
+      "p_malicious": 0.0007013163412921131
+    },
+    {
+      "package_name": "grunt-contrib-requirejs-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9978769421577454,
+      "p_malicious": 0.0021230962593108416
+    },
+    {
+      "package_name": "exorcist-2.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.998458206653595,
+      "p_malicious": 0.0015418070834130049
+    },
+    {
+      "package_name": "coffee-script-1.12.7",
+      "predicted_label": "benign",
+      "p_benign": 0.9128667116165161,
+      "p_malicious": 0.08713329583406448
+    },
+    {
+      "package_name": "ape-testing-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9972361922264099,
+      "p_malicious": 0.0027637891471385956
+    },
+    {
+      "package_name": "gulp-footer-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992576241493225,
+      "p_malicious": 0.0007424001814797521
+    },
+    {
+      "package_name": "html-react-parser-5.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9994359612464905,
+      "p_malicious": 0.0005640638410113752
+    },
+    {
+      "package_name": "ios-simulator-1.0.18",
+      "predicted_label": "benign",
+      "p_benign": 0.9802746772766113,
+      "p_malicious": 0.019725335761904716
+    },
+    {
+      "package_name": "metro-core-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9965119957923889,
+      "p_malicious": 0.0034880239982157946
+    },
+    {
+      "package_name": "aws-sdk-s3-request-presigner-3.796.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9990125298500061,
+      "p_malicious": 0.0009874646784737706
+    },
+    {
+      "package_name": "grunt-velocity-debug-0.1.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9906782507896423,
+      "p_malicious": 0.009321770630776882
+    },
+    {
+      "package_name": "aud-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9118219614028931,
+      "p_malicious": 0.08817804604768753
+    },
+    {
+      "package_name": "child-process-promise-2.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9988053441047668,
+      "p_malicious": 0.0011947064194828272
+    },
+    {
+      "package_name": "clang-format-1.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9523139595985413,
+      "p_malicious": 0.04768607020378113
+    },
+    {
+      "package_name": "antfu-utils-9.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "grunt-conventional-changelog-6.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987645149230957,
+      "p_malicious": 0.001235495787113905
+    },
+    {
+      "package_name": "karma-opera-launcher-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9541335105895996,
+      "p_malicious": 0.045866478234529495
+    },
+    {
+      "package_name": "koa-session-7.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9226841926574707,
+      "p_malicious": 0.07731583714485168
+    },
+    {
+      "package_name": "fedtools-notifier-0.0.27",
+      "predicted_label": "malicious",
+      "p_benign": 0.2996920049190521,
+      "p_malicious": 0.7003079652786255
+    },
+    {
+      "package_name": "jotai-2.12.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9994566440582275,
+      "p_malicious": 0.0005433842889033258
+    },
+    {
+      "package_name": "bundlesize-0.18.2",
+      "predicted_label": "benign",
+      "p_benign": 0.6715314388275146,
+      "p_malicious": 0.32846856117248535
+    },
+    {
+      "package_name": "map-visit-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "clean-css-cli-5.6.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9882947206497192,
+      "p_malicious": 0.01170530915260315
+    },
+    {
+      "package_name": "chokidar-cli-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9906456470489502,
+      "p_malicious": 0.009354354813694954
+    },
+    {
+      "package_name": "commitlint-config-angular-19.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9970167279243469,
+      "p_malicious": 0.002983292331919074
+    },
+    {
+      "package_name": "fetch-jsonp-1.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999620258808136,
+      "p_malicious": 0.0003797429380938411
+    },
+    {
+      "package_name": "karma-ie-launcher-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9131293892860413,
+      "p_malicious": 0.08687061816453934
+    },
+    {
+      "package_name": "knockout-3.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982881546020508,
+      "p_malicious": 0.0017118888208642602
+    },
+    {
+      "package_name": "ape-tmpl-6.0.14",
+      "predicted_label": "benign",
+      "p_benign": 0.9990191459655762,
+      "p_malicious": 0.0009808818576857448
+    },
+    {
+      "package_name": "autoprefixer-loader-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982054829597473,
+      "p_malicious": 0.0017945320578292012
+    },
+    {
+      "package_name": "gatsby-image-3.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9975963234901428,
+      "p_malicious": 0.0024037021212279797
+    },
+    {
+      "package_name": "angular-eslint-template-parser-19.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9989562630653381,
+      "p_malicious": 0.0010437635937705636
+    },
+    {
+      "package_name": "jest-enzyme-7.1.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "karma-browserstack-launcher-1.6.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9947156310081482,
+      "p_malicious": 0.005284386221319437
+    },
+    {
+      "package_name": "buffer-equal-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9995036721229553,
+      "p_malicious": 0.0004963217652402818
+    },
+    {
+      "package_name": "jest-serializer-27.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "http-digest-client-0.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.871939480304718,
+      "p_malicious": 0.12806057929992676
+    },
+    {
+      "package_name": "bili-5.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9982323050498962,
+      "p_malicious": 0.0017676979769021273
+    },
+    {
+      "package_name": "glamor-2.20.40",
+      "predicted_label": "benign",
+      "p_benign": 0.9994090795516968,
+      "p_malicious": 0.0005908978055231273
+    },
+    {
+      "package_name": "clack-prompts-0.10.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9934659600257874,
+      "p_malicious": 0.006534014828503132
+    },
+    {
+      "package_name": "grunt-contrib-qunit-10.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9984821677207947,
+      "p_malicious": 0.001517807599157095
+    },
+    {
+      "package_name": "floating-ui-react-0.27.8",
+      "predicted_label": "benign",
+      "p_benign": 0.9988709092140198,
+      "p_malicious": 0.0011291122063994408
+    },
+    {
+      "package_name": "justo-plugin-fs-0.4.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9977179765701294,
+      "p_malicious": 0.0022820064332336187
+    },
+    {
+      "package_name": "capacitor-android-7.2.0",
+      "predicted_label": "malicious",
+      "p_benign": 0.3812832236289978,
+      "p_malicious": 0.6187167763710022
+    },
+    {
+      "package_name": "magazine-5.0.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "apeman-react-theme-7.0.22",
+      "predicted_label": "benign",
+      "p_benign": 0.9971468448638916,
+      "p_malicious": 0.002853185636922717
+    },
+    {
+      "package_name": "arkweid-lefthook-0.7.7",
+      "predicted_label": "benign",
+      "p_benign": 0.5543215274810791,
+      "p_malicious": 0.4456784725189209
+    },
+    {
+      "package_name": "hardhat-gas-reporter-2.2.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9982197880744934,
+      "p_malicious": 0.0017802371876314282
+    },
+    {
+      "package_name": "jest-extended-4.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9996113181114197,
+      "p_malicious": 0.0003886656486429274
+    },
+    {
+      "package_name": "markdown-toc-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9972816705703735,
+      "p_malicious": 0.0027183524798601866
+    },
+    {
+      "package_name": "grunt-tslint-5.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.980859637260437,
+      "p_malicious": 0.01914035715162754
+    },
+    {
+      "package_name": "grunt-mocha-istanbul-5.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9991083145141602,
+      "p_malicious": 0.0008916688384488225
+    },
+    {
+      "package_name": "disposable-0.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "gulp-gzip-1.4.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9979760050773621,
+      "p_malicious": 0.002024022862315178
+    },
+    {
+      "package_name": "6to5-3.6.5",
+      "predicted_label": "benign",
+      "p_benign": 0.8135544061660767,
+      "p_malicious": 0.18644557893276215
+    },
+    {
+      "package_name": "fis3-hook-node_modules-2.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.998553991317749,
+      "p_malicious": 0.0014459858648478985
+    },
+    {
+      "package_name": "jest-in-case-1.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9966619610786438,
+      "p_malicious": 0.003338046371936798
+    },
+    {
+      "package_name": "changelogen-0.6.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9896506071090698,
+      "p_malicious": 0.010349366813898087
+    },
+    {
+      "package_name": "hdkey-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9977482557296753,
+      "p_malicious": 0.0022517244797199965
+    },
+    {
+      "package_name": "has-proto-1.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9994580745697021,
+      "p_malicious": 0.0005419525550678372
+    },
+    {
+      "package_name": "grunt-kevoree-registry-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9969311356544495,
+      "p_malicious": 0.003068886697292328
+    },
+    {
+      "package_name": "eslint-config-sanity-7.1.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9991051554679871,
+      "p_malicious": 0.000894893251825124
+    },
+    {
+      "package_name": "athom-api-3.9.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9688730239868164,
+      "p_malicious": 0.031127002090215683
+    },
+    {
+      "package_name": "browserify-derequire-1.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9960498809814453,
+      "p_malicious": 0.003950146026909351
+    },
+    {
+      "package_name": "material-ui-0.20.0",
+      "predicted_label": "benign",
+      "p_benign": 0.996420681476593,
+      "p_malicious": 0.0035792714916169643
+    },
+    {
+      "package_name": "eslint-plugin-mocha-10.5.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9997992515563965,
+      "p_malicious": 0.00020075947395525873
+    },
+    {
+      "package_name": "jest-preset-angular-14.5.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9984949827194214,
+      "p_malicious": 0.0015049990033730865
+    },
+    {
+      "package_name": "grunt-jstestdriver-2.2.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9575169682502747,
+      "p_malicious": 0.042483050376176834
+    },
+    {
+      "package_name": "boom-7.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "grunt-usemin-3.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9987175464630127,
+      "p_malicious": 0.0012824301375076175
+    },
+    {
+      "package_name": "angular-animate-1.8.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9991812109947205,
+      "p_malicious": 0.0008187601342797279
+    },
+    {
+      "package_name": "jsdom-global-3.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9995125532150269,
+      "p_malicious": 0.00048748316476121545
+    },
+    {
+      "package_name": "lodash-node-3.10.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9768177270889282,
+      "p_malicious": 0.02318231388926506
+    },
+    {
+      "package_name": "eslint-plugin-standard-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993701577186584,
+      "p_malicious": 0.0006298666703514755
+    },
+    {
+      "package_name": "grunt-jsbeautifier-0.2.13",
+      "predicted_label": "benign",
+      "p_benign": 0.9807527661323547,
+      "p_malicious": 0.019247204065322876
+    },
+    {
+      "package_name": "ganache-cli-6.12.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9924837946891785,
+      "p_malicious": 0.007516218814998865
+    },
+    {
+      "package_name": "karma-detect-browsers-2.3.3",
+      "predicted_label": "benign",
+      "p_benign": 0.9959754347801208,
+      "p_malicious": 0.004024555906653404
+    },
+    {
+      "package_name": "meshblu-3.0.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9731677174568176,
+      "p_malicious": 0.026832278817892075
+    },
+    {
+      "package_name": "fedtools-utilities-1.0.44",
+      "predicted_label": "benign",
+      "p_benign": 0.8332290649414062,
+      "p_malicious": 0.16677094995975494
+    },
+    {
+      "package_name": "karma-coveralls-2.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9975805878639221,
+      "p_malicious": 0.002419429598376155
+    },
+    {
+      "package_name": "gulp-gh-pages-0.5.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9252051115036011,
+      "p_malicious": 0.07479486614465714
+    },
+    {
+      "package_name": "angular-eslint-eslint-plugin-19.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993688464164734,
+      "p_malicious": 0.0006311345496214926
+    },
+    {
+      "package_name": "imagemin-jpegtran-8.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9729687571525574,
+      "p_malicious": 0.02703128196299076
+    },
+    {
+      "package_name": "fis-parser-marked-0.0.6",
+      "predicted_label": "benign",
+      "p_benign": 0.9909196496009827,
+      "p_malicious": 0.009080378338694572
+    },
+    {
+      "package_name": "fast-check-4.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.989777684211731,
+      "p_malicious": 0.010222332552075386
+    },
+    {
+      "package_name": "cache-loader-4.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9937241077423096,
+      "p_malicious": 0.006275935098528862
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-modules-amd-6.24.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "codemirror-language-6.11.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993593096733093,
+      "p_malicious": 0.0006407020264305174
+    },
+    {
+      "package_name": "dotenv-webpack-8.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992886781692505,
+      "p_malicious": 0.0007113633910194039
+    },
+    {
+      "package_name": "bookshelf-uuid-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9741153717041016,
+      "p_malicious": 0.02588464505970478
+    },
+    {
+      "package_name": "alcalzone-release-script-3.8.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7862642407417297,
+      "p_malicious": 0.21373572945594788
+    },
+    {
+      "package_name": "grpc-tools-1.13.0",
+      "predicted_label": "benign",
+      "p_benign": 0.7192230224609375,
+      "p_malicious": 0.2807770371437073
+    },
+    {
+      "package_name": "es-errors-1.3.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999492883682251,
+      "p_malicious": 0.000507144199218601
+    },
+    {
+      "package_name": "gulp-rev-11.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9960498809814453,
+      "p_malicious": 0.003950146026909351
+    },
+    {
+      "package_name": "ansi-align-3.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9982555508613586,
+      "p_malicious": 0.001744438661262393
+    },
+    {
+      "package_name": "babel-plugin-transform-es2015-block-scoped-functions-6.22.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "LiveScript-1.3.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9299228191375732,
+      "p_malicious": 0.07007724046707153
+    },
+    {
+      "package_name": "ckeditor-ckeditor5-typing-45.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9993429183959961,
+      "p_malicious": 0.0006571081466972828
+    },
+    {
+      "package_name": "ember-cli-uglify-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9987252950668335,
+      "p_malicious": 0.0012746993452310562
+    },
+    {
+      "package_name": "metro-symbolicate-0.82.1",
+      "predicted_label": "benign",
+      "p_benign": 0.5906826853752136,
+      "p_malicious": 0.4093173146247864
+    },
+    {
+      "package_name": "egjs-jsdoc-template-1.4.4",
+      "predicted_label": "benign",
+      "p_benign": 0.6546559929847717,
+      "p_malicious": 0.3453439772129059
+    },
+    {
+      "package_name": "aws-sdk-client-sqs-3.796.0",
+      "predicted_label": "benign",
+      "p_benign": 0.999494731426239,
+      "p_malicious": 0.0005052843480370939
+    },
+    {
+      "package_name": "koa-router-13.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9939748048782349,
+      "p_malicious": 0.00602518767118454
+    },
+    {
+      "package_name": "expect-type-1.2.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9992915391921997,
+      "p_malicious": 0.0007084405515342951
+    },
+    {
+      "package_name": "electron-rebuild-3.2.9",
+      "predicted_label": "benign",
+      "p_benign": 0.950814962387085,
+      "p_malicious": 0.04918505623936653
+    },
+    {
+      "package_name": "broccoli-asset-rev-3.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9973024129867554,
+      "p_malicious": 0.0026976221706718206
+    },
+    {
+      "package_name": "lockfile-lint-4.14.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9992154836654663,
+      "p_malicious": 0.000784538104198873
+    },
+    {
+      "package_name": "fixpack-4.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9797171950340271,
+      "p_malicious": 0.02028283104300499
+    },
+    {
+      "package_name": "grunt-contrib-yuidoc-1.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9966446757316589,
+      "p_malicious": 0.003355317050591111
+    },
+    {
+      "package_name": "gulp-browserify-0.5.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9985863566398621,
+      "p_malicious": 0.0014136626850813627
+    },
+    {
+      "package_name": "enzyme-to-json-3.6.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9887123107910156,
+      "p_malicious": 0.01128771435469389
+    },
+    {
+      "package_name": "happn-logger-2.2.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9987730383872986,
+      "p_malicious": 0.0012269355356693268
+    },
+    {
+      "package_name": "component-1.1.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9874950051307678,
+      "p_malicious": 0.012505014427006245
+    },
+    {
+      "package_name": "argx-4.0.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9996415972709656,
+      "p_malicious": 0.00035844038939103484
+    },
+    {
+      "package_name": "codacy-coverage-3.4.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9984140396118164,
+      "p_malicious": 0.001585959573276341
+    },
+    {
+      "package_name": "ababel-es2015-2.0.2",
+      "predicted_label": "benign",
+      "p_benign": 0.9616386294364929,
+      "p_malicious": 0.03836137428879738
+    },
+    {
+      "package_name": "fedtools-logs-1.0.1",
+      "predicted_label": "benign",
+      "p_benign": 0.993632435798645,
+      "p_malicious": 0.0063675446435809135
+    },
+    {
+      "package_name": "del-cli-6.0.0",
+      "predicted_label": "benign",
+      "p_benign": 0.9981450438499451,
+      "p_malicious": 0.0018549696542322636
+    },
+    {
+      "package_name": "eslint-plugin-lit-2.1.1",
+      "predicted_label": "benign",
+      "p_benign": 0.9989281892776489,
+      "p_malicious": 0.00107179069891572
+    },
+    {
+      "package_name": "arethetypeswrong-cli-0.17.4",
+      "predicted_label": "benign",
+      "p_benign": 0.9976632595062256,
+      "p_malicious": 0.0023367933463305235
+    },
+    {
+      "package_name": "ai-4.3.10",
+      "predicted_label": "benign",
+      "p_benign": 0.8521921634674072,
+      "p_malicious": 0.14780783653259277
+    },
+    {
+      "package_name": "jsii-rosetta-5.8.5",
+      "predicted_label": "benign",
+      "p_benign": 0.9973856806755066,
+      "p_malicious": 0.0026143097784370184
+    },
+    {
+      "package_name": "boarding_pass_mint-0.1.4",
+      "predicted_label": "malicious",
+      "p_benign": 0.09194406121969223,
+      "p_malicious": 0.9080559611320496
+    }
+  ],
+  "run_id": 1,
+  "results_dir": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/src/classify/results/external_top_download_benign",
+  "predictions_path": "/mnt/ssd/gongjinnan/malicious_npm/malnpmCoTresist/src/src/classify/results/external_top_download_benign/predictions_external_top_download_benign.json"
+}

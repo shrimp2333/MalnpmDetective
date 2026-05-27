@@ -1,0 +1,7 @@
+feature_set,n_features,query_set,true_label,total,predicted_malicious,predicted_benign,tp,fn,recall,tn,fp,false_positive_rate,specificity
+script_analysis_only,,MalTracker,malicious,229,206,23,206,23,0.8995633187772926,,,,
+script_analysis_only,,TopDownload-Benign,benign,1000,59,941,,,,941,59,0.059,0.941
+full_without_script_analysis,138,MalTracker,malicious,229,221,8,221,8,0.9650655021834061,,,,
+full_without_script_analysis,138,TopDownload-Benign,benign,1000,18,982,,,,982,18,0.018,0.982
+full,142,MalTracker,malicious,229,220,9,220,9,0.9606986899563319,,,,
+full,142,TopDownload-Benign,benign,1000,18,982,,,,982,18,0.018,0.982
