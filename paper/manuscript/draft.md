@@ -181,6 +181,7 @@ hasSuspiciousPackageJson 表示分析器对完整 package.json 的二值综合�
     <tr>
       <th>新增/扩展类别</th>
       <th>具体特征</th>
+      <th>特征类型</th>
       <th>作用</th>
     </tr>
   </thead>
@@ -188,77 +189,95 @@ hasSuspiciousPackageJson 表示分析器对完整 package.json 的二值综合�
     <tr>
       <td>api behavior counts</td>
       <td>21 类高风险 API 与字符串形态计数</td>
+      <td>Count</td>
       <td>将 child_process、fs、网络通信、Buffer/Base64、crypto、eval-like 调用、动态 import、非字面量 require 以及 URL/IP 形态字符串等信号从布尔标记扩展为包级频次统计，用于刻画行为强度和组合关系。</td>
     </tr>
     <tr>
       <td rowspan="4">package.json semantic signals</td>
       <td>hasInstallScript</td>
+      <td>Boolean</td>
       <td>记录 package.json 中是否存在 preinstall、install、postinstall 等安装阶段触发点，为安装期攻击提供入口证据。</td>
     </tr>
     <tr>
       <td>hasSuspiciousPackageJson</td>
+      <td>Boolean</td>
       <td>将 LLM 对完整 package.json 的综合可疑性判断压缩为布尔特征，用于刻画多字段元数据风险。</td>
     </tr>
     <tr>
       <td>packageJSONRiskScore</td>
+      <td>Integer score (0--10)</td>
       <td>综合包名、版本号、依赖声明、入口字段、描述信息和脚本字段，形成 0--10 的元数据整体风险评分。</td>
     </tr>
     <tr>
       <td>potentialTyposquattingPacName</td>
+      <td>Boolean</td>
       <td>标记包名是否存在疑似仿冒、拼写混淆或供应链伪装倾向，补充源码侧特征难以表达的命名风险。</td>
     </tr>
     <tr>
       <td rowspan="11">Obfuscation pattern group</td>
       <td>obfStringArray</td>
+      <td>Boolean</td>
       <td>捕获字符串数组集中存储和索引恢复模式，用于识别载荷字符串、模块名或远程地址被隐藏的情况。</td>
     </tr>
     <tr>
       <td>obfPacker</td>
+      <td>Boolean</td>
       <td>识别 Packer 风格 eval(function(...)) 壳代码，刻画压缩/混淆器生成的动态恢复执行外观。</td>
     </tr>
     <tr>
       <td>obfArrayJoin</td>
+      <td>Boolean</td>
       <td>识别通过数组拼接恢复命令、URL、模块名或敏感字符串的模式。</td>
     </tr>
     <tr>
       <td>obfCommentChar</td>
+      <td>Boolean</td>
       <td>识别从注释或字符片段中抽取有效代码/字符串的隐藏方式。</td>
     </tr>
     <tr>
       <td>obfBase64Tamper</td>
+      <td>Boolean</td>
       <td>捕获 Base64 字符串被拆分、替换或轻微扰动后再恢复的载荷隐藏方式。</td>
     </tr>
     <tr>
       <td>obfDynamicMethod</td>
+      <td>Boolean</td>
       <td>识别通过动态属性访问恢复敏感方法名的模式，例如将 exec、eval、require 等调用目标拆分或间接访问。</td>
     </tr>
     <tr>
       <td>obfBase64Exec</td>
+      <td>Boolean</td>
       <td>识别 Base64 解码结果被进一步执行或加载的模式，直接刻画“解码后执行”的恶意载荷链。</td>
     </tr>
     <tr>
       <td>obfHexModule</td>
+      <td>Boolean</td>
       <td>识别通过十六进制字符串恢复模块名并加载模块的模式。</td>
     </tr>
     <tr>
       <td>obfHexExec</td>
+      <td>Boolean</td>
       <td>识别十六进制字符串解码后参与命令执行、动态执行或载荷触发的模式。</td>
     </tr>
     <tr>
       <td>obfHexBuffer</td>
+      <td>Boolean</td>
       <td>识别通过 Buffer 和十六进制字节序列恢复隐藏字符串或载荷片段的模式。</td>
     </tr>
     <tr>
       <td>obfJsShell</td>
+      <td>Boolean</td>
       <td>识别 javascript-obfuscator 风格壳代码或自保护外壳，用于捕获高度模板化的恶意混淆外观。</td>
     </tr>
     <tr>
       <td rowspan="2">Package structure aggregation<br>（已有包结构思想的细化聚合）</td>
       <td>91 类文件扩展名出现次数</td>
+      <td>Count</td>
       <td>参考已有包结构/文件组成特征，将 .js、.json、.exe、.dll、.wasm、.sh、.ps1 等扩展名统一聚合到包级表示中，用于刻画异常二进制、脚本、原生组件或跨平台执行资源；该类扩展名统计本身不作为本文首创点。</td>
     </tr>
     <tr>
       <td>hasSyntaxError</td>
+      <td>Boolean</td>
       <td>补充源码解析失败信号，保留由非常规语法、混淆器输出或刻意破坏语法造成的包级健壮性异常，并与其他结构特征共同参与融合判断。</td>
     </tr>
   </tbody>
