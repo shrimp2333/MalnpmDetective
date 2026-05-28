@@ -254,7 +254,7 @@ Precision 反映预测为恶意的样本中有多少是真正恶意包，Recall 
 | Adversarial query set               | -    | 3258 | RQ4 独立对抗查询                   |
 | MalnpmDB + hard adversarial samples | 3243 | 3479 | RQ4 困难样本增强                   |
 
-为评估包名与版本族隔离后的泛化能力，本文进一步构建 package-name/version grouped split。具体做法是先剥离已知对抗变换后缀，再去掉尾部 semver 版本号，并以归一化后的包名作为分组键。同一组中的良性、原始恶意或对抗恶意变体不会同时出现在训练折与测试折中。该设置覆盖 5238 个分组，其中 6 组存在跨标签共享的真实命名冲突，例如 conventional-changelog、cli、react、eslint-scope、rc 和 event-stream。需要注意的是，该包级隔离规则用于 grouped split；表 9 中的困难样本增强实验仍采用常规 10 折分层交叉验证，用于观察加入 hard malicious samples 后的整体性能变化。
+为评估包名与版本族隔离后的泛化能力，本文进一步构建 package-name/version grouped split。具体做法是先剥离已知对抗变换后缀，再去掉尾部 semver 版本号，并以归一化后的包名作为分组键。同一组中的良性、原始恶意或对抗恶意变体不会同时出现在训练折与测试折中。该设置使用 sklearn 的 `StratifiedGroupKFold` 实现，设置为 10 折、`shuffle=True`、随机种子 42；每折训练和测试后，本文检查训练集与测试集不存在 package group 重叠，并在所有 out-of-fold 测试预测上统一汇总指标。该设置覆盖 5238 个分组，其中 6 组存在跨标签共享的真实命名冲突，例如 conventional-changelog、cli、react、eslint-scope、rc 和 event-stream。需要注意的是，该包级隔离规则用于 grouped split；表 9 中的困难样本增强实验仍采用常规 10 折分层交叉验证，用于观察加入 hard malicious samples 后的整体性能变化。
 
 ### 4.2 RQ1：清洗后 MalnpmDB 数据集内部评估结果
 
@@ -496,6 +496,32 @@ Huang 等人提出 SpiderScan [14]，基于图的行为建模与匹配检测恶�
 本文工作的意义主要体现在两个方面。一方面，实验结果表明 package.json 语义、MalPacDetector 基础静态特征、API 行为计数、混淆模式与包级结构之间具有互补性；另一方面，实验结果表明语义保持的恶意样本变换能够作为评估检测器召回稳定性的有效补充，用于观察模型在若干代码表面形态扰动下是否仍能识别恶意变体。
 
 未来工作可从以下几个方向继续推进。第一，在真实 NPM 生态中部署 MalnpmDetective，持续评估其在新发布包、良性构建脚本、真实混淆代码和新型攻击活动中的检测效果。第二，扩展对抗样本生成策略，引入更复杂的数据流改写、跨文件载荷拆分与第三方依赖伪装，以更接近真实攻击者的规避方式。第三，将本文方法推广到 PyPI、RubyGems 等其他软件包生态，探索更具通用性的跨语言恶意包检测框架。
+
+## 缩写列表 List of Abbreviations
+
+API：应用程序编程接口（Application Programming Interface）；AST：抽象语法树（Abstract Syntax Tree）；CSV：逗号分隔值（Comma-Separated Values）；FN：漏报（False Negative）；FP：误报（False Positive）；FPR：误报率（False-Positive Rate）；JS：JavaScript；JSON：JavaScript Object Notation；LLM：大语言模型（Large Language Model）；NPM：Node Package Manager；RF：随机森林（Random Forest）；RQ：研究问题（Research Question）；TD：TopDownload-Benign；TS：TypeScript。
+
+## 声明 Declarations
+
+### 致谢 Acknowledgements
+
+不适用。
+
+### 作者贡献 Author Contributions
+
+为保持双盲评审，作者贡献信息在单独的 title page 中提供。所有作者均已阅读并批准最终稿件。
+
+### 资金支持 Funding
+
+不适用。
+
+### 数据与材料可用性 Availability of Data and Materials
+
+MalnpmDetective 的源代码，包括 package.json 元数据分析器、静态特征提取器、分类脚本、对抗样本生成器和部署流水线，将在论文接收后公开。本文产生的派生实验材料，包括包名/版本列表、提取后的特征文件、元数据分析 JSON 文件、对抗样本生成脚本和实验结果文件，也将在再分发许可允许的范围内于论文接收后公开。本文使用的主要基准数据集为 MalnpmDB，外部 Maltracker 恶意包集合来自 Maltracker 的公开 artifact。对于第三方 NPM 包，出于许可、安全和注册库政策考虑，本文不重新分发原始 package tarball。无法直接公开的数据或 artifact 可由通讯作者在合理请求下提供。
+
+### 利益冲突 Competing Interests
+
+作者声明不存在利益冲突。
 
 ## 附录 A 特征 schema 细节
 

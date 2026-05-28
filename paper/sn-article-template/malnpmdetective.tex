@@ -25,8 +25,8 @@
 
 \title[MalnpmDetective]{MalnpmDetective: Multi-Source Evidence Fusion for Malicious NPM Package Detection}
 
-\author*[1]{\fnm{Anonymous} \sur{Author}}\email{anonymous@example.com}
-\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\city{City}, \country{Country}}}
+\author*[1]{\fnm{Anonymous} \sur{Author}}
+\affil*[1]{\orgname{Anonymous Institution}}
 
 \abstract{The NPM registry is a major distribution channel for JavaScript dependencies, but it is also frequently abused for malicious packages, dependency confusion, and payload hiding. Existing detectors often rely on hand-written rules, sensitive API matching, or a single source-code view, making it difficult to combine \pkgjson{} metadata, source-code behavior, obfuscation patterns, and package-level structure. This paper presents \tool{}, a multi-source evidence fusion framework for malicious NPM package detection. \tool{} uses an LLM only for structured \pkgjson{} metadata risk analysis, converts package-level audit findings into deterministic static features, and classifies packages with supervised tabular models over a 142-dimensional feature vector. In a cleaned MalnpmDB dataset-internal setting, \tool{} achieves an F1-score of 0.986--0.989, and Random Forest, TabPFN, and XGBoost obtain similar results, indicating that the main gain comes from the fused feature representation rather than a single classifier. External-query evaluation further shows high recall on Maltracker malicious packages and a 1.8\% false-positive rate on TopDownload-Benign, while adversarial-query experiments suggest recall stability under several semantics-preserving JavaScript/TypeScript transformations. These results support package-level multi-source static evidence fusion as an effective direction for malicious NPM package detection, while temporal splits, real deployment, and benign transformed package sets remain important future evaluation settings.}
 
@@ -62,7 +62,7 @@ An NPM package typically contains \pkgjson{}, JavaScript or TypeScript source fi
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/npm_package_structure_features.drawio.pdf}
+  \includegraphics[width=.7\linewidth]{../figure/npm_package_structure_features.drawio.pdf}
   \caption{Typical NPM package structure and package-level feature sources.}
   \label{fig:npm-package-structure}
 \end{figure}
@@ -77,7 +77,7 @@ Figure~\ref{fig:package-json-risk} illustrates the \pkgjson{} of the malicious p
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/code_figures/fig2_package_json_metadata_risk.drawio.pdf}
+  \includegraphics[width=.7\linewidth]{../figure/code_figures/fig2_package_json_metadata_risk.drawio.pdf}
   \caption{\pkgjson{} metadata risk in \texttt{xdefi-distribution-rewards}.}
   \label{fig:package-json-risk}
 \end{figure}
@@ -92,7 +92,7 @@ Figure~\ref{fig:source-behavior} shows the core entry-file behavior of \texttt{x
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/code_figures/fig3_source_behavior_features.drawio.pdf}
+  \includegraphics[width=.8\linewidth]{../figure/code_figures/fig3_source_behavior_features.drawio.pdf}
   \caption{Source-code behavior in \texttt{xdefi-distribution-rewards}.}
   \label{fig:source-behavior}
 \end{figure}
@@ -107,7 +107,7 @@ Figure~\ref{fig:obfuscation-pattern} shows an obfuscated snippet from \texttt{ca
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/code_figures/fig4_obfuscation_patterns.drawio.pdf}
+  \includegraphics[width=.8\linewidth]{../figure/code_figures/fig4_obfuscation_patterns.drawio.pdf}
   \caption{An obfuscation pattern in \texttt{ca-bucky-client}.}
   \label{fig:obfuscation-pattern}
 \end{figure}
@@ -149,7 +149,7 @@ To avoid cross-sample context effects, each package is analyzed independently. E
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/code_figures/fig6_package_json_prompt.drawio.pdf}
+  \includegraphics[width=.6\linewidth]{../figure/code_figures/fig6_package_json_prompt.drawio.pdf}
   \caption{Core prompt structure for \pkgjson{} metadata risk analysis.}
   \label{fig:prompt}
 \end{figure}
@@ -211,7 +211,7 @@ Feature group & Feature summary & Type & Size & Ablation setting\\
 
 Based on these groups, we further explain the major feature types. First, static behavior features consist of MalPacDetector basic static flags and fine-grained API behavior counts. The basic flags cover common risk signals such as IPs, domains, Base64 strings, Buffer, eval, process, file-system access, network communication, environment variables, sensitive strings, cryptographic/encoding operations, and OS access. Package-level audit shows that some malicious samples do not rely on explicit install commands or a single high-confidence sensitive API. Instead, they combine ordinary APIs to collect environment information, encode data, contact external endpoints, write files, or dynamically load payloads. Therefore, we count 21 categories of high-risk APIs and string shapes, including \texttt{child\_process}, \texttt{fs}, network communication, Buffer/Base64, crypto, eval-like calls, dynamic import, non-literal require, and URL/IP strings.
 
-Second, \pkgjson{} semantic features come from the LLM-based \pkgjson{} metadata risk analyzer in Section~\ref{subsec:package-json-analyzer}. They correspond to the \texttt{script\_analysis} group in the feature table and include \feature{hasInstallScript}, \feature{hasSuspiciousPackageJson}, \feature{packageJSONRiskScore}, and \feature{potentialTyposquattingPacName}. This group does not replace the final classifier; it compresses install triggers, entry fields, dependency declarations, naming impersonation, and abnormal versions into fixed-dimensional structured signals that are fused with source-side static features. In the implementation, the analyzer's raw field \texttt{malicious} is written into feature tables as \texttt{hasMaliciousScript}; this paper uses the normalized name \feature{hasSuspiciousPackageJson} to avoid suggesting that the judgment is limited to malicious scripts in the \texttt{scripts} field.
+Second, \pkgjson{} semantic features come from the LLM-based \pkgjson{} metadata risk analyzer in Section~\ref{subsec:package-json-analyzer}. They correspond to the \texttt{script\_analysis} group in the feature table and include \feature{hasInstallScript}, \feature{hasSuspiciousPackageJson}, \feature{packageJSONRiskScore}, and \feature{potentialTyposquattingPacName}. This group does not replace the final classifier; it compresses install triggers, entry fields, dependency declarations, naming impersonation, and abnormal versions into fixed-dimensional structured signals that are fused with source-side static features. The implementation writes the metadata suspiciousness field as \feature{hasSuspiciousPackageJson} to avoid suggesting that the judgment is limited to malicious scripts in the \texttt{scripts} field.
 
 Third, malicious obfuscation-pattern features focus on recurring package-level patterns that are closer to hidden-payload recovery or dynamic execution chains. Generic obfuscation detectors may also match benign minified, bundled, or commercially protected code. Therefore, we do not use ``whether obfuscated'' as a standalone maliciousness signal. Instead, we identify 11 patterns, including string-array obfuscation, Packer-style shells, array joins, comment-character extraction, Base64 tampering, dynamic method access, Base64 decode-then-execute, hexadecimal module recovery, hexadecimal execution, Buffer-based hexadecimal decoding, and javascript-obfuscator-style shells. These features do not require complete deobfuscation; they capture stable appearances of hidden payload recovery, dynamic module-name recovery, decode-then-execute chains, and obfuscator shells.
 
@@ -308,7 +308,7 @@ MalnpmDB + hard samples & 3243 & 3479 & RQ4 hard-sample augmentation\\
 \end{tabularx}
 \end{table*}
 
-For package-name/version grouped split, we remove known adversarial-transformation suffixes, strip trailing semantic versions, and use the normalized package name as the group key. The same original package and its adversarial variants do not appear in both training and test folds. This grouping yields 5238 groups; six groups contain real cross-label name conflicts, including \texttt{conventional-changelog}, \texttt{cli}, \texttt{react}, \texttt{eslint-scope}, \texttt{rc}, and \texttt{event-stream}. The grouped split is used for the grouped evaluation in RQ4, while the hard-sample augmentation table uses standard stratified 10-fold cross-validation to observe the overall performance after adding hard malicious variants.
+For package-name/version grouped split, we remove known adversarial-transformation suffixes, strip trailing semantic versions, and use the normalized package name as the group key. The same original package and its adversarial variants do not appear in both training and test folds. We implement this setting using \texttt{StratifiedGroupKFold} with 10 folds, \texttt{shuffle=True}, and random seed 42. After each split, we verify that no package group appears in both the training and test partitions, and we aggregate the reported metrics over all out-of-fold test predictions. This grouping yields 5238 groups; six groups contain real cross-label name conflicts, including \texttt{conventional-changelog}, \texttt{cli}, \texttt{react}, \texttt{eslint-scope}, \texttt{rc}, and \texttt{event-stream}. The grouped split is used for the grouped evaluation in RQ4, while the hard-sample augmentation table uses standard stratified 10-fold cross-validation to observe the overall performance after adding hard malicious variants.
 
 \subsection{RQ1: Dataset-Internal Evaluation on Cleaned MalnpmDB}\label{subsec:rq1}
 
@@ -339,21 +339,21 @@ Figure~\ref{fig:package-json-output} shows the structured output of the metadata
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{../figure/code_figures/fig8_package_json_analysis_output.drawio.pdf}
+  \includegraphics[width=.8\linewidth]{../figure/code_figures/fig8_package_json_analysis_output.drawio.pdf}
   \caption{Structured \pkgjson{} semantic analysis output for \texttt{xdefi-distribution-rewards}.}
   \label{fig:package-json-output}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=.85\linewidth]{../figure/package_json_boolean_positive_rates.pdf}
+  \includegraphics[width=.6\linewidth]{../figure/package_json_boolean_positive_rates.pdf}
   \caption{Positive rates of Boolean \pkgjson{} semantic features on benign and malicious packages.}
   \label{fig:package-json-boolean}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=.85\linewidth]{../figure/package_json_risk_score_distribution.pdf}
+  \includegraphics[width=.6\linewidth]{../figure/package_json_risk_score_distribution.pdf}
   \caption{Distribution of \feature{packageJSONRiskScore} on benign and malicious packages.}
   \label{fig:package-json-score}
 \end{figure}
@@ -568,6 +568,32 @@ Compared with MalPacDetector, \tool{} moves the LLM boundary from malicious sour
 This paper presented \tool{}, a multi-source evidence fusion framework for malicious NPM package detection. It combines LLM-based \pkgjson{} semantic analysis, deterministic AST/API behavior counts, malicious obfuscation patterns, package-structure features, feature-vector classification, and adversarial-sample evaluation. The experiments show that \tool{} maintains strong dataset-internal performance on cleaned MalnpmDB, stable performance under hard-sample augmentation and grouped split, high recall on an external Maltracker malicious query set, and a low false-positive rate on TopDownload-Benign. External ablation further shows that the full model is not solely driven by \pkgjson{} semantic features.
 
 The results indicate that \pkgjson{} semantics, MalPacDetector static features, API behavior counts, obfuscation patterns, and package-structure features provide complementary evidence. Semantics-preserving malicious variants also provide a useful supplement for evaluating recall stability under code-surface perturbations. Future work will evaluate \tool{} under real NPM deployment and temporal splits, build benign transformed sets with minified, bundled, transpiled, and protected packages, extend adversarial generation to more complex data-flow rewrites and cross-file payload splitting, and explore transfer to other package ecosystems such as PyPI and RubyGems.
+
+\section*{List of abbreviations}
+
+API: Application Programming Interface; AST: Abstract Syntax Tree; CSV: Comma-Separated Values; FN: False Negative; FP: False Positive; FPR: False-Positive Rate; JS: JavaScript; JSON: JavaScript Object Notation; LLM: Large Language Model; NPM: Node Package Manager; RF: Random Forest; RQ: Research Question; TD: TopDownload-Benign; TS: TypeScript.
+
+\section*{Declarations}
+
+\subsection*{Acknowledgements}
+
+Not applicable.
+
+\subsection*{Author contributions}
+
+Author contributions are provided in the separate title page to preserve double-blind review. All authors read and approved the final manuscript.
+
+\subsection*{Funding}
+
+Not applicable.
+
+\subsection*{Availability of data and materials}
+
+The source code of \tool{}, including the \pkgjson{} metadata analyzer, static feature extractor, classifier scripts, adversarial-sample generator, and deployment pipeline, will be made publicly available upon acceptance. The derived experimental artifacts, including package-name/version lists, extracted feature files, metadata-analysis JSON files, adversarial-generation scripts, and experiment result files, will also be released upon acceptance where redistribution is permitted. The primary benchmark dataset used in this study is MalnpmDB, and the external Maltracker malicious package set is obtained from the public Maltracker artifact. For third-party NPM packages, we do not redistribute original package tarballs because of licensing, security, and registry-policy considerations. Data or artifacts that cannot be redistributed will be available from the corresponding author upon reasonable request.
+
+\subsection*{Competing interests}
+
+The authors declare that they have no competing interests.
 
 \appendix
 
