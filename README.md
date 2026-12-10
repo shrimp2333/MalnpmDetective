@@ -4,7 +4,7 @@ MalnpmDetective is a research-oriented pipeline for malicious NPM package detect
 
 ## What The Project Contains
 
-The repository is organized around four main modules:
+The repository is organized around five main modules:
 
 1. `src/generate_adversarial_sample/`
    Generates transformed package variants for robustness and adversarial evaluation.
@@ -28,14 +28,18 @@ MalnpmDetective/
 ├── AGENTS.md
 ├── README.md
 ├── .env.example
+├── .gitignore
 └── src/
     ├── cli.py
     ├── configure.py
+    ├── README.md
     ├── conf/
     │   └── settings.json
     ├── scriptAnalysis/
+    │   └── lpeg/
     ├── featureExtract/
     ├── generate_adversarial_sample/
+    │   └── js/
     ├── classify/
     └── secg/
 ```
@@ -49,6 +53,7 @@ The intended workflow is:
 3. Run LLM-based `package.json` analysis for a dataset or a single package.
 4. Extract structural and AST-derived features from package directories.
 5. Train or evaluate the TabPFN classifier on the resulting feature CSV files.
+6. Optionally build package-level call graphs and run evidence arbitration on the verdicts (`src/secg/`).
 
 In practice, the modules are loosely coupled, so you can run them independently if you already have intermediate artifacts.
 
@@ -63,7 +68,7 @@ Current path fields:
 - `path.feature-positions`: feature position JSON output root
 - `path.scriptAnalysis`: LLM script analysis output root
 
-Relative paths in `settings.json` are resolved against the repository root by `src/cli.py`.
+Relative paths in `settings.json` are resolved against the repository root by `src/cli.py`. The committed default points at `../dataset/malnpmdb`, i.e. a dataset directory next to this repository. Datasets are not distributed with the code, so point `path.datasets` at your own copy before running the pipeline.
 
 ## Installation
 
@@ -76,7 +81,11 @@ pip install -r src/classify/requirements.txt
 pip install -r src/generate_adversarial_sample/requirements.txt
 ```
 
-The script-analysis module also depends on Python packages such as `requests`.
+The script-analysis module additionally needs `requests` (it is not part of the classifier requirements file):
+
+```bash
+pip install requests
+```
 
 ### Node.js
 
@@ -95,6 +104,8 @@ cd src/generate_adversarial_sample/js
 npm install
 ```
 
+The call-graph builders in `src/secg/` and `src/scriptAnalysis/lpeg/` do not have their own `package.json`: they resolve `@babel/parser` and `@babel/traverse` from `src/featureExtract/node_modules`, so install the extractor dependencies first (as above). `src/secg/cli.py` sets `NODE_PATH` accordingly.
+
 ## Environment Variables
 
 Credentials are never stored in the repository. Copy `.env.example` to `.env`, fill in your key, then load it:
@@ -108,11 +119,13 @@ set -a; source .env; set +a
 |---|---|---|
 | `DEEPSEEK_API_KEY` | yes, for `script-analysis` | LLM credential; the detector fails fast when it is missing |
 | `DEEPSEEK_API_URL` | no | OpenAI-compatible endpoint, defaults to the official DeepSeek API |
-| `LLM_MODEL` | no | Model name used by the batch scripts; defaults to `DEFAULT_LLM_MODEL` in `src/cli.py` |
-| `MALNPMDB_ROOT` | no | Dataset root; defaults to the parent directory of this repository |
+| `LLM_MODEL` | no | Model name used by the `src/scriptAnalysis/*.sh` drivers; `cli.py` defaults to `DEFAULT_LLM_MODEL` |
+| `MALNPMDB_ROOT` | no | Dataset root used by the graph-building and arbitration scripts; defaults to the parent directory of this repository |
 | `MALNPMDB_MALICIOUS_DIR` | per script | Decompressed malicious package directory for the `src/scriptAnalysis/*.sh` drivers |
 | `MALTRACKER_SENSITIVE_FUNC_CSV` | for `src/secg/build_rule_db.py` | Path to MalTracker `sensitiveFunc.csv` |
 | `PYTHON` | no | Interpreter used by shell drivers; defaults to `python3` |
+
+`settings.json` is still the single source of truth for the `cli.py` pipeline; `MALNPMDB_ROOT` only affects the standalone experiment scripts under `src/classify/`.
 
 ## Data Expectations
 
@@ -123,7 +136,7 @@ The extractor supports two dataset layouts.
 The default `extract` flow expects dataset directories containing `.tar.gz` or `.tgz` files:
 
 ```text
-datasets/
+<path.datasets>/        (default: ../dataset/malnpmdb)
 └── unzip_malicious/
     ├── pkg-a.tgz
     ├── pkg-b.tar.gz
@@ -140,7 +153,7 @@ When using `--skip-decompress`, each dataset directory should contain package fo
 Example:
 
 ```text
-datasets/
+<path.datasets>/        (default: ../dataset/malnpmdb)
 └── unzip_malicious/
     ├── package-a/
     │   └── package/
@@ -152,7 +165,7 @@ datasets/
 
 ## Common Commands
 
-Run commands from `src/` unless you provide full paths.
+The `cli.py` examples below assume the current directory is `src/`. Commands that spell out `src/secg/cli.py` or `src/deploy_npm_scan.py` are meant to be run from the repository root.
 
 ### 1. Extract features
 
@@ -224,7 +237,37 @@ python cli.py classify \
   --unknown-dataset adv_unzip_malicious
 ```
 
-By default, classification outputs are written into `src/classify/results/`.
+By default, classification outputs are written into `src/classify/results/` (gitignored). Use `--results-dir` to redirect, `--device cpu` when no GPU is available, and `--n-splits` to change the fold count.
+
+### 5. Build call graphs and arbitrate verdicts
+
+```bash
+# single package
+python src/secg/cli.py build --package /path/to/unzipped-pkg --output /tmp/pkg.secg.json
+
+# a directory of packages
+python src/secg/cli.py build --input /path/to/unzipped_root --outdir /path/to/graphs
+
+# graph features (440 + 38 dims) and sensitive evidence
+python src/secg/cli.py features --graphs /path/to/graphs --output /tmp/feats.jsonl
+
+# evidence arbitration over per-package predictions
+python src/secg/cli.py arbitrate --predictions /tmp/preds.jsonl \
+  --features /tmp/feats.jsonl --output /tmp/arb.jsonl
+```
+
+See [src/secg/README.md](src/secg/README.md) for the graph schema, rule categories, and the confirm / abstain routing semantics.
+
+### 6. End-to-end deployment scan
+
+[src/deploy_npm_scan.py](src/deploy_npm_scan.py) chains download, LLM analysis, feature extraction, and prediction for named packages or a streaming view of the npm registry:
+
+```bash
+python src/deploy_npm_scan.py --packages lodash @scope/pkg@1.0.0 --work-dir /tmp/scan
+python src/deploy_npm_scan.py --watch --watch-seconds 3600 --work-dir /tmp/scan
+```
+
+It needs `DEEPSEEK_API_KEY` for the LLM stage and a labeled feature set for training (`--benign-features` / `--malicious-features`, defaulting to `data/features/unzip_benign` and `data/features/unzip_malicious`). Pass `--rf-model` to predict with a saved RF model, otherwise it fits TabPFN on the fly. Use the `--skip-*` flags to resume from an intermediate stage.
 
 ## Module Notes
 
@@ -246,11 +289,19 @@ The classifier expects per-package CSV feature files and supports both evaluatio
 
 ### Package-level call graph and evidence arbitration
 
-`src/secg/` builds `package.json`-rooted call graphs with `secg_builder.js`, marks sensitive API usage with the rule base in `src/secg/rules.json`, and derives structural features through `structural_features.py`. `arbitration.py` turns a verdict plus its graph evidence into anchored / unanchored outcomes, which is how the pipeline separates "is this package malicious" from "can we point at the offending code".
+`src/secg/` builds `package.json`-rooted call graphs with `secg_builder.js`, marks sensitive API usage with the rule base in `src/secg/rules.json`, and derives structural features through `structural_features.py`. `arbitration.py` turns a verdict plus its graph evidence into a three-way explanation (confirm / abstain / benign), which is how the pipeline separates "is this package malicious" from "can we point at the offending code".
 
 ```bash
-python src/secg/cli.py --help
-node src/secg/secg_builder.js --help
+python src/secg/cli.py build --help
+python src/secg/cli.py features --help
+python src/secg/cli.py arbitrate --help
+```
+
+Calling the builder directly requires the extractor's node modules on `NODE_PATH`:
+
+```bash
+NODE_PATH=src/featureExtract/node_modules node src/secg/secg_builder.js \
+  --package /path/to/unzipped-pkg --output /tmp/pkg.secg.json
 ```
 
 Rebuilding `rules.json` requires MalTracker's `sensitiveFunc.csv`:
@@ -261,7 +312,10 @@ MALTRACKER_SENSITIVE_FUNC_CSV=/path/to/sensitiveFunc.csv python src/secg/build_r
 
 ## Existing Documentation
 
+- [AGENTS.md](AGENTS.md): module map, data-format contracts, and conventions for contributors
 - [src/README.md](src/README.md): older extractor-focused notes
 - [src/classify/README.md](src/classify/README.md): classifier-specific notes
+- [src/classify/EXPERIMENTS.md](src/classify/EXPERIMENTS.md): ablation and grouped-split experiments for RQ1–RQ3; the newer `experiments_gnn_*`, `experiments_lpeg_*`, and `rq5_*` scripts describe their setup in the module docstring
+- [src/secg/README.md](src/secg/README.md): graph schema, 412-rule base, and arbitration semantics
 
 Those files are still useful for module-local detail, but this README is the primary project-level entry point.

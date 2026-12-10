@@ -18,7 +18,8 @@ The codebase is research-oriented and mixes Python orchestration with a Node.js/
 - `src/featureExtract/`: Node.js and TypeScript AST feature extraction engine.
 - `src/generate_adversarial_sample/`: adversarial JavaScript transformation pipeline.
 - `src/classify/`: TabPFN training, cross-validation, prediction, and result export.
-- `paper/`: manuscript and paper assets, not required for the runtime pipeline.
+- `src/secg/`: package-level call graph construction, sensitive-call marking, graph features, and evidence arbitration.
+- `paper/`: manuscript and paper assets, not required for the runtime pipeline. This directory is intentionally **not tracked** by git (`/paper/` in `.gitignore`); the same applies to `data/`, `results/`, `src/classify/results/`, and build outputs. Only runnable code is versioned.
 
 ## Paper Directory
 
