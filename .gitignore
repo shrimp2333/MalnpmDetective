@@ -55,6 +55,21 @@ tmp/
 temp/
 *.tmp
 
+# Repository scope: runnable code only (manuscripts and reference PDFs stay local)
+/paper/
+
+# Generated experiment artifacts (reproducible from data/, not part of the code)
+/results/
+/src/classify/results/
+/src/classify/old_results/
+/src/secg/test_cases/real_graphs/
+src/featureExtract/out/
+src/featureExtract/dist/
+*.joblib
+*.jsonl
+*.jsonl.merged
+*.pdcg.json
+
 # LaTeX / paper build artifacts (keep sources; ignore compiler output)
 *.aux
 *.bbl

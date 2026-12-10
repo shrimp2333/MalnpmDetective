@@ -14,8 +14,12 @@ The repository is organized around four main modules:
    Extracts static features from package contents with a Node.js and TypeScript AST pipeline, and can incorporate script-analysis outputs.
 4. `src/classify/`
    Trains and evaluates a TabPFN classifier on extracted CSV features, and supports unknown-set prediction.
+5. `src/secg/`
+   Builds package-level call graphs (SECG/PDCG), marks sensitive calls, computes graph statistics, and arbitrates evidence for each malicious verdict.
 
-Python orchestration for these modules lives in [src/cli.py](/E:/Desktop/MalnpmDetective/src/cli.py) and shared paths live in [src/conf/settings.json](/E:/Desktop/MalnpmDetective/src/conf/settings.json).
+Python orchestration for these modules lives in [src/cli.py](src/cli.py) and shared paths live in [src/conf/settings.json](src/conf/settings.json).
+
+The repository tracks runnable code only: datasets (`data/`), experiment outputs (`results/`, `src/classify/results/`), build products (`dist/`, `out/`, `node_modules/`), and manuscript sources (`paper/`) are kept local and excluded via `.gitignore`.
 
 ## Repository Layout
 
@@ -23,7 +27,7 @@ Python orchestration for these modules lives in [src/cli.py](/E:/Desktop/MalnpmD
 MalnpmDetective/
 ├── AGENTS.md
 ├── README.md
-├── paper/
+├── .env.example
 └── src/
     ├── cli.py
     ├── configure.py
@@ -32,7 +36,8 @@ MalnpmDetective/
     ├── scriptAnalysis/
     ├── featureExtract/
     ├── generate_adversarial_sample/
-    └── classify/
+    ├── classify/
+    └── secg/
 ```
 
 ## End-To-End Pipeline
@@ -49,7 +54,7 @@ In practice, the modules are loosely coupled, so you can run them independently 
 
 ## Configuration
 
-Edit [src/conf/settings.json](/E:/Desktop/MalnpmDetective/src/conf/settings.json) or run [src/configure.py](/E:/Desktop/MalnpmDetective/src/configure.py).
+Edit [src/conf/settings.json](src/conf/settings.json) or run [src/configure.py](src/configure.py).
 
 Current path fields:
 
@@ -89,6 +94,25 @@ Install dependencies for adversarial JavaScript transforms:
 cd src/generate_adversarial_sample/js
 npm install
 ```
+
+## Environment Variables
+
+Credentials are never stored in the repository. Copy `.env.example` to `.env`, fill in your key, then load it:
+
+```bash
+cp .env.example .env
+set -a; source .env; set +a
+```
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `DEEPSEEK_API_KEY` | yes, for `script-analysis` | LLM credential; the detector fails fast when it is missing |
+| `DEEPSEEK_API_URL` | no | OpenAI-compatible endpoint, defaults to the official DeepSeek API |
+| `LLM_MODEL` | no | Model name used by the batch scripts; defaults to `DEFAULT_LLM_MODEL` in `src/cli.py` |
+| `MALNPMDB_ROOT` | no | Dataset root; defaults to the parent directory of this repository |
+| `MALNPMDB_MALICIOUS_DIR` | per script | Decompressed malicious package directory for the `src/scriptAnalysis/*.sh` drivers |
+| `MALTRACKER_SENSITIVE_FUNC_CSV` | for `src/secg/build_rule_db.py` | Path to MalTracker `sensitiveFunc.csv` |
+| `PYTHON` | no | Interpreter used by shell drivers; defaults to `python3` |
 
 ## Data Expectations
 
@@ -220,9 +244,24 @@ The feature extractor is the main structural analysis stage. It processes packag
 
 The classifier expects per-package CSV feature files and supports both evaluation and unknown-set inference. It also writes misclassified sample inventories for downstream error analysis.
 
+### Package-level call graph and evidence arbitration
+
+`src/secg/` builds `package.json`-rooted call graphs with `secg_builder.js`, marks sensitive API usage with the rule base in `src/secg/rules.json`, and derives structural features through `structural_features.py`. `arbitration.py` turns a verdict plus its graph evidence into anchored / unanchored outcomes, which is how the pipeline separates "is this package malicious" from "can we point at the offending code".
+
+```bash
+python src/secg/cli.py --help
+node src/secg/secg_builder.js --help
+```
+
+Rebuilding `rules.json` requires MalTracker's `sensitiveFunc.csv`:
+
+```bash
+MALTRACKER_SENSITIVE_FUNC_CSV=/path/to/sensitiveFunc.csv python src/secg/build_rule_db.py
+```
+
 ## Existing Documentation
 
-- [src/README.md](/E:/Desktop/MalnpmDetective/src/README.md): older extractor-focused notes
-- [src/classify/README.md](/E:/Desktop/MalnpmDetective/src/classify/README.md): classifier-specific notes
+- [src/README.md](src/README.md): older extractor-focused notes
+- [src/classify/README.md](src/classify/README.md): classifier-specific notes
 
 Those files are still useful for module-local detail, but this README is the primary project-level entry point.

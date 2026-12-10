@@ -1,0 +1,2890 @@
+{
+ "n_call_rules": 408,
+ "n_arg_rules": 4,
+ "rules": [
+  {
+   "id": "CALL_https_Agent",
+   "node_type": "CALL",
+   "regex": "^https\\.Agent$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_https_Server",
+   "node_type": "CALL",
+   "regex": "^https\\.Server$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_https_createServer",
+   "node_type": "CALL",
+   "regex": "^https\\.createServer$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_https_get",
+   "node_type": "CALL",
+   "regex": "^https\\.get$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_https_request",
+   "node_type": "CALL",
+   "regex": "^https\\.request$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http__connectionListener",
+   "node_type": "CALL",
+   "regex": "^http\\._connectionListener$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_Agent",
+   "node_type": "CALL",
+   "regex": "^http\\.Agent$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_ClientRequest",
+   "node_type": "CALL",
+   "regex": "^http\\.ClientRequest$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_IncomingMessage",
+   "node_type": "CALL",
+   "regex": "^http\\.IncomingMessage$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_OutgoingMessage",
+   "node_type": "CALL",
+   "regex": "^http\\.OutgoingMessage$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_Server",
+   "node_type": "CALL",
+   "regex": "^http\\.Server$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_ServerResponse",
+   "node_type": "CALL",
+   "regex": "^http\\.ServerResponse$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_createServer",
+   "node_type": "CALL",
+   "regex": "^http\\.createServer$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_validateHeaderName",
+   "node_type": "CALL",
+   "regex": "^http\\.validateHeaderName$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_validateHeaderValue",
+   "node_type": "CALL",
+   "regex": "^http\\.validateHeaderValue$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_get",
+   "node_type": "CALL",
+   "regex": "^http\\.get$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_request",
+   "node_type": "CALL",
+   "regex": "^http\\.request$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_http_setMaxIdleHTTPParsers",
+   "node_type": "CALL",
+   "regex": "^http\\.setMaxIdleHTTPParsers$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net__createServerHandle",
+   "node_type": "CALL",
+   "regex": "^net\\._createServerHandle$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net__normalizeArgs",
+   "node_type": "CALL",
+   "regex": "^net\\._normalizeArgs$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net__setSimultaneousAccepts",
+   "node_type": "CALL",
+   "regex": "^net\\._setSimultaneousAccepts$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_BlockList",
+   "node_type": "CALL",
+   "regex": "^net\\.BlockList$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_SocketAddress",
+   "node_type": "CALL",
+   "regex": "^net\\.SocketAddress$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_connect",
+   "node_type": "CALL",
+   "regex": "^net\\.connect$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_createConnection",
+   "node_type": "CALL",
+   "regex": "^net\\.createConnection$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_createServer",
+   "node_type": "CALL",
+   "regex": "^net\\.createServer$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_isIP",
+   "node_type": "CALL",
+   "regex": "^net\\.isIP$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_isIPv4",
+   "node_type": "CALL",
+   "regex": "^net\\.isIPv4$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_isIPv6",
+   "node_type": "CALL",
+   "regex": "^net\\.isIPv6$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_Server",
+   "node_type": "CALL",
+   "regex": "^net\\.Server$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_Socket",
+   "node_type": "CALL",
+   "regex": "^net\\.Socket$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_Stream",
+   "node_type": "CALL",
+   "regex": "^net\\.Stream$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_getDefaultAutoSelectFamily",
+   "node_type": "CALL",
+   "regex": "^net\\.getDefaultAutoSelectFamily$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_setDefaultAutoSelectFamily",
+   "node_type": "CALL",
+   "regex": "^net\\.setDefaultAutoSelectFamily$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_getDefaultAutoSelectFamilyAttemptTimeout",
+   "node_type": "CALL",
+   "regex": "^net\\.getDefaultAutoSelectFamilyAttemptTimeout$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_net_setDefaultAutoSelectFamilyAttemptTimeout",
+   "node_type": "CALL",
+   "regex": "^net\\.setDefaultAutoSelectFamilyAttemptTimeout$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_getCiphers",
+   "node_type": "CALL",
+   "regex": "^tls\\.getCiphers$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_convertALPNProtocols",
+   "node_type": "CALL",
+   "regex": "^tls\\.convertALPNProtocols$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_checkServerIdentity",
+   "node_type": "CALL",
+   "regex": "^tls\\.checkServerIdentity$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_createSecureContext",
+   "node_type": "CALL",
+   "regex": "^tls\\.createSecureContext$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_SecureContext",
+   "node_type": "CALL",
+   "regex": "^tls\\.SecureContext$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_TLSSocket",
+   "node_type": "CALL",
+   "regex": "^tls\\.TLSSocket$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_Server",
+   "node_type": "CALL",
+   "regex": "^tls\\.Server$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_createServer",
+   "node_type": "CALL",
+   "regex": "^tls\\.createServer$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_connect",
+   "node_type": "CALL",
+   "regex": "^tls\\.connect$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_tls_createSecurePair",
+   "node_type": "CALL",
+   "regex": "^tls\\.createSecurePair$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_Url",
+   "node_type": "CALL",
+   "regex": "^url\\.Url$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_parse",
+   "node_type": "CALL",
+   "regex": "^url\\.parse$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_resolve",
+   "node_type": "CALL",
+   "regex": "^url\\.resolve$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_resolveObject",
+   "node_type": "CALL",
+   "regex": "^url\\.resolveObject$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_format",
+   "node_type": "CALL",
+   "regex": "^url\\.format$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_URL",
+   "node_type": "CALL",
+   "regex": "^url\\.URL$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_URLSearchParams",
+   "node_type": "CALL",
+   "regex": "^url\\.URLSearchParams$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_domainToASCII",
+   "node_type": "CALL",
+   "regex": "^url\\.domainToASCII$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_domainToUnicode",
+   "node_type": "CALL",
+   "regex": "^url\\.domainToUnicode$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_pathToFileURL",
+   "node_type": "CALL",
+   "regex": "^url\\.pathToFileURL$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_fileURLToPath",
+   "node_type": "CALL",
+   "regex": "^url\\.fileURLToPath$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_url_urlToHttpOptions",
+   "node_type": "CALL",
+   "regex": "^url\\.urlToHttpOptions$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_isDestroyed",
+   "node_type": "CALL",
+   "regex": "^stream\\.isDestroyed$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_isDisturbed",
+   "node_type": "CALL",
+   "regex": "^stream\\.isDisturbed$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_isErrored",
+   "node_type": "CALL",
+   "regex": "^stream\\.isErrored$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_isReadable",
+   "node_type": "CALL",
+   "regex": "^stream\\.isReadable$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_isWritable",
+   "node_type": "CALL",
+   "regex": "^stream\\.isWritable$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_Readable",
+   "node_type": "CALL",
+   "regex": "^stream\\.Readable$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_Writable",
+   "node_type": "CALL",
+   "regex": "^stream\\.Writable$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_Duplex",
+   "node_type": "CALL",
+   "regex": "^stream\\.Duplex$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_Transform",
+   "node_type": "CALL",
+   "regex": "^stream\\.Transform$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_PassThrough",
+   "node_type": "CALL",
+   "regex": "^stream\\.PassThrough$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_pipeline",
+   "node_type": "CALL",
+   "regex": "^stream\\.pipeline$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_addAbortSignal",
+   "node_type": "CALL",
+   "regex": "^stream\\.addAbortSignal$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_finished",
+   "node_type": "CALL",
+   "regex": "^stream\\.finished$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_destroy",
+   "node_type": "CALL",
+   "regex": "^stream\\.destroy$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_compose",
+   "node_type": "CALL",
+   "regex": "^stream\\.compose$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_setDefaultHighWaterMark",
+   "node_type": "CALL",
+   "regex": "^stream\\.setDefaultHighWaterMark$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_getDefaultHighWaterMark",
+   "node_type": "CALL",
+   "regex": "^stream\\.getDefaultHighWaterMark$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream_Stream",
+   "node_type": "CALL",
+   "regex": "^stream\\.Stream$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream__isUint8Array",
+   "node_type": "CALL",
+   "regex": "^stream\\._isUint8Array$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_stream__uint8ArrayToBuffer",
+   "node_type": "CALL",
+   "regex": "^stream\\._uint8ArrayToBuffer$",
+   "category": "SP",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_lookup",
+   "node_type": "CALL",
+   "regex": "^dns\\.lookup$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_lookupService",
+   "node_type": "CALL",
+   "regex": "^dns\\.lookupService$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_Resolver",
+   "node_type": "CALL",
+   "regex": "^dns\\.Resolver$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_getDefaultResultOrder",
+   "node_type": "CALL",
+   "regex": "^dns\\.getDefaultResultOrder$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_setDefaultResultOrder",
+   "node_type": "CALL",
+   "regex": "^dns\\.setDefaultResultOrder$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_setServers",
+   "node_type": "CALL",
+   "regex": "^dns\\.setServers$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_getServers",
+   "node_type": "CALL",
+   "regex": "^dns\\.getServers$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolve",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolve$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolve4",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolve4$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolve6",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolve6$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveAny",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveAny$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveCaa",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveCaa$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveCname",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveCname$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveMx",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveMx$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveNaptr",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveNaptr$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveNs",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveNs$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolvePtr",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolvePtr$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveSoa",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveSoa$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveSrv",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveSrv$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_resolveTxt",
+   "node_type": "CALL",
+   "regex": "^dns\\.resolveTxt$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_dns_reverse",
+   "node_type": "CALL",
+   "regex": "^dns\\.reverse$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_unescapeBuffer",
+   "node_type": "CALL",
+   "regex": "^querystring\\.unescapeBuffer$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_unescape",
+   "node_type": "CALL",
+   "regex": "^querystring\\.unescape$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_escape",
+   "node_type": "CALL",
+   "regex": "^querystring\\.escape$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_stringify",
+   "node_type": "CALL",
+   "regex": "^querystring\\.stringify$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_encode",
+   "node_type": "CALL",
+   "regex": "^querystring\\.encode$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_parse",
+   "node_type": "CALL",
+   "regex": "^querystring\\.parse$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_querystring_decode",
+   "node_type": "CALL",
+   "regex": "^querystring\\.decode$",
+   "category": "DT",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_Deflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.Deflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_Inflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.Inflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_Gzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.Gzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_Gunzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.Gunzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_DeflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.DeflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_InflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.InflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_Unzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.Unzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_BrotliCompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.BrotliCompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_BrotliDecompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.BrotliDecompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_deflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.deflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_deflateSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.deflateSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_gzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.gzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_gzipSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.gzipSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_deflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.deflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_deflateRawSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.deflateRawSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_unzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.unzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_unzipSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.unzipSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_inflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.inflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_inflateSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.inflateSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_gunzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.gunzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_gunzipSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.gunzipSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_inflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.inflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_inflateRawSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.inflateRawSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_brotliCompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.brotliCompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_brotliCompressSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.brotliCompressSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_brotliDecompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.brotliDecompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_brotliDecompressSync",
+   "node_type": "CALL",
+   "regex": "^zlib\\.brotliDecompressSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createDeflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createDeflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createInflate",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createInflate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createDeflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createDeflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createInflateRaw",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createInflateRaw$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createGzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createGzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createGunzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createGunzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createUnzip",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createUnzip$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createBrotliCompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createBrotliCompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_zlib_createBrotliDecompress",
+   "node_type": "CALL",
+   "regex": "^zlib\\.createBrotliDecompress$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_checkPrime",
+   "node_type": "CALL",
+   "regex": "^crypto\\.checkPrime$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_checkPrimeSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.checkPrimeSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createCipheriv",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createCipheriv$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createDecipheriv",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createDecipheriv$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createDiffieHellman",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createDiffieHellman$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createDiffieHellmanGroup",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createDiffieHellmanGroup$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createECDH",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createECDH$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createHash",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createHash$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createHmac",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createHmac$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createPrivateKey",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createPrivateKey$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createPublicKey",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createPublicKey$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createSecretKey",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createSecretKey$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createSign",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createSign$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createVerify",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createVerify$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_diffieHellman",
+   "node_type": "CALL",
+   "regex": "^crypto\\.diffieHellman$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generatePrime",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generatePrime$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generatePrimeSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generatePrimeSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getCiphers",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getCiphers$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getCipherInfo",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getCipherInfo$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getCurves",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getCurves$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getDiffieHellman",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getDiffieHellman$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getHashes",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getHashes$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_hkdf",
+   "node_type": "CALL",
+   "regex": "^crypto\\.hkdf$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_hkdfSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.hkdfSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_pbkdf2",
+   "node_type": "CALL",
+   "regex": "^crypto\\.pbkdf2$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_pbkdf2Sync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.pbkdf2Sync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generateKeyPair",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generateKeyPair$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generateKeyPairSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generateKeyPairSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generateKey",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generateKey$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_generateKeySync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.generateKeySync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_privateDecrypt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.privateDecrypt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_privateEncrypt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.privateEncrypt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_publicDecrypt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.publicDecrypt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_publicEncrypt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.publicEncrypt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_randomBytes",
+   "node_type": "CALL",
+   "regex": "^crypto\\.randomBytes$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_randomFill",
+   "node_type": "CALL",
+   "regex": "^crypto\\.randomFill$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_randomFillSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.randomFillSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_randomInt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.randomInt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_randomUUID",
+   "node_type": "CALL",
+   "regex": "^crypto\\.randomUUID$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_scrypt",
+   "node_type": "CALL",
+   "regex": "^crypto\\.scrypt$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_scryptSync",
+   "node_type": "CALL",
+   "regex": "^crypto\\.scryptSync$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_sign",
+   "node_type": "CALL",
+   "regex": "^crypto\\.sign$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_setEngine",
+   "node_type": "CALL",
+   "regex": "^crypto\\.setEngine$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_timingSafeEqual",
+   "node_type": "CALL",
+   "regex": "^crypto\\.timingSafeEqual$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getFips",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getFips$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_setFips",
+   "node_type": "CALL",
+   "regex": "^crypto\\.setFips$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_verify",
+   "node_type": "CALL",
+   "regex": "^crypto\\.verify$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Certificate",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Certificate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Cipher",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Cipher$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Cipheriv",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Cipheriv$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Decipher",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Decipher$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Decipheriv",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Decipheriv$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_DiffieHellman",
+   "node_type": "CALL",
+   "regex": "^crypto\\.DiffieHellman$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_DiffieHellmanGroup",
+   "node_type": "CALL",
+   "regex": "^crypto\\.DiffieHellmanGroup$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_ECDH",
+   "node_type": "CALL",
+   "regex": "^crypto\\.ECDH$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Hash",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Hash$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Hmac",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Hmac$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_KeyObject",
+   "node_type": "CALL",
+   "regex": "^crypto\\.KeyObject$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Sign",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Sign$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_Verify",
+   "node_type": "CALL",
+   "regex": "^crypto\\.Verify$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_X509Certificate",
+   "node_type": "CALL",
+   "regex": "^crypto\\.X509Certificate$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_secureHeapUsed",
+   "node_type": "CALL",
+   "regex": "^crypto\\.secureHeapUsed$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createCipher",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createCipher$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_createDecipher",
+   "node_type": "CALL",
+   "regex": "^crypto\\.createDecipher$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_getRandomValues",
+   "node_type": "CALL",
+   "regex": "^crypto\\.getRandomValues$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_prng",
+   "node_type": "CALL",
+   "regex": "^crypto\\.prng$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_pseudoRandomBytes",
+   "node_type": "CALL",
+   "regex": "^crypto\\.pseudoRandomBytes$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_crypto_rng",
+   "node_type": "CALL",
+   "regex": "^crypto\\.rng$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_Buffer",
+   "node_type": "CALL",
+   "regex": "^buffer\\.Buffer$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_SlowBuffer",
+   "node_type": "CALL",
+   "regex": "^buffer\\.SlowBuffer$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_transcode",
+   "node_type": "CALL",
+   "regex": "^buffer\\.transcode$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_isUtf8",
+   "node_type": "CALL",
+   "regex": "^buffer\\.isUtf8$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_isAscii",
+   "node_type": "CALL",
+   "regex": "^buffer\\.isAscii$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_btoa",
+   "node_type": "CALL",
+   "regex": "^buffer\\.btoa$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_atob",
+   "node_type": "CALL",
+   "regex": "^buffer\\.atob$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_Blob",
+   "node_type": "CALL",
+   "regex": "^buffer\\.Blob$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_resolveObjectURL",
+   "node_type": "CALL",
+   "regex": "^buffer\\.resolveObjectURL$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_buffer_File",
+   "node_type": "CALL",
+   "regex": "^buffer\\.File$",
+   "category": "DE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process__forkChild",
+   "node_type": "CALL",
+   "regex": "^child_process\\._forkChild$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_ChildProcess",
+   "node_type": "CALL",
+   "regex": "^child_process\\.ChildProcess$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_exec",
+   "node_type": "CALL",
+   "regex": "^child_process\\.exec$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_execFile",
+   "node_type": "CALL",
+   "regex": "^child_process\\.execFile$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_execFileSync",
+   "node_type": "CALL",
+   "regex": "^child_process\\.execFileSync$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_execSync",
+   "node_type": "CALL",
+   "regex": "^child_process\\.execSync$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_fork",
+   "node_type": "CALL",
+   "regex": "^child_process\\.fork$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_spawn",
+   "node_type": "CALL",
+   "regex": "^child_process\\.spawn$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_child_process_spawnSync",
+   "node_type": "CALL",
+   "regex": "^child_process\\.spawnSync$",
+   "category": "PE",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__rawDebug",
+   "node_type": "CALL",
+   "regex": "^process\\._rawDebug$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_binding",
+   "node_type": "CALL",
+   "regex": "^process\\.binding$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__linkedBinding",
+   "node_type": "CALL",
+   "regex": "^process\\._linkedBinding$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_dlopen",
+   "node_type": "CALL",
+   "regex": "^process\\.dlopen$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_uptime",
+   "node_type": "CALL",
+   "regex": "^process\\.uptime$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__getActiveRequests",
+   "node_type": "CALL",
+   "regex": "^process\\._getActiveRequests$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__getActiveHandles",
+   "node_type": "CALL",
+   "regex": "^process\\._getActiveHandles$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_getActiveResourcesInfo",
+   "node_type": "CALL",
+   "regex": "^process\\.getActiveResourcesInfo$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_reallyExit",
+   "node_type": "CALL",
+   "regex": "^process\\.reallyExit$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__kill",
+   "node_type": "CALL",
+   "regex": "^process\\._kill$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_cpuUsage",
+   "node_type": "CALL",
+   "regex": "^process\\.cpuUsage$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_resourceUsage",
+   "node_type": "CALL",
+   "regex": "^process\\.resourceUsage$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_memoryUsage",
+   "node_type": "CALL",
+   "regex": "^process\\.memoryUsage$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_constrainedMemory",
+   "node_type": "CALL",
+   "regex": "^process\\.constrainedMemory$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_kill",
+   "node_type": "CALL",
+   "regex": "^process\\.kill$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_exit",
+   "node_type": "CALL",
+   "regex": "^process\\.exit$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_hrtime",
+   "node_type": "CALL",
+   "regex": "^process\\.hrtime$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_openStdin",
+   "node_type": "CALL",
+   "regex": "^process\\.openStdin$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_getuid",
+   "node_type": "CALL",
+   "regex": "^process\\.getuid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_geteuid",
+   "node_type": "CALL",
+   "regex": "^process\\.geteuid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_getgid",
+   "node_type": "CALL",
+   "regex": "^process\\.getgid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_getegid",
+   "node_type": "CALL",
+   "regex": "^process\\.getegid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_getgroups",
+   "node_type": "CALL",
+   "regex": "^process\\.getgroups$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_assert",
+   "node_type": "CALL",
+   "regex": "^process\\.assert$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__fatalException",
+   "node_type": "CALL",
+   "regex": "^process\\._fatalException$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setUncaughtExceptionCaptureCallback",
+   "node_type": "CALL",
+   "regex": "^process\\.setUncaughtExceptionCaptureCallback$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_hasUncaughtExceptionCaptureCallback",
+   "node_type": "CALL",
+   "regex": "^process\\.hasUncaughtExceptionCaptureCallback$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_emitWarning",
+   "node_type": "CALL",
+   "regex": "^process\\.emitWarning$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_nextTick",
+   "node_type": "CALL",
+   "regex": "^process\\.nextTick$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__tickCallback",
+   "node_type": "CALL",
+   "regex": "^process\\._tickCallback$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setSourceMapsEnabled",
+   "node_type": "CALL",
+   "regex": "^process\\.setSourceMapsEnabled$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__debugProcess",
+   "node_type": "CALL",
+   "regex": "^process\\._debugProcess$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__debugEnd",
+   "node_type": "CALL",
+   "regex": "^process\\._debugEnd$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__startProfilerIdleNotifier",
+   "node_type": "CALL",
+   "regex": "^process\\._startProfilerIdleNotifier$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process__stopProfilerIdleNotifier",
+   "node_type": "CALL",
+   "regex": "^process\\._stopProfilerIdleNotifier$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_abort",
+   "node_type": "CALL",
+   "regex": "^process\\.abort$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_umask",
+   "node_type": "CALL",
+   "regex": "^process\\.umask$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_chdir",
+   "node_type": "CALL",
+   "regex": "^process\\.chdir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_cwd",
+   "node_type": "CALL",
+   "regex": "^process\\.cwd$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_initgroups",
+   "node_type": "CALL",
+   "regex": "^process\\.initgroups$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setgroups",
+   "node_type": "CALL",
+   "regex": "^process\\.setgroups$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setegid",
+   "node_type": "CALL",
+   "regex": "^process\\.setegid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_seteuid",
+   "node_type": "CALL",
+   "regex": "^process\\.seteuid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setgid",
+   "node_type": "CALL",
+   "regex": "^process\\.setgid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_process_setuid",
+   "node_type": "CALL",
+   "regex": "^process\\.setuid$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_appendFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.appendFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_appendFileSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.appendFileSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_access",
+   "node_type": "CALL",
+   "regex": "^fs\\.access$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_accessSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.accessSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_chown",
+   "node_type": "CALL",
+   "regex": "^fs\\.chown$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_chownSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.chownSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_chmod",
+   "node_type": "CALL",
+   "regex": "^fs\\.chmod$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_chmodSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.chmodSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_close",
+   "node_type": "CALL",
+   "regex": "^fs\\.close$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_closeSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.closeSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_copyFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.copyFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_copyFileSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.copyFileSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_cp",
+   "node_type": "CALL",
+   "regex": "^fs\\.cp$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_cpSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.cpSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_createReadStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.createReadStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_createWriteStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.createWriteStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_exists",
+   "node_type": "CALL",
+   "regex": "^fs\\.exists$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_existsSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.existsSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fchown",
+   "node_type": "CALL",
+   "regex": "^fs\\.fchown$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fchownSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fchownSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fchmod",
+   "node_type": "CALL",
+   "regex": "^fs\\.fchmod$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fchmodSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fchmodSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fdatasync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fdatasync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fdatasyncSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fdatasyncSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fstat",
+   "node_type": "CALL",
+   "regex": "^fs\\.fstat$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fstatSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fstatSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fsync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fsync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_fsyncSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.fsyncSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_ftruncate",
+   "node_type": "CALL",
+   "regex": "^fs\\.ftruncate$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_ftruncateSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.ftruncateSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_futimes",
+   "node_type": "CALL",
+   "regex": "^fs\\.futimes$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_futimesSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.futimesSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lchown",
+   "node_type": "CALL",
+   "regex": "^fs\\.lchown$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lchownSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.lchownSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_link",
+   "node_type": "CALL",
+   "regex": "^fs\\.link$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_linkSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.linkSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lstat",
+   "node_type": "CALL",
+   "regex": "^fs\\.lstat$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lstatSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.lstatSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lutimes",
+   "node_type": "CALL",
+   "regex": "^fs\\.lutimes$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_lutimesSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.lutimesSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_mkdir",
+   "node_type": "CALL",
+   "regex": "^fs\\.mkdir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_mkdirSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.mkdirSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_mkdtemp",
+   "node_type": "CALL",
+   "regex": "^fs\\.mkdtemp$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_mkdtempSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.mkdtempSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_open",
+   "node_type": "CALL",
+   "regex": "^fs\\.open$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_openSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.openSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_openAsBlob",
+   "node_type": "CALL",
+   "regex": "^fs\\.openAsBlob$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readdir",
+   "node_type": "CALL",
+   "regex": "^fs\\.readdir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readdirSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.readdirSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_read",
+   "node_type": "CALL",
+   "regex": "^fs\\.read$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.readSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readv",
+   "node_type": "CALL",
+   "regex": "^fs\\.readv$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readvSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.readvSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.readFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readFileSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.readFileSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readlink",
+   "node_type": "CALL",
+   "regex": "^fs\\.readlink$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_readlinkSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.readlinkSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_realpath",
+   "node_type": "CALL",
+   "regex": "^fs\\.realpath$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_realpathSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.realpathSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_rename",
+   "node_type": "CALL",
+   "regex": "^fs\\.rename$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_renameSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.renameSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_rm",
+   "node_type": "CALL",
+   "regex": "^fs\\.rm$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_rmSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.rmSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_rmdir",
+   "node_type": "CALL",
+   "regex": "^fs\\.rmdir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_rmdirSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.rmdirSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_stat",
+   "node_type": "CALL",
+   "regex": "^fs\\.stat$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_statfs",
+   "node_type": "CALL",
+   "regex": "^fs\\.statfs$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_statSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.statSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_statfsSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.statfsSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_symlink",
+   "node_type": "CALL",
+   "regex": "^fs\\.symlink$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_symlinkSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.symlinkSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_truncate",
+   "node_type": "CALL",
+   "regex": "^fs\\.truncate$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_truncateSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.truncateSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_unwatchFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.unwatchFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_unlink",
+   "node_type": "CALL",
+   "regex": "^fs\\.unlink$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_unlinkSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.unlinkSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_utimes",
+   "node_type": "CALL",
+   "regex": "^fs\\.utimes$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_utimesSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.utimesSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_watch",
+   "node_type": "CALL",
+   "regex": "^fs\\.watch$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_watchFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.watchFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_writeFile",
+   "node_type": "CALL",
+   "regex": "^fs\\.writeFile$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_writeFileSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.writeFileSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_write",
+   "node_type": "CALL",
+   "regex": "^fs\\.write$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_writeSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.writeSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_writev",
+   "node_type": "CALL",
+   "regex": "^fs\\.writev$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_writevSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.writevSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_Dirent",
+   "node_type": "CALL",
+   "regex": "^fs\\.Dirent$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_Stats",
+   "node_type": "CALL",
+   "regex": "^fs\\.Stats$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_ReadStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.ReadStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_WriteStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.WriteStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_FileReadStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.FileReadStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_FileWriteStream",
+   "node_type": "CALL",
+   "regex": "^fs\\.FileWriteStream$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs__toUnixTimestamp",
+   "node_type": "CALL",
+   "regex": "^fs\\._toUnixTimestamp$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_Dir",
+   "node_type": "CALL",
+   "regex": "^fs\\.Dir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_opendir",
+   "node_type": "CALL",
+   "regex": "^fs\\.opendir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_fs_opendirSync",
+   "node_type": "CALL",
+   "regex": "^fs\\.opendirSync$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_resolve",
+   "node_type": "CALL",
+   "regex": "^path\\.resolve$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_normalize",
+   "node_type": "CALL",
+   "regex": "^path\\.normalize$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_isAbsolute",
+   "node_type": "CALL",
+   "regex": "^path\\.isAbsolute$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_join",
+   "node_type": "CALL",
+   "regex": "^path\\.join$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_relative",
+   "node_type": "CALL",
+   "regex": "^path\\.relative$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_toNamespacedPath",
+   "node_type": "CALL",
+   "regex": "^path\\.toNamespacedPath$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_dirname",
+   "node_type": "CALL",
+   "regex": "^path\\.dirname$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_basename",
+   "node_type": "CALL",
+   "regex": "^path\\.basename$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_extname",
+   "node_type": "CALL",
+   "regex": "^path\\.extname$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_format",
+   "node_type": "CALL",
+   "regex": "^path\\.format$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path_parse",
+   "node_type": "CALL",
+   "regex": "^path\\.parse$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_path__makeLong",
+   "node_type": "CALL",
+   "regex": "^path\\._makeLong$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_arch",
+   "node_type": "CALL",
+   "regex": "^os\\.arch$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_availableParallelism",
+   "node_type": "CALL",
+   "regex": "^os\\.availableParallelism$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_cpus",
+   "node_type": "CALL",
+   "regex": "^os\\.cpus$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_endianness",
+   "node_type": "CALL",
+   "regex": "^os\\.endianness$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_freemem",
+   "node_type": "CALL",
+   "regex": "^os\\.freemem$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_getPriority",
+   "node_type": "CALL",
+   "regex": "^os\\.getPriority$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_homedir",
+   "node_type": "CALL",
+   "regex": "^os\\.homedir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_hostname",
+   "node_type": "CALL",
+   "regex": "^os\\.hostname$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_loadavg",
+   "node_type": "CALL",
+   "regex": "^os\\.loadavg$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_networkInterfaces",
+   "node_type": "CALL",
+   "regex": "^os\\.networkInterfaces$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_platform",
+   "node_type": "CALL",
+   "regex": "^os\\.platform$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_release",
+   "node_type": "CALL",
+   "regex": "^os\\.release$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_setPriority",
+   "node_type": "CALL",
+   "regex": "^os\\.setPriority$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_tmpdir",
+   "node_type": "CALL",
+   "regex": "^os\\.tmpdir$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_totalmem",
+   "node_type": "CALL",
+   "regex": "^os\\.totalmem$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_type",
+   "node_type": "CALL",
+   "regex": "^os\\.type$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_userInfo",
+   "node_type": "CALL",
+   "regex": "^os\\.userInfo$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_uptime",
+   "node_type": "CALL",
+   "regex": "^os\\.uptime$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_version",
+   "node_type": "CALL",
+   "regex": "^os\\.version$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "CALL_os_machine",
+   "node_type": "CALL",
+   "regex": "^os\\.machine$",
+   "category": "IG",
+   "source": "MalTracker sensitiveFunc.csv"
+  },
+  {
+   "id": "ARG_URL",
+   "node_type": "ARGUMENT",
+   "regex": "^https?://\\S+$",
+   "category": "DT",
+   "source": "common-pattern"
+  },
+  {
+   "id": "ARG_IP",
+   "node_type": "ARGUMENT",
+   "regex": "^\\d{1,3}(?:\\.\\d{1,3}){3}$",
+   "category": "DT",
+   "source": "common-pattern"
+  },
+  {
+   "id": "ARG_B64",
+   "node_type": "ARGUMENT",
+   "regex": "^[A-Za-z0-9+/=]{32,}$",
+   "category": "DE",
+   "source": "common-pattern"
+  },
+  {
+   "id": "ARG_SENS_PATH",
+   "node_type": "ARGUMENT",
+   "regex": "(/etc/(?:passwd|shadow)|\\.ssh/|\\.aws/|\\.npmrc|/\\.env|id_rsa)",
+   "category": "IG",
+   "source": "common-pattern"
+  },
+  {
+   "id": "CALL_eval",
+   "node_type": "CALL",
+   "regex": "^eval$",
+   "category": "PE",
+   "source": "dynamic-execution"
+  },
+  {
+   "id": "CALL_Function_ctor",
+   "node_type": "CALL",
+   "regex": "^Function$",
+   "category": "PE",
+   "source": "dynamic-execution"
+  },
+  {
+   "id": "CALL_vm_run",
+   "node_type": "CALL",
+   "regex": "^(vm\\.)?runIn(?:This|New|Empty)Context$",
+   "category": "PE",
+   "source": "dynamic-execution"
+  },
+  {
+   "id": "CALL_vm_compileFunction",
+   "node_type": "CALL",
+   "regex": "^(vm\\.)?compileFunction$",
+   "category": "PE",
+   "source": "dynamic-execution"
+  },
+  {
+   "id": "CALL_execScript",
+   "node_type": "CALL",
+   "regex": "^execScript$",
+   "category": "PE",
+   "source": "dynamic-execution"
+  },
+  {
+   "id": "CALL_setImmediate_eval",
+   "node_type": "CALL",
+   "regex": "^(node_eval|setImmediate)$",
+   "category": "SP",
+   "source": "dynamic-execution"
+  }
+ ]
+}

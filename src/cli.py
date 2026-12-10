@@ -8,6 +8,7 @@ import time
 import sys
 
 # 默认 LLM 模型名（script-analysis → package.json 分析等）。**只需在此修改一处**。
+# 2026-09-21: 新 key 下 v4-flash 上游已修复，切回 deepseek-v4-flash
 DEFAULT_LLM_MODEL = 'deepseek-v4-flash'
 
 

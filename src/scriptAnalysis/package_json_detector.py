@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from typing import Dict, Any
 import requests
@@ -21,6 +22,26 @@ _SRC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 from cli import DEFAULT_LLM_MODEL
+
+# 2026-09-21: 已切回官方 API（限流宽松）。保留全局节流框架防失控，间隔放宽至 0.5s。
+# 撞 429 时设置全局冷却屏障：所有线程统一等待，避免重试风暴自我锁死。
+_MIN_REQUEST_INTERVAL = 0.5
+_RATE_LOCK = threading.Lock()
+_LAST_REQUEST_TS = [0.0]
+_COOLDOWN_UNTIL = [0.0]
+
+
+def _rate_gate():
+    with _RATE_LOCK:
+        now = time.time()
+        wait = _LAST_REQUEST_TS[0] + _MIN_REQUEST_INTERVAL - now
+        cooldown = _COOLDOWN_UNTIL[0] - now
+        if cooldown > wait:
+            wait = cooldown
+        if wait > 0:
+            time.sleep(wait)
+            now = time.time()
+        _LAST_REQUEST_TS[0] = now
 
 
 def _sanitize_llm_text(text: str) -> str:
@@ -48,10 +69,18 @@ def _sanitize_llm_text(text: str) -> str:
 
 class PackageJsonDetector:
     def __init__(self, model_name: str = DEFAULT_LLM_MODEL, max_retries: int = 3, retry_delay: float = 2.0):
-        # self.deepseek_api_key = 'sk-C2pOqQieUuVpNtGDtbqE1sBL488KJZAILvfKkrz9czqWCtem'
-        # self.deepseek_api_url = 'https://llm-gw.bupt.edu.cn/v1/chat/completions'
-        self.deepseek_api_key = 'sk-d98a3b2ae14c4262a235b90c6e600dc8'
-        self.deepseek_api_url = 'https://api.deepseek.com/v1/chat/completions'
+        # API 凭据从环境变量读取，不入库：
+        #   DEEPSEEK_API_KEY  必填
+        #   DEEPSEEK_API_URL  可选，默认官方端点（兼容 OpenAI 协议的网关也可填入）
+        self.deepseek_api_key = os.environ.get('DEEPSEEK_API_KEY', '').strip()
+        self.deepseek_api_url = os.environ.get(
+            'DEEPSEEK_API_URL', 'https://api.deepseek.com/v1/chat/completions'
+        ).strip()
+        if not self.deepseek_api_key:
+            raise RuntimeError(
+                '未设置 DEEPSEEK_API_KEY 环境变量。请先执行 export DEEPSEEK_API_KEY=sk-xxx '
+                '（或在项目根目录 .env 中配置后 source .env）。'
+            )
         self.deepseek_model = model_name
         self.max_retries = max_retries
         self.retry_delay = retry_delay
@@ -66,10 +95,32 @@ class PackageJsonDetector:
         }
         
         last_error = None
-        for attempt in range(self.max_retries):
+        attempt = 0
+        consecutive_429 = 0
+        # 2026-09-21: 北邮网关限流 30 req/min per user。429 时尊重 retry-after 头等待，
+        # 且不消耗普通重试次数（连续 429 超过 12 次才放弃，约 12 分钟）。
+        while attempt < self.max_retries:
             try:
                 print(f"API请求尝试 {attempt + 1}/{self.max_retries}")
+                _rate_gate()
                 resp = requests.post(self.deepseek_api_url, headers=headers, json=data, timeout=timeout_duration)
+                if resp.status_code == 429:
+                    consecutive_429 += 1
+                    if consecutive_429 > 30:
+                        return {'success': False, 'result_json': None,
+                                'error': '连续 429 限流超过 30 次，放弃本包（稍后断点重跑会自动重做）'}
+                    try:
+                        wait = int(float(resp.headers.get('retry-after', '60'))) + 2
+                    except (TypeError, ValueError):
+                        wait = 62
+                    # 设置全局冷却：所有线程经 _rate_gate 统一等待，避免重试风暴
+                    with _RATE_LOCK:
+                        new_cd = time.time() + wait
+                        if new_cd > _COOLDOWN_UNTIL[0]:
+                            _COOLDOWN_UNTIL[0] = new_cd
+                    print(f"触发限流(429)，全进程冷却 {wait}s（{consecutive_429}/30）")
+                    continue
+                consecutive_429 = 0
                 if not resp.ok:
                     detail = (resp.text or "").strip()[:4000]
                     if detail:
@@ -96,9 +147,10 @@ class PackageJsonDetector:
             except requests.exceptions.Timeout as e:
                 last_error = f"请求超时: {e}"
                 print(f"请求超时，尝试 {attempt + 1}/{self.max_retries}")
-                if attempt < self.max_retries - 1:
+                attempt += 1
+                if attempt < self.max_retries:
                     time.sleep(self.retry_delay)
-                    
+
             except requests.exceptions.RequestException as e:
                 extra = ""
                 if isinstance(e, requests.exceptions.HTTPError) and e.response is not None:
@@ -107,7 +159,8 @@ class PackageJsonDetector:
                         extra = f" | {extra}"
                 last_error = f"请求错误: {e}{extra}"
                 print(f"请求错误: {e}{extra}")
-                if attempt < self.max_retries - 1:
+                attempt += 1
+                if attempt < self.max_retries:
                     time.sleep(self.retry_delay)
                     
             except json.JSONDecodeError as e:
@@ -290,14 +343,16 @@ class PackageJsonDetector:
             "messages": [
                 {"role": "user", "content": prompt}
             ],
-            # v4 默认开启 thinking；本任务只需最终 JSON，关闭思考链并避免与部分客户端/参数组合下的 400
+            # 2026-09-21: 已切回官方 API，恢复 thinking 参数（v4 默认开启思考链，本任务只需最终 JSON，显式关闭）
+            # 2026-09-17: 北邮网关(myai.bupt.edu.cn, litellm 代理)不支持该参数，传参会 400，已弃用该网关
             "thinking": {"type": "disabled"},
             "temperature": 0.1,
             "max_tokens": 2000,
             "stream": False
         }
 
-        timeout_duration = 60
+        # 2026-09-21: v4-flash 默认开启 thinking 推理，60s 常不够，提到 180s
+        timeout_duration = 180
         api_result = self._make_api_request_with_retry(data, timeout_duration)
         
         if api_result['success']:

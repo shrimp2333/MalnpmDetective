@@ -1,4 +1,0 @@
-feature,benign_positive_rate,malicious_positive_rate
-hasSuspiciousPackageJson,0.0006167129201356768,0.8852056476365868
-hasInstallScript,0.022510021584952206,0.8769183548189073
-potentialTyposquattingPacName,0.014184397163120567,0.39226519337016574
