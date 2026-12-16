@@ -19,7 +19,7 @@ The repository is organized around five main modules:
 
 Python orchestration for these modules lives in [src/cli.py](src/cli.py) and shared paths live in [src/conf/settings.json](src/conf/settings.json).
 
-The repository tracks runnable code only: datasets (`data/`), experiment outputs (`results/`, `src/classify/results/`), build products (`dist/`, `out/`, `node_modules/`), and manuscript sources (`paper/`) are kept local and excluded via `.gitignore`.
+The repository tracks the source code plus one trained deployment model under `models/`. Datasets (`data/`), experiment outputs (`results/`, `src/classify/results/`), build products (`dist/`, `out/`, `node_modules/`), and manuscript sources (`paper/`) stay local and are excluded via `.gitignore`.
 
 ## Repository Layout
 
@@ -29,6 +29,9 @@ MalnpmDetective/
 ├── README.md
 ├── .env.example
 ├── .gitignore
+├── models/
+│   ├── malnpmdetective_rf_malnpmdb.joblib
+│   └── malnpmdetective_rf_malnpmdb.metadata.json
 └── src/
     ├── cli.py
     ├── configure.py
@@ -126,6 +129,24 @@ set -a; source .env; set +a
 | `PYTHON` | no | Interpreter used by shell drivers; defaults to `python3` |
 
 `settings.json` is still the single source of truth for the `cli.py` pipeline; `MALNPMDB_ROOT` only affects the standalone experiment scripts under `src/classify/`.
+
+## Pre-trained Model
+
+`models/malmnpmdetective_rf_malnpmdb.joblib` (7.9 MB, trained 2026-05-27) is a RandomForestClassifier deployment artifact trained on 6501 MalnpmDB packages (3243 benign / 3258 malicious) using the 142-feature schema; its `.metadata.json` records the exact `feature_columns`, class order, and training counts.
+
+```bash
+# predict an extracted feature directory (CSV files) with the shipped RF model
+python src/classify/predict_rf_deploy.py \
+  --model models/malmnpmdetective_rf_malnpmdb.joblib \
+  --unknown-dir data/features/unzip_malicious \
+  --output /tmp/predictions.json
+
+# or use it inside the end-to-end scan
+python src/deploy_npm_scan.py --packages lodash \
+  --rf-model models/malmnpmdetective_rf_malnpmdb.joblib
+```
+
+To retrain, use `src/classify/train_rf_deploy_model.py`; its default output directory is `data/models` (gitignored), so retraining does not overwrite the tracked model unless `--model-dir models` is passed.
 
 ## Data Expectations
 

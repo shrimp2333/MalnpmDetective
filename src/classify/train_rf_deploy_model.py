@@ -21,7 +21,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from classify import prepare_data  # noqa: E402
 
 
-DEFAULT_MODEL_DIR = Path("/gongjinnan/malnpmdetective_live_scan/models")
+DEFAULT_MODEL_DIR = PROJECT_ROOT / "data" / "models"
 
 
 def build_rf(random_state: int) -> RandomForestClassifier:

@@ -84,3 +84,8 @@ src/featureExtract/dist/
 
 # # paper
 # *.pdf
+
+# Pre-trained deployment model shipped with the repository (other .joblib stay ignored)
+!models/
+!models/*.joblib
+!models/*.metadata.json
